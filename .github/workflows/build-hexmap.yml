@@ -1,0 +1,51 @@
+name: build-hexmap
+on:
+  workflow_dispatch:
+    inputs:
+      stages:
+        description: "build.py 단계 (all 또는 공백 구분: grid elev landcover climate pop rivers stats assemble)"
+        default: "all"
+  workflow_run:
+    workflows: [update-data]
+    types: [completed]
+permissions:
+  contents: write
+concurrency: build-hexmap
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: hexmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 원자료 캐시
+        uses: actions/cache@v4
+        with:
+          path: |
+            hexmap/build/*.zip
+            hexmap/build/kor_pop.tif
+            hexmap/build/skorea-mun.json
+          key: hexmap-raw-v1
+      - run: pip install numpy shapely pyproj pillow rasterio
+      - name: 빌드
+        run: |
+          STAGES="${{ github.event.inputs.stages }}"
+          if [ -z "$STAGES" ]; then STAGES="stats assemble"; fi
+          mkdir -p build
+          # 부분 실행이면 저장해 둔 중간결과를 씀
+          if [ "$STAGES" != "all" ]; then cp data/build/*.json build/ 2>/dev/null || true; fi
+          python scripts/build.py $STAGES
+          mkdir -p data/build && cp build/*.json data/build/ 2>/dev/null || true
+          rm -f data/build/skorea-mun.json data/build/lifestats.json
+      - name: 커밋
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --staged --quiet || git commit -m "hexmap: 데이터 갱신 $(date +%F)"
+          git pull --rebase -q origin main
+          git push
