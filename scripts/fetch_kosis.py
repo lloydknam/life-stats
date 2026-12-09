@@ -36,8 +36,14 @@ DATA_URL = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
 META_URL = "https://kosis.kr/openapi/statisticsData.do"
 
 
+GJ_GU = {"동구", "서구", "남구", "북구", "광산구"}   # 옛 광주광역시 자치구
+
+
 def short_sido(name):
     n = (name or "").replace(" ", "")
+    # 2026-07-01 출범한 전남광주통합특별시: 통합 이후 표는 이 이름(또는 새 코드)으로 나온다
+    if "전남광주" in n or "광주전남" in n or "전라남도광주" in n:
+        return "전남광주"
     for k, v in SHORT:
         if n.startswith(k):
             return v
@@ -219,6 +225,8 @@ def split_levels(rows, ind, canon_codes=None):
             name = " ".join(parts[1:])
         if short_sido(name) == "세종" and "세종" in name:
             name = "세종"
+        if sido == "전남광주":   # 통합특별시 아래 시군구 → 기존 광주|구, 전남|시군 키로 이어 붙임
+            sido = "광주" if name in GJ_GU else "전남"
         sg[(sido, name)] = r["v"]
         cmap[(sido, name)] = c
     return sd, sg, cmap
@@ -255,6 +263,12 @@ for theme in CFG["themes"]:
             continue
         sd, sg, _ = split_levels(rows, ind, CANON_CODES)
         if CANON_KEYS:
+            lost = [f"{a}|{b}" for (a, b) in sg if (a, b) not in CANON_KEYS and a in ("광주", "전남", "전남광주")]
+            if lost:
+                report.append(f'  · {ind["id"]} 기준목록 밖 광주·전남 {len(lost)}개: {lost[:6]}')
+            gjjn = sorted({r["code"] + ":" + r["name"] for r in rows if "광주" in r["name"] or "전남" in r["name"] or "전라남" in r["name"]})[:8]
+            if not any(k[0] in ("광주", "전남") for k in sg if k in CANON_KEYS) and gjjn:
+                report.append(f'  · {ind["id"]} 광주·전남 원자료 예: {gjjn}')
             sg = {k: v for k, v in sg.items() if k in CANON_KEYS}
         if "perPop" in ind:
             if not POP:
