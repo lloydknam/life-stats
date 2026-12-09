@@ -181,7 +181,15 @@ def prepare(ind):
     return out
 
 
+def unify_code(c):
+    """전남광주통합특별시 표(2026~)는 옛 광주·전남에 '12'를 붙인 코드를 쓴다: 1224=광주, 1236=전남, 1224010=광주 동구."""
+    if c.isdigit() and len(c) in (4, 7) and c.startswith("12") and c[2:4] in ("24", "36"):
+        return c[2:]
+    return c
+
+
 def split_levels(rows, ind, canon_codes=None):
+    rows = [{**r, "code": unify_code(str(r.get("code", "")))} for r in rows]
     sl, gl = ind.get("sidoCodeLen", 2), ind.get("sigunguCodeLen", 5)
     sidomap, sd = {}, {}
     for r in rows:
@@ -219,7 +227,7 @@ def split_levels(rows, ind, canon_codes=None):
         sido = sido or SIDO_STAT.get(c[:2]) or short_sido(r["name"].split(" ")[0])
         if not sido:
             continue
-        name = r["name"].strip()
+        name = re.sub(r"(?<=\S)\s{2,}(?=\S)", "", r["name"].strip())   # '동  구' → '동구'
         parts = name.split(" ")
         if len(parts) > 1 and short_sido(parts[0]):
             name = " ".join(parts[1:])
