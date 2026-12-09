@@ -1,1 +1,2 @@
+stats: ok (0s)
 assemble: ok (0s)
