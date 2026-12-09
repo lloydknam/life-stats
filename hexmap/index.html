@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>클사무관의 문명 지도 — 대한민국 헥스 지도</title>
+<meta name="description" content="대한민국을 폭 4km 육각형 7,400여 칸으로 나눠 지형·인구·고령화·출산율·재정자립도를 한 장에 보는 지도">
+<meta property="og:title" content="클사무관의 문명 지도">
+<meta property="og:description" content="대한민국 7,400여 개 헥스로 본 지형·인구·통계">
+<meta name="theme-color" content="#0e1a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 90 27v46L50 96 10 73V27z' fill='%233e7a3f' stroke='%23e9c46a' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="logo" id="btnHelp" aria-label="소개"><svg viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28z" fill="#3e7a3f" stroke="#e9c46a" stroke-width="7"/><path d="M30 64 44 42l8 11 6-8 12 19z" fill="#f4ecd2"/></svg></button>
+    <div class="ttl"><b>클사무관의 문명 지도</b><span>대한민국 헥스 지도</span></div>
+    <div class="chip" id="chipPop"><i></i>인구 <b>–</b></div>
+    <div class="chip hide-s" id="chipHex"><i class="g"></i>국토 <b>–</b></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="도시·시군 검색" autocomplete="off" enterkeyhint="search">
+      <ul id="qres" hidden></ul>
+    </div>
+    <button class="pill" id="btnBook">연감</button>
+    <button class="pill round" id="btnHelp2" aria-label="도움말">?</button>
+  </header>
+
+  <canvas id="map" aria-label="대한민국 헥스 지도"></canvas>
+  <div class="scale" id="scale"><i></i><span>20 km</span></div>
+  <div class="zoom"><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button id="zfit" aria-label="전체 보기">⤢</button></div>
+
+  <div class="legend" id="legend"></div>
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="panel" id="panel" hidden>
+    <div class="grab" id="grab"></div>
+    <button class="px" id="panelX" aria-label="닫기">✕</button>
+    <div class="pbody" id="pbody"></div>
+  </section>
+
+  <div class="modal" id="mBook" hidden><div class="mbox">
+    <button class="mx" data-close aria-label="닫기">✕</button>
+    <h2>연감 — 숫자의 뜻과 출처</h2>
+    <div id="bookBody"></div>
+  </div></div>
+
+  <div class="modal" id="mHelp" hidden><div class="mbox">
+    <button class="mx" data-close aria-label="닫기">✕</button>
+    <h2>클사무관의 문명 지도</h2>
+    <p class="lead">게임 '문명'처럼 대한민국을 폭 4km 육각형으로 나눴습니다. 한 칸이 약 13.9km², 국토는 <b id="helpN">7,400여</b> 칸입니다.</p>
+    <ul class="how">
+      <li><b>움직이기</b> 드래그·두 손가락으로 확대, 더블탭 확대</li>
+      <li><b>헥스 누르기</b> 그 칸의 고도·땅 쓰임새와 시군구 통계</li>
+      <li><b>도시 이름표</b> 광역시를 누르면 구·군 전체 통계</li>
+      <li><b>아래 탭</b> 지형 → 인구밀도 → 고령화 → 출산율 … 주제 바꾸기</li>
+    </ul>
+    <p class="muted">개인 실험 프로젝트입니다. 지형·인구 분포는 위성·격자 자료를 헥스로 다시 계산한 추정치라 실제와 차이가 있을 수 있고, 어떤 기관의 공식 입장도 아닙니다.</p>
+    <div class="credit"><a href="https://github.com/lloydknam" target="_blank" rel="noopener"><img src="../assets/brand/lockup-dark.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)"></a></div>
+  </div></div>
+
+  <div class="sheet" id="mMore" hidden><div class="mbox">
+    <button class="mx" data-close aria-label="닫기">✕</button>
+    <h2>지표 더 보기</h2>
+    <div id="moreBody"></div>
+  </div></div>
+
+  <div class="loading" id="loading"><div class="hx"></div><p>헥스 7,400여 칸을 까는 중…</p></div>
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
