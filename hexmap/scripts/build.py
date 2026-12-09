@@ -263,7 +263,12 @@ def stage_elev():
             if (idx < 0).all():
                 continue
             img = np.asarray(Image.open(io.BytesIO(get(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{X}/{Y}.png"))).convert("RGB"), dtype=np.float64)
-            e = (img[..., 0] * 256 + img[..., 1] + img[..., 2] / 256 - 32768).ravel()
+            e2 = img[..., 0] * 256 + img[..., 1] + img[..., 2] / 256 - 32768
+            # 튀는 화소(타일 잡음) 제거: 3×3 중앙값과 250m 넘게 차이 나면 중앙값으로
+            pd = np.pad(e2, 1, mode="edge")
+            med = np.median(np.stack([pd[a:a + 256, b:b + 256] for a in range(3) for b in range(3)]), 0)
+            e2 = np.where(np.abs(e2 - med) > 250, med, e2)
+            e = e2.ravel()
             m = idx >= 0
             ii, ee = idx[m], np.maximum(e[m], 0)
             np.add.at(s, ii, ee); np.add.at(s2, ii, ee * ee); np.add.at(c, ii, 1); np.maximum.at(mx, ii, ee)

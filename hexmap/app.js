@@ -769,6 +769,7 @@ function renderLegend() {
   if (g.na) h += `<div class="sw" style="margin-top:4px"><span><i style="background:#46505e"></i>자료 없음</span></div>`;
   $("legend").innerHTML = h;
 }
+$("legend").onclick = () => $("legend").classList.toggle("mini");
 function openMore() {
   if (!D.stats) return;
   let h = "";
