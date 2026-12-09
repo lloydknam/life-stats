@@ -455,6 +455,8 @@ def stage_assemble():
     keys = g["keys"]
     cells = g["cells"]
     n = len(cells)
+    if not (B / "lifestats.json").exists():
+        stage_stats()   # 통계는 같은 레포 파일이라 늘 새로 읽음
     elev, lc, cl, pop, rivers, ls = (opt(x) for x in ("elev.json", "landcover.json", "climate.json", "pop.json", "rivers.json", "lifestats.json"))
     region_pop = (ls or {}).get("population", {}).get("sigungu", {})
     # WorldPop 분포를 시군구 주민등록인구로 맞춤
