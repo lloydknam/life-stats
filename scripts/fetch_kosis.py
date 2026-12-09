@@ -269,6 +269,10 @@ for theme in CFG["themes"]:
             gjjn = sorted({r["code"] + ":" + r["name"] for r in rows if "광주" in r["name"] or "전남" in r["name"] or "전라남" in r["name"]})[:8]
             if not any(k[0] in ("광주", "전남") for k in sg if k in CANON_KEYS) and gjjn:
                 report.append(f'  · {ind["id"]} 광주·전남 원자료 예: {gjjn}')
+                lens = sorted({len(r["code"]) for r in rows})
+                p12 = sorted({r["code"] + ":" + r["name"] for r in rows if r["code"].startswith(("12", "24", "36", "46"))})[:30]
+                report.append(f'    코드 길이 {lens} / 12·24·36·46으로 시작: {p12}')
+                report.append(f'    앞 25행: {[r["code"] + ":" + r["name"] for r in rows[:25]]}')
             sg = {k: v for k, v in sg.items() if k in CANON_KEYS}
         if "perPop" in ind:
             if not POP:
