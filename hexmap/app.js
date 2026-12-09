@@ -5,11 +5,14 @@ const $ = id => document.getElementById(id);
 const S3 = Math.sqrt(3);
 const DIRS = [[0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1], [1, 0]];   // 변 e(꼭짓점 e~e+1) 건너편 이웃
 const SIDO_FULL = {서울: "서울특별시", 부산: "부산광역시", 대구: "대구광역시", 인천: "인천광역시", 광주: "광주광역시", 대전: "대전광역시",
-  울산: "울산광역시", 세종: "세종특별자치시", 경기: "경기도", 강원: "강원특별자치도", 충북: "충청북도", 충남: "충청남도",
-  전북: "전북특별자치도", 전남: "전라남도", 경북: "경상북도", 경남: "경상남도", 제주: "제주특별자치도"};
-const METRO = new Set(["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종"]);
+  울산: "울산광역시", 세종: "세종특별자치시", 전남광주: "전남광주통합특별시", 경기: "경기도", 강원: "강원특별자치도", 충북: "충청북도", 충남: "충청남도",
+  전북: "전북특별자치도", 경북: "경상북도", 경남: "경상남도", 제주: "제주특별자치도"};
+const METRO = new Set(["서울", "부산", "대구", "인천", "대전", "울산", "세종"]);
+// 2026.7.1 광주광역시+전라남도 → 전남광주통합특별시. 통계 키는 옛 '광주|구', '전남|시군' 그대로 두고 화면에서만 묶는다.
+const MERGE = {광주: "전남광주", 전남: "전남광주"};
+const UNI = "전남광주";
 const SIDO_COL = {서울: "#ef5350", 부산: "#42a5f5", 대구: "#ab47bc", 인천: "#26c6da", 광주: "#ffa726", 대전: "#ec407a", 울산: "#66bb6a",
-  세종: "#ffca28", 경기: "#5c6bc0", 강원: "#29b6f6", 충북: "#ff7043", 충남: "#9ccc65", 전북: "#e53935", 전남: "#fb8c00",
+  세종: "#ffca28", 경기: "#5c6bc0", 강원: "#29b6f6", 충북: "#ff7043", 충남: "#9ccc65", 전북: "#e53935", 전남광주: "#ffa726",
   경북: "#7e57c2", 경남: "#26a69a", 제주: "#d4e157"};
 const LC_NAMES = ["숲", "농경지", "시가지", "초지·나지", "수역"];
 const LC_COLS = ["#3e7a3f", "#e0c35a", "#d9584f", "#9aa58a", "#3d82b5"];
@@ -67,7 +70,7 @@ async function load() {
   cx = new Float64Array(N); cy = new Float64Array(N); reg = Int32Array.from(D.reg);
   keyIdx = new Map();
   for (let i = 0; i < N; i++) { const c = ctr(D.q[i], D.r[i]); cx[i] = c[0]; cy[i] = c[1]; keyIdx.set(hkey(D.q[i], D.r[i]), i); }
-  regSido = D.keys.map(k => k.split("|")[0]); regName = D.keys.map(k => k.split("|")[1]);
+  regSido = D.keys.map(k => { const s0 = k.split("|")[0]; return MERGE[s0] || s0; }); regName = D.keys.map(k => k.split("|")[1]);
   regHex = D.keys.map(() => []);
   for (let i = 0; i < N; i++) regHex[reg[i]].push(i);
   // 안개·얕은 바다
@@ -153,6 +156,10 @@ function findInd(id) {
   for (const t of D.stats.themes) for (const i of t.indicators) if (i.id === id) return {...i, theme: t.name};
   return null;
 }
+function sidoPop(s) {
+  const P = D.stats?.population?.sido || {};
+  return s === UNI ? (P[UNI] ?? ((P.광주 || 0) + (P.전남 || 0))) : P[s];
+}
 function statValue(id, key) {
   const V = D.stats?.values; if (!V) return null;
   if (id === "popchg") { const a = V.natural_inc?.[key], b = V.net_migration?.[key]; return a != null && b != null ? a + b : null; }
@@ -160,6 +167,14 @@ function statValue(id, key) {
 }
 function sidoStat(id, s) {
   const V = D.stats?.sidoValues; if (!V) return null;
+  if (s === UNI) {
+    if (id !== "popchg" && V[id]?.[UNI] != null) return V[id][UNI];
+    // 통합 이전 표: 광주·전남 값을 인구로 가중평균(근사)
+    const P = D.stats.population?.sido || {}, a = sidoStat(id, "광주"), b = sidoStat(id, "전남");
+    if (a == null || b == null) return null;
+    const v = (a * (P.광주 || 1) + b * (P.전남 || 1)) / ((P.광주 || 1) + (P.전남 || 1));
+    return Object.assign(new Number(v), {approx: true});
+  }
   if (id === "popchg") { const a = V.natural_inc?.[s], b = V.net_migration?.[s]; return a != null && b != null ? a + b : null; }
   return V[id]?.[s] ?? null;
 }
@@ -218,16 +233,18 @@ function layerColors(id) {
 function buildLabels() {
   const pop = D.stats?.population;
   labels = [];
-  for (const s of METRO) {
-    if (!D.sidoLabel[s]) continue;
-    const p = pop?.sido?.[s] ?? regHex.reduce((a, h, r) => a + (regSido[r] === s ? h.reduce((x, i) => x + D.pop[i], 0) : 0), 0);
-    labels.push({kind: "metro", name: s, pop: p, x: D.sidoLabel[s][0], y: D.sidoLabel[s][1], sido: s, pri: p * 3});
+  for (const s of [...METRO, UNI]) {
+    const at = D.sidoLabel[s === UNI ? "광주" : s];
+    if (!at) continue;
+    const p = sidoPop(s) ?? regHex.reduce((a, h, r) => a + (regSido[r] === s ? h.reduce((x, i) => x + D.pop[i], 0) : 0), 0);
+    labels.push({kind: "metro", name: s, pop: p, x: at[0], y: at[1], sido: s, pri: p * 3});
   }
   D.keys.forEach((k, r) => {
     const s = regSido[r]; if (s === "세종") return;
     const p = pop?.sigungu?.[k] ?? regHex[r].reduce((a, i) => a + D.pop[i], 0);
     const L = D.label[k];
-    labels.push({kind: METRO.has(s) ? "gu" : "si", name: METRO.has(s) ? regName[r] : shortName(regName[r]), pop: p, x: L[0], y: L[1], sido: s, reg: r, pri: p});
+    const gu = METRO.has(s) || (s === UNI && k.startsWith("광주|"));
+    labels.push({kind: gu ? "gu" : "si", name: gu ? regName[r] : shortName(regName[r]), pop: p, x: L[0], y: L[1], sido: s, reg: r, pri: p});
   });
   labels.sort((a, b) => b.pri - a.pri);
 }
@@ -695,21 +712,23 @@ function renderPanel() {
     const regs = D.keys.map((k, r) => r).filter(r => regSido[r] === s);
     regs.forEach(r => list.push(...regHex[r]));
     title = SIDO_FULL[s];
-    sub = `${METRO.has(s) ? "특별·광역시" : "도"} · ${regs.length}개 ${METRO.has(s) ? "구·군" : "시·군"}`;
-    const a = aggHex(list), P0 = pop?.sido?.[s] ?? a.pop;
+    sub = s === UNI ? `통합특별시(2026.7 출범) · ${regs.length}개 구·시·군` : `${METRO.has(s) ? "특별·광역시" : "도"} · ${regs.length}개 ${METRO.has(s) ? "구·군" : "시·군"}`;
+    const a = aggHex(list), P0 = sidoPop(s) ?? a.pop;
     html += `<h3>${title}</h3><div class="sub">${sub}</div>`;
     html += `<div class="sec"><h5>주민</h5>${row("인구", yr, fmtInt(P0) + "명", share(P0))}${row("인구밀도", "", fmtInt(P0 / a.km2) + "명/km²")}`;
-    for (const [id, nm] of STAT_ROWS) { const v = sidoStat(id, s); if (v != null) html += row(nm, findInd(id)?.yearSido, fmtStat(id, v), "", id === layer); }
+    let anyApprox = false;
+    for (const [id, nm] of STAT_ROWS) { const v = sidoStat(id, s); if (v != null) { if (v.approx) anyApprox = true; html += row(nm, findInd(id)?.yearSido, (v.approx ? "≈" : "") + fmtStat(id, +v), "", id === layer); } }
+    if (anyApprox) html += `<div class="note">≈ 통합 이전 기준 통계라 광주·전남 값을 인구로 가중평균한 근삿값입니다.</div>`;
     html += `</div>`;
     const chips = regs.map(r => [r, pop?.sigungu?.[D.keys[r]] ?? 0]).sort((a, b) => b[1] - a[1])
       .map(([r, p]) => `<button data-reg="${r}"><b>${regName[r]}</b>${man(p)}</button>`).join("");
-    html += `<div class="sec"><h5>${METRO.has(s) ? "구·군" : "시·군"}</h5><div class="chips">${chips}</div></div>`;
+    html += `<div class="sec"><h5>${s === UNI ? "구·시·군" : METRO.has(s) ? "구·군" : "시·군"}</h5><div class="chips">${chips}</div></div>`;
     html += landSec(a);
   } else {
     const r = sel.reg, s = regSido[r]; key = D.keys[r]; list = regHex[r];
     const a = aggHex(list), P0 = pop?.sigungu?.[key] ?? a.pop;
     const typ = /구$/.test(regName[r]) ? "자치구" : /군$/.test(regName[r]) ? "군" : "시";
-    if (METRO.has(s) && s !== "세종") crumb = `<button class="crumb" data-sido="${s}">‹ ${SIDO_FULL[s]} 전체</button>`;
+    if ((METRO.has(s) || s === UNI) && s !== "세종") crumb = `<button class="crumb" data-sido="${s}">‹ ${SIDO_FULL[s]} 전체</button>`;
     html += `${crumb}<h3>${s === "세종" ? "세종특별자치시" : regName[r]}</h3><div class="sub">${SIDO_FULL[s]} · ${s === "세종" ? "특별자치시" : typ}</div>`;
     html += `<div class="sec"><h5>주민</h5>${row("인구", yr, fmtInt(P0) + "명", share(P0))}${row("인구밀도", "", fmtInt(P0 / (D.areas[key] || a.km2)) + "명/km²")}`;
     for (const [id, nm] of STAT_ROWS) { const v = statValue(id, key); if (v != null) html += row(nm, findInd(id)?.yearSigungu, fmtStat(id, v), rankOf(id, key), id === layer); }
@@ -726,7 +745,7 @@ function renderPanel() {
   P.hidden = false; P.classList.remove("min"); $("app").classList.add("pop");
   body.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => selectReg(+b.dataset.reg, -1, true));
   body.querySelectorAll("[data-sido]").forEach(b => b.onclick = () => selectSido(b.dataset.sido, true));
-  function share(p) { const tot = Object.values(pop?.sido || {}).reduce((a, b) => a + b, 0); return tot ? `전국의 ${(p / tot * 100).toFixed(1)}%` : ""; }
+  function share(p) { const tot = Object.entries(pop?.sido || {}).filter(([k]) => k !== UNI).reduce((a, [, b]) => a + b, 0); return tot ? `전국의 ${(p / tot * 100).toFixed(1)}%` : ""; }
 }
 function row(name, year, val, extra = "", hl = false) {
   return `<div class="row${hl ? " hl" : ""}"><span>${name}${year ? `<small>${year}</small>` : ""}</span><b>${val}${extra ? `<small>${extra}</small>` : ""}</b></div>`;
@@ -796,7 +815,7 @@ function renderBook() {
     ["기온·강수량", "WorldClim 2.1 월별 평년값", "1970–2000", "°C·mm", "헥스 중심 값. 최근 기후보다 0.5~1°C 낮을 수 있음", "https://www.worldclim.org/data/worldclim21.html"],
     ["인구 분포", "WorldPop 1km 격자 + 시군구 주민등록인구로 보정", "2020→" + (s?.population?.year || ""), "명", "격자 분포를 시군구 인구 합계에 맞춰 나눈 추정치", "https://www.worldpop.org/"],
     ["하천", "OpenStreetMap 기여자", "–", "–", "주요 하천 38개 이름 기준", "https://www.openstreetmap.org/copyright"],
-    ["행정경계", "통계청 2018 시군구 경계 (southkorea-maps)", "2018", "–", "일반구는 시로 합침, 군위군은 대구로 옮김", "https://github.com/southkorea/southkorea-maps"],
+    ["행정경계", "통계청 2018 시군구 경계 (southkorea-maps)", "2018", "–", "일반구는 시로 합침, 군위군은 대구로 옮김, 광주·전남은 전남광주통합특별시(2026.7.1)로 묶음", "https://github.com/southkorea/southkorea-maps"],
   ];
   let h = `<p class="lead">이 지도의 지형·수치는 공개 데이터에서 다시 계산했습니다. 헥스 하나는 폭 ${D.meta.hexWidthKm}km, 넓이 약 ${D.meta.hexAreaKm2}km²이며 대한민국 영토는 ${n}개 헥스입니다. 바다 쪽 칸은 땅이 절반 이상일 때만 넣었고, 작은 섬은 한 칸씩 살렸습니다(독도 포함).</p>`;
   h += `<div class="warn"><b>⚠ 참고용 개인 프로젝트</b><br>통계는 국가데이터처(KOSIS) 공개자료를 「클사무관의 라이프 인덱스」 수집 파이프라인으로 받은 것이고, 지형·인구 분포는 위성·격자 자료를 헥스로 옮긴 추정치입니다. 해석은 가능성의 범위로 봐 주시고, 어떤 기관의 공식 입장도 아닙니다.</div>`;
@@ -819,16 +838,16 @@ function renderBook() {
 /* ── 검색 ── */
 let qItems = [];
 function buildSearch() {
-  qItems = Object.keys(SIDO_FULL).map(s => ({t: SIDO_FULL[s], s: s, kind: "sido", pop: D.stats?.population?.sido?.[s] || 0}))
+  qItems = Object.keys(SIDO_FULL).map(s => ({t: SIDO_FULL[s], kw: s === UNI ? "광주전남광주광역시전라남도" : "", s: s, kind: "sido", pop: sidoPop(s) || 0}))
     .concat(D.keys.map((k, r) => ({t: regName[r] === "세종" ? "세종시" : regName[r], s: SIDO_FULL[regSido[r]], kind: "reg", r, pop: D.stats?.population?.sigungu?.[k] || 0})));
   const inp = $("q"), ul = $("qres"); let cur = [], on = 0;
   const pick = it => { ul.hidden = true; inp.value = ""; inp.blur(); it.kind === "sido" ? selectSido(it.s, true) : selectReg(it.r, -1, true); };
   inp.addEventListener("input", () => {
     const v = inp.value.trim().replace(/\s/g, "");
     if (!v) { ul.hidden = true; return; }
-    cur = qItems.filter(it => (it.t + it.s).replace(/\s/g, "").includes(v)).sort((a, b) => (b.t.startsWith(v) - a.t.startsWith(v)) || b.pop - a.pop).slice(0, 12);
+    cur = qItems.filter(it => (it.t + it.s + (it.kw || "")).replace(/\s/g, "").includes(v)).sort((a, b) => (b.t.startsWith(v) - a.t.startsWith(v)) || b.pop - a.pop).slice(0, 12);
     on = 0;
-    ul.innerHTML = cur.map((it, j) => `<li data-j="${j}" class="${j === 0 ? "on" : ""}">${it.t}<span>${it.kind === "reg" ? it.s : "광역"} · ${man(it.pop)}</span></li>`).join("") || `<li>검색 결과 없음</li>`;
+    ul.innerHTML = cur.map((it, j) => `<li data-j="${j}" class="${j === 0 ? "on" : ""}">${it.t}<span>${it.kind === "reg" ? it.s : "시·도"} · ${man(it.pop)}</span></li>`).join("") || `<li>검색 결과 없음</li>`;
     ul.hidden = false;
     ul.querySelectorAll("[data-j]").forEach(li => li.onpointerdown = e => { e.preventDefault(); pick(cur[+li.dataset.j]); });
   });
@@ -850,7 +869,7 @@ function setHash() {
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   const l = p.get("l"); if (l && (TABS.some(t => t.id === l) || findInd(l))) { if (!TABS.some(t => t.id === l)) extraTab = {id: l, name: findInd(l).name.slice(0, 10)}; layer = l; }
-  const r = p.get("r"), s = p.get("s");
+  const r = p.get("r"), s = MERGE[p.get("s")] || p.get("s");
   if (r && D.keys.includes(r)) setTimeout(() => selectReg(D.keys.indexOf(r), -1, true), 300);
   else if (s && SIDO_FULL[s]) setTimeout(() => selectSido(s, true), 300);
 }
@@ -864,7 +883,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
 /* ── 시작 ── */
 (async () => {
   try { await load(); } catch (e) { $("loading").querySelector("p").textContent = "데이터를 불러오지 못했습니다: " + e.message; return; }
-  const totPop = Object.values(D.stats?.population?.sido || {}).reduce((a, b) => a + b, 0) || D.pop.reduce((a, b) => a + b, 0);
+  const totPop = Object.entries(D.stats?.population?.sido || {}).filter(([k]) => k !== UNI).reduce((a, [, b]) => a + b, 0) || D.pop.reduce((a, b) => a + b, 0);
   $("chipPop").querySelector("b").textContent = man(totPop);
   $("chipHex").querySelector("b").textContent = N.toLocaleString("ko-KR") + "헥스";
   resize(); fitAll(); readHash(); renderTabs(); renderLegend(); buildSearch();
