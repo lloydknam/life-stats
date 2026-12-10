@@ -234,14 +234,7 @@ function layerColors(id) {
   // 색별로 묶어 그리기
   const groups = new Map();
   for (let i = 0; i < N; i++) { let g = groups.get(col[i]); if (!g) groups.set(col[i], g = []); g.push(i); }
-  // 축소 시(헥스가 아주 작을 때) 쓸 지역 대표색: 지역 안에서 가장 많은 색
-  let regLod = regCol;
-  if (!regLod) {
-    const cnt = D.keys.map(() => new Map());
-    for (let i = 0; i < N; i++) { const m = cnt[reg[i]]; m.set(col[i], (m.get(col[i]) || 0) + 1); }
-    regLod = cnt.map(m => { let best = "#555", bn = -1; for (const [c, n] of m) if (n > bn) { bn = n; best = c; } return best; });
-  }
-  return colorCache[id] = {col, groups: [...groups], leg, regCol, regLod};
+  return colorCache[id] = {id, col, groups: [...groups], leg, regCol};
 }
 
 /* ── 라벨 ── */
@@ -368,10 +361,11 @@ function drawVec() {
   ctx.fillStyle = "#33404e"; ctx.fill(foreignPath, "evenodd");
   ctx.fillStyle = "#c9b98a"; ctx.fill(landPath, "evenodd");
   ctx.save(); ctx.clip(landPath, "evenodd");
-  const hpx = R * k, vx0 = view.x - W / (2 * k) - 2, vx1 = view.x + W / (2 * k) + 2, vy0 = view.y - H / (2 * k) - 2, vy1 = view.y + H / (2 * k) + 2;
-  if (L.regCol || (hpx < 3 && L.regLod)) {
-    const rc = L.regCol || L.regLod;
-    for (let p = 0; p < regPath.length; p++) if (regPath[p]) { ctx.fillStyle = rc[p]; ctx.fill(regPath[p], "evenodd"); }
+  const vx0 = view.x - W / (2 * k) - 2, vx1 = view.x + W / (2 * k) + 2, vy0 = view.y - H / (2 * k) - 2, vy1 = view.y + H / (2 * k) + 2;
+  if (L.regCol) {
+    for (let p = 0; p < regPath.length; p++) if (regPath[p]) { ctx.fillStyle = L.regCol[p]; ctx.fill(regPath[p], "evenodd"); }
+  } else if (useBitmap()) {
+    blitHexes(L);
   } else {
     for (const [c, idx] of L.groups) {
       ctx.beginPath();
@@ -411,7 +405,8 @@ function drawHex(hp) {
   if (hp > 5) { ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1; ctx.stroke(); }
   // 땅
   const L = layerColors(layer) || layerColors("terrain");
-  for (const [c, idx] of L.groups) {
+  if (useBitmap()) blitHexes(L);
+  else for (const [c, idx] of L.groups) {
     ctx.beginPath();
     for (const i of idx) if (visible(cx[i], cy[i], hp * 2)) hexPath(ctx, sx(cx[i]), sy(cy[i]), rr);
     ctx.fillStyle = c; ctx.fill();
@@ -434,6 +429,40 @@ function drawHex(hp) {
     ctx.beginPath(); hexPath(ctx, sx(cx[selHex]), sy(cy[selHex]), hp);
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
   }
+}
+// 축소 화면: 헥스 7천여 칸을 레이어별로 한 번만 비트맵에 그려 두고 통째로 축소해 붙인다.
+// 지역 대표색으로 뭉개지 않고 모든 헥스 값을 그대로 보여주면서, 수백 가지 색을 매 프레임 따로 채우는 비용을 피한다.
+const BM_RES = 3;   // 비트맵 해상도(px/km)
+const bmCache = {};
+const useBitmap = () => view.k * DPR <= BM_RES * 1.3;
+function hexBitmap(L) {
+  if (bmCache[L.id]) return bmCache[L.id];
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < N; i++) { if (cx[i] < x0) x0 = cx[i]; if (cx[i] > x1) x1 = cx[i]; if (cy[i] < y0) y0 = cy[i]; if (cy[i] > y1) y1 = cy[i]; }
+  x0 -= R + 1; y0 -= R + 1; x1 += R + 1; y1 += R + 1;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil((x1 - x0) * BM_RES); c.height = Math.ceil((y1 - y0) * BM_RES);
+  const g = c.getContext("2d");
+  const rr = R + .5 / BM_RES;   // 이웃 칸과 반 픽셀 겹쳐 틈 방지
+  for (const [col, idx] of L.groups) {
+    g.beginPath();
+    for (const i of idx) {
+      const X = (cx[i] - x0) * BM_RES, Y = (y1 - cy[i]) * BM_RES, r = rr * BM_RES;
+      g.moveTo(X + r * CORN[0][0], Y - r * CORN[0][1]);
+      for (let e = 1; e < 6; e++) g.lineTo(X + r * CORN[e][0], Y - r * CORN[e][1]);
+      g.closePath();
+    }
+    g.fillStyle = col; g.fill();
+  }
+  return bmCache[L.id] = {c, x0, y1};
+}
+function blitHexes(L) {
+  const b = hexBitmap(L), k = view.k;
+  ctx.save();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(b.c, sx(b.x0), sy(b.y1), b.c.width / BM_RES * k, b.c.height / BM_RES * k);
+  ctx.restore();
 }
 function segs(a, color, w, dash) {
   ctx.beginPath();
