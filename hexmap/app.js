@@ -926,14 +926,23 @@ function hexSec(i) {
 }
 
 /* ── 탭·범례 ── */
-let extraTab = null;
+// 사용자가 고른 지표는 브라우저(localStorage)에 기억하고, 가장 최근에 고른 것이 맨 왼쪽(＋ 지표 바로 옆)에 온다
+const EXTRA_KEY = "hexmap.extraTabs";
+let extraIds = (() => { try { return JSON.parse(localStorage.getItem(EXTRA_KEY) || "[]").filter(x => typeof x === "string"); } catch (e) { return []; } })();
+function saveExtra() { try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraIds.slice(0, 12))); } catch (e) {} }
+function addExtra(id) {
+  if (TABS.some(t => t.id === id) || !findInd(id)) return;
+  extraIds = [id, ...extraIds.filter(x => x !== id)].slice(0, 12); saveExtra();
+}
+function extraShort(id) { return findInd(id).name.replace(/\(.*\)/, "").slice(0, 10); }
 function renderTabs() {
-  const tabs = [...TABS]; if (extraTab && !tabs.some(t => t.id === extraTab.id)) tabs.push(extraTab);
-  $("tabs").innerHTML = tabs.filter(t => layerColors(t.id) !== null).map(t => `<button data-l="${t.id}" class="${t.id === layer ? "on" : ""}">${t.name}</button>`).join("")
-    + `<button class="more" data-more>＋ 지표</button>`;
+  const extra = extraIds.filter(id => findInd(id)).map(id => ({id, name: extraShort(id)}));
+  const tabs = [...extra, ...TABS];
+  $("tabs").innerHTML = `<button class="more" data-more>＋ 지표</button>`
+    + tabs.filter(t => layerColors(t.id) !== null).map(t => `<button data-l="${t.id}" class="${t.id === layer ? "on" : ""}">${t.name}</button>`).join("");
   $("tabs").querySelectorAll("[data-l]").forEach(b => b.onclick = () => setLayer(b.dataset.l));
   $("tabs").querySelector("[data-more]").onclick = openMore;
-  const on = $("tabs").querySelector(".on"); if (on) on.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"});
+  const on = $("tabs").querySelector(".on"); if (on && !on.closest(".more")) { const bar = $("tabs"), a = on.offsetLeft, b = a + on.offsetWidth; if (a < bar.scrollLeft + 8 || b > bar.scrollLeft + bar.clientWidth - 8) bar.scrollTo({left: Math.max(0, a - 8), behavior: "smooth"}); }
 }
 function setLayer(id) {
   layer = id; renderTabs(); renderLegend(); if (sel) renderPanel(); redraw(); setHash();
@@ -958,7 +967,7 @@ function openMore() {
   }
   $("moreBody").innerHTML = h;
   $("moreBody").querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
-    const id = b.dataset.i; if (!TABS.some(t => t.id === id)) extraTab = {id, name: findInd(id).name.replace(/\(.*\)/, "").slice(0, 10)};
+    const id = b.dataset.i; addExtra(id);
     $("mMore").hidden = true; setLayer(id);
   });
   $("mMore").hidden = false;
@@ -1027,7 +1036,7 @@ function setHash() {
 }
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const l = p.get("l"); if (l && (TABS.some(t => t.id === l) || findInd(l))) { if (!TABS.some(t => t.id === l)) extraTab = {id: l, name: findInd(l).name.slice(0, 10)}; layer = l; }
+  const l = p.get("l"); if (l && (TABS.some(t => t.id === l) || findInd(l))) { addExtra(l); layer = l; }
   const r = p.get("r"), s = MERGE[p.get("s")] || p.get("s");
   if (r && D.keys.includes(r)) setTimeout(() => selectReg(D.keys.indexOf(r), -1, true), 300);
   else if (s && SIDO_FULL[s]) setTimeout(() => selectSido(s, true), 300);

@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:0;background:none;padding:7px 12px;border-radius:9px;font-size:13.5px;color:var(--soft);font-weight:600;white-space:nowrap}
 .tabs button.on{background:#e9c46a;color:#1d1a10}
-.tabs button.more{color:var(--gold2)}
+.tabs button.more{color:var(--gold2);border:1px solid #e9c46a66;background:#e9c46a14;border-radius:10px;margin-right:4px;flex:none}
 
 /* 지역 패널 */
 .panel{position:absolute;z-index:15;left:5%;right:5%;bottom:calc(var(--tabs) + env(safe-area-inset-bottom));max-height:74%;background:#0f1d31f7;border-top:1px solid #e9c46a55;border-radius:16px;box-shadow:0 -10px 40px #0009;display:flex;flex-direction:column;transition:max-height .25s}
