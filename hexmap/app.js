@@ -573,6 +573,7 @@ function minHpFor(l) {
 }
 let placed = [];
 // 광역지자체를 먼저 인구 적은 순으로 그린다(큰 곳이 위에 오도록). 시군구 라벨은 그 뒤에 그리며 광역 라벨과 겹치면 생략한다.
+function box0(x, y, w, h) { return [x - 2, y - 2, x + w + 2, y + h + 8]; }
 function drawOrder() {
   const small = labels.filter(l => l.kind !== "metro");
   const big = labels.filter(l => l.kind === "metro").sort((a, b) => a.pop - b.pop);
@@ -593,19 +594,16 @@ function drawLabels(hp) {
     ctx.font = f1; const w1 = ctx.measureText(l.name).width;
     const ps = man(l.pop); ctx.font = f2; const w2 = ctx.measureText(ps).width;
     const dot = big ? 16 : 11, h = big ? 25 : 22, w = 8 + dot + 6 + w1 + 5 + w2 + 10;
-    // 라벨은 제 점(위치) 가까이에 둔다. 자리가 없으면 위·아래·좌·우 순으로 가까운 빈자리를 고르고,
-    // 멀리 떨어진 곳으로 옮기지 않는다. 점에서 떨어뜨린 라벨은 얇은 선으로 점과 잇는다.
-    let bx = X - w / 2, by = Y - h - 6, box = null, lead = false;
-    const clx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6));
-    // 광역지자체: 제 자리(점 위)에 두고, 겹치면 인구가 많은 쪽이 위에 오도록 그린다(drawOrder)
-    const opts = big ? [] : [[X - w / 2, Y - h - 6, false]];
-    for (const [ox, oy, ld] of opts) {
-      if (ox < 2 || ox + w > W - 2) continue;
-      const cand = [ox - 2, oy - 2, ox + w + 2, oy + h + 8];
-      if (!boxes.some(b => !(cand[2] < b[0] || cand[0] > b[2] || cand[3] < b[1] || cand[1] > b[3]))) { bx = ox; by = oy; box = cand; lead = ld; break; }
+    // 광역지자체: 라벨 중심을 제 위치(점)에 맞춘다. 오프셋 없이 두고 겹치면 인구 많은 쪽이 위에 온다(drawOrder).
+    // 화면 가장자리에서만 잘리지 않도록 가로만 안으로 민다.
+    let bx = X - w / 2, by = Y - h / 2, box = null, lead = false;
+    if (big) {
+      bx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6));
+      box = [bx - 2, by - 2, bx + w + 2, by + h + 8];
+    } else {
+      by = Y - h - 6;
+      if (!boxes.some(b => !(box0(bx, by, w, h)[2] < b[0] || box0(bx, by, w, h)[0] > b[2] || box0(bx, by, w, h)[3] < b[1] || box0(bx, by, w, h)[1] > b[3]))) box = box0(bx, by, w, h);
     }
-    // 광역지자체 라벨은 자리가 없어도 빼지 않는다(16곳 모두 표시) — 기본 위치에 겹쳐 둔다
-    if (!box && big) { bx = clx; by = Y - h - 8; box = [bx - 2, by - 2, bx + w + 2, by + h + 8]; }
     if (!box) continue;
     boxes.push(box);
     const on = sel && ((sel.type === "sido" && l.kind === "metro" && sel.sido === l.sido) || (sel.type === "reg" && l.reg === sel.reg));
@@ -626,6 +624,7 @@ function drawLabels(hp) {
     ctx.textAlign = "left";
     ctx.font = f1; ctx.fillStyle = "#f2f5fa"; ctx.fillText(l.name, dx + dot / 2 + 6, dy + .5);
     ctx.font = f2; ctx.fillStyle = "#a9b7c9"; ctx.fillText(ps, dx + dot / 2 + 6 + w1 + 5, dy + 1);
+    if (big) { ctx.beginPath(); ctx.arc(X, Y, 3, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); }
     placed.push({l, box: [bx, by, bx + w, by + h + 8]});
   }
 }
