@@ -536,6 +536,19 @@ def geom_rings(g):
     return out
 
 
+def drop_slivers(g, min_area=0.5):
+    """시군구 경계 병합 때 생기는 미세한 틈(구멍)을 제거. min_area(km²) 미만 구멍만 메운다."""
+    from shapely.geometry import Polygon, MultiPolygon
+    parts = getattr(g, "geoms", [g])
+    out = []
+    for part in parts:
+        if part.geom_type != "Polygon":
+            continue
+        holes = [h for h in part.interiors if Polygon(h).area >= min_area]
+        out.append(Polygon(part.exterior, holes))
+    return shapely.make_valid(MultiPolygon(out)) if out else g
+
+
 def clean(g, tol):
     """자기교차·얇은 가시 제거 후 위상 보존 단순화. 가시(spike)는 음·양 버퍼로 잘라낸다."""
     g = shapely.make_valid(g)
@@ -551,14 +564,14 @@ def stage_vectors():
     keys = list(groups)
     TOL = float(os.environ.get("VEC_TOL", "0.12"))
     # 원본 해상도로 먼저 합친 뒤 한 번만 단순화 → 조각 사이 틈(가시) 방지
-    full = {k: to_km_geom(unary_union(groups[k]).buffer(0)) for k in keys}
+    full = {k: drop_slivers(to_km_geom(unary_union(groups[k]).buffer(0))) for k in keys}
     regions = {k: geom_rings(clean(full[k], TOL)) for k in keys}
     sido_parts = {}
     for k in keys:
         s = SIDO_MERGE.get(k.split("|")[0], k.split("|")[0])
         sido_parts.setdefault(s, []).append(full[k])
     sido = {s: geom_rings(clean(unary_union(v), TOL)) for s, v in sido_parts.items()}
-    land = clean(unary_union(list(full.values())), TOL)
+    land = clean(drop_slivers(unary_union(list(full.values()))), TOL)
     minx, miny, maxx, maxy = land.bounds
     nb = json.loads((ROOT / "scripts" / "ref" / "neighbors.json").read_text())
     from shapely.geometry import box
