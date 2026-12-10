@@ -124,6 +124,9 @@ def num(x):
         return None
 
 
+SHARE_LOG = []
+
+
 def prepare(ind):
     """질의·가공을 거쳐 (code, name, DT, period, unit) 행 목록을 만든다."""
     rd = ind.get("regionDim", 1)
@@ -161,13 +164,40 @@ def prepare(ind):
             v = num(r.get("DT"))
             if v is None:
                 continue
-            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "n": 0.0, "t": None, "per": r.get("PRD_DE")})
+            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "lab": {}, "t": None, "per": r.get("PRD_DE")})
             nm = (r.get(d) or "").strip()
             if nm == so.get("totalName", "계"):
                 g["t"] = v
             elif rx.search(nm):
-                g["n"] += v
-        return [{"code": c, "name": g["name"], "v": g["n"] / g["t"] * so.get("scale", 100),
+                g["lab"][nm] = v
+        # 연령 구간이 겹치면(예: '65 - 69세'와 '65세 이상'이 함께 있음) 이중 합산되므로
+        # 겹치지 않는 구간만 고른다: 좁은 구간 우선.
+        def band(nm):
+            t = nm.replace(" ", "")
+            m = re.match(r"^(\d+)[-~](\d+)세", t)
+            if m:
+                return int(m.group(1)), int(m.group(2))
+            m = re.match(r"^(\d+)세이상", t)
+            if m:
+                return int(m.group(1)), 999
+            m = re.match(r"^(\d+)세$", t)
+            if m:
+                return int(m.group(1)), int(m.group(1))
+            return None
+        labs = set().union(*[g["lab"].keys() for g in agg.values()]) if agg else set()
+        # 65세부터 빈틈없이 이어지는 가장 촘촘한 구간 사슬을 고른다
+        bands = {nm: b for nm in labs if (b := band(nm))}
+        chosen, cur = [], min((b[0] for b in bands.values()), default=0)
+        while bands:
+            nxt = sorted([(b[1] - b[0], nm) for nm, b in bands.items() if b[0] == cur])
+            if not nxt:
+                break
+            nm = nxt[0][1]; chosen.append(nm)
+            if bands[nm][1] >= 999:
+                break
+            cur = bands[nm][1] + 1
+        SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: band(x)[0])} (제외 {sorted(labs - set(chosen))})')
+        return [{"code": c, "name": g["name"], "v": sum(g["lab"].get(nm, 0) for nm in chosen) / g["t"] * so.get("scale", 100),
                  "per": g["per"], "unit": "%"} for c, g in agg.items() if g["t"]]
     out = []
     for r in rows:
@@ -322,6 +352,7 @@ out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat()}
        "values": values, "sidoValues": sido_values, "population": pop_out}
 (ROOT / "data").mkdir(exist_ok=True)
 (ROOT / "data" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+report += SHARE_LOG
 (ROOT / "data" / "fetch_report.txt").write_text("\n".join(report), encoding="utf-8")
 print("\n".join(report))
 print("regions", len(regions), "indicators", len(values))
