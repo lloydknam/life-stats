@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0e1a2bd9;font-size:17px;line-height:1}
 
 /* 범례·탭 */
-.legend{position:absolute;left:10px;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);z-index:6;background:#0e1a2be6;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11.5px;color:var(--soft);min-width:170px;max-width:min(320px,calc(100vw - 20px));cursor:pointer}
+.legend{position:absolute;left:10px;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);z-index:6;zoom:.8;background:#0e1a2b8c;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11.5px;color:var(--soft);min-width:170px;max-width:min(320px,calc(100vw - 20px));cursor:pointer}
 .legend.mini{min-width:0}.legend.mini .bar,.legend.mini .ticks,.legend.mini .sw{display:none}.legend.mini h4{margin:0}.legend.mini h4::after{content:"▴";color:var(--dim)}
 .legend h4{margin:0 0 6px;font-size:12.5px;color:var(--ink);font-weight:700;display:flex;gap:6px;align-items:baseline}
 .legend h4 small{font-weight:500;color:var(--dim);font-size:11px}
