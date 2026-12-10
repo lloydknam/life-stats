@@ -244,11 +244,29 @@ function layerColors(id) {
 }
 
 /* ── 라벨 ── */
+// 광역지자체 16곳(광주·전남은 전남광주로 합침). 첫 화면에 전부 표시한다.
+const SIDO_ALL = [...METRO, UNI, "경기", "강원", "충북", "충남", "전북", "경북", "경남", "제주"];
+// 빌드 데이터에 시도 라벨 위치가 없으면, 그 시도 구역 라벨 중 인구 가중 중심에 가장 가까운 점을 쓴다.
+function sidoLabelAt(s) {
+  const d = D.sidoLabel?.[s === UNI ? "광주" : s];
+  if (d) return d;
+  let sx = 0, sy = 0, sw = 0; const pts = [];
+  D.keys.forEach((k, r) => {
+    if (regSido[r] !== s) return;
+    const L = D.label[k], p = regHex[r].reduce((a, i) => a + D.pop[i], 0) + 1e-9;
+    pts.push(L); sx += L[0] * p; sy += L[1] * p; sw += p;
+  });
+  if (!pts.length) return null;
+  const cx = sx / sw, cy = sy / sw;
+  let best = pts[0], bd = Infinity;
+  for (const L of pts) { const q = (L[0] - cx) ** 2 + (L[1] - cy) ** 2; if (q < bd) { bd = q; best = L; } }
+  return best;
+}
 function buildLabels() {
   const pop = D.stats?.population;
   labels = [];
-  for (const s of [...METRO, UNI]) {
-    const at = D.sidoLabel[s === UNI ? "광주" : s];
+  for (const s of SIDO_ALL) {
+    const at = sidoLabelAt(s);
     if (!at) continue;
     const p = sidoPop(s) ?? regHex.reduce((a, h, r) => a + (regSido[r] === s ? h.reduce((x, i) => x + D.pop[i], 0) : 0), 0);
     labels.push({kind: "metro", name: s, pop: p, x: at[0], y: at[1], sido: s, pri: p * 3});
@@ -571,11 +589,17 @@ function drawLabels(hp) {
     const dot = big ? 16 : 11, h = big ? 25 : 22, w = 8 + dot + 6 + w1 + 5 + w2 + 10;
     // 광역시 라벨은 겹치면 위·아래로 밀어 자리를 찾는다 (울산처럼 가까운 도시가 사라지지 않게)
     let bx = X - w / 2, by = Y - h - 6, box = null;
-    for (const dy of big ? [0, 44, -44, 88, -88] : [0]) {
-      bx = X - w / 2; by = Y - h - 6 + dy;
+    const cands = big
+      ? [[0, 0], [0, 44], [0, -44], [0, 88], [0, -88], [0, 132], [0, -132], [-w * .6, 0], [w * .6, 0], [-w * .6, 44], [w * .6, 44], [-w * .6, -44], [w * .6, -44]]
+      : [[0, 0]];
+    for (const [ox, dy] of cands) {
+      bx = X - w / 2 + ox; by = Y - h - 6 + dy;
+      if (big) bx = Math.min(Math.max(bx, 6), Math.max(6, W - w - 6)); // 화면 밖으로 잘리지 않게
       const cand = [bx - 2, by - 2, bx + w + 2, by + h + 8];
       if (!boxes.some(b => !(cand[2] < b[0] || cand[0] > b[2] || cand[3] < b[1] || cand[1] > b[3]))) { box = cand; break; }
     }
+    // 광역지자체 라벨은 겹쳐도 빼지 않는다(16곳 모두 표시)
+    if (!box && big) { bx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6)); by = Y - h - 6; box = [bx - 2, by - 2, bx + w + 2, by + h + 8]; }
     if (!box) continue;
     boxes.push(box);
     const on = sel && ((sel.type === "sido" && l.kind === "metro" && sel.sido === l.sido) || (sel.type === "reg" && l.reg === sel.reg));

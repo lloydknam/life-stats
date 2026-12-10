@@ -488,7 +488,7 @@ def stage_assemble():
         else:
             lab[k] = g["rep"][k]
     sido_lab = {}
-    for s in METRO:
+    for s in METRO + ["경기", "강원", "충북", "충남", "전북", "경북", "경남", "제주"]:
         m = np.array([keys[p].startswith(s + "|") for p in ridx])
         if m.any():
             w = scaled[m] ** 1.5 + 1e-9
