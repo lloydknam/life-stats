@@ -1,1 +1,3 @@
-vectors: ok (8s)
+stats: ok (0s)
+assemble: ok (0s)
+vectors: ok (6s)
