@@ -28,8 +28,9 @@ jobs:
           path: |
             hexmap/build/*.zip
             hexmap/build/kor_pop.tif
+            hexmap/build/kor_pop.year
             hexmap/build/skorea-mun.json
-          key: hexmap-raw-v1
+          key: hexmap-raw-v2
       - run: pip install numpy shapely pyproj pillow rasterio
       - name: 빌드
         run: |

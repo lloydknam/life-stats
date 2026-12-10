@@ -569,9 +569,9 @@ function drawRiverNames(hp) {
 function minHpFor(l) {
   // 시군구 라벨은 확대할수록 나타난다(작은 시군구일수록 더 확대해야). 겹치면 drawLabels에서 생략한다.
   if (l.kind === "metro") return 0;
-  if (l.kind === "gu") return l.pop > 4e5 ? 4.5 : 5.5;
+  if (l.kind === "gu") return l.pop > 4e5 ? 4.1 : 4.8;
   const p = l.pop || 0;
-  return p >= 5e5 ? 3.9 : p >= 2.5e5 ? 4.3 : p >= 1e5 ? 4.7 : p >= 5e4 ? 5.0 : 5.3;
+  return p >= 5e5 ? 3.9 : p >= 2.5e5 ? 4.1 : p >= 1e5 ? 4.4 : p >= 5e4 ? 4.7 : 5.0;
 }
 let placed = [];
 // 광역지자체를 먼저 인구 적은 순으로 그린다(큰 곳이 위에 오도록). 시군구 라벨은 그 뒤에 그리며 광역 라벨과 겹치면 생략한다.
@@ -580,6 +580,13 @@ function drawOrder() {
   const small = labels.filter(l => l.kind !== "metro");
   const big = labels.filter(l => l.kind === "metro").sort((a, b) => a.pop - b.pop);
   return [...big, ...small];
+}
+// 화면 좌표 한 점이 지정한 시군구(reg) 안에 있는지 (헥스 단위로 판정)
+function inOwnRegion(px, py, r) {
+  const wx = (px - W / 2) / view.k + view.x, wy = -(py - H / 2) / view.k + view.y;
+  const rr = Math.round(wy / S3), qq = Math.round((wx - rr) / 2);
+  const i = keyIdx.get(hkey(qq, rr));
+  return i !== undefined && reg[i] === r;
 }
 function drawLabels(hp) {
   placed = [];
@@ -603,8 +610,16 @@ function drawLabels(hp) {
       bx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6));
       box = [bx - 2, by - 2, bx + w + 2, by + h + 8];
     } else {
-      by = Y - h - 6;
-      if (!boxes.some(b => !(box0(bx, by, w, h)[2] < b[0] || box0(bx, by, w, h)[0] > b[2] || box0(bx, by, w, h)[3] < b[1] || box0(bx, by, w, h)[1] > b[3]))) box = box0(bx, by, w, h);
+      // 시군구: 위·아래·좌·우 순으로 겹치지 않는 자리를 찾되, 알약 중심이 자기 시군구 안에 있어야 한다
+      const cands = [[X - w / 2, Y - h - 6], [X - w / 2, Y + 6], [X + 7, Y - h / 2], [X - w - 7, Y - h / 2],
+                     [X + 7, Y - h - 6], [X - w - 7, Y - h - 6], [X + 7, Y + 6], [X - w - 7, Y + 6]];
+      for (const [cx0, cy0] of cands) {
+        const b0 = box0(cx0, cy0, w, h);
+        if (boxes.some(b => !(b0[2] < b[0] || b0[0] > b[2] || b0[3] < b[1] || b0[1] > b[3]))) continue;
+        if (!inOwnRegion(cx0 + w / 2, cy0 + h / 2, l.reg)) continue;
+        bx = cx0; by = cy0; box = b0; lead = cx0 !== X - w / 2 || cy0 !== Y - h - 6;
+        break;
+      }
     }
     if (!box) continue;
     boxes.push(box);
