@@ -367,19 +367,26 @@ def stage_climate():
                "prec": [None if (math.isnan(v) or v == 0) else round(v) for v in out["prec"]]}, open(B / "climate.json", "w"))
 
 
-# ───────────────────────── 5. 인구 분포 (WorldPop 2020 1 km, 시군구 주민등록인구로 보정) ─────────────────────────
+# ───────────────────────── 5. 인구 분포 (WorldPop 2025 1 km R2025A, 시군구 주민등록인구로 보정) ─────────────────────────
 def stage_pop():
     import rasterio
     g, lut, qmin, rmin = load_grid()
     n = len(g["cells"])
     p = B / "kor_pop.tif"
+    # 최신 WorldPop R2025A(2015–2030 연도별 추정)를 먼저 시도, 실패 시 2020 UNadj로 폴백
+    yp = B / "kor_pop.year"
+    src_year = int(yp.read_text()) if p.exists() and yp.exists() else None
     if not p.exists():
-        for url in ["https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/KOR/kor_ppp_2020_1km_Aggregated_UNadj.tif",
-                    "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/KOR/kor_ppp_2020_1km_Aggregated.tif"]:
+        for year, url in [
+                (2025, "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/KOR/v1/1km_ua/constrained/kor_pop_2025_CN_1km_R2025A_UA_v1.tif"),
+                (2020, "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/KOR/kor_ppp_2020_1km_Aggregated_UNadj.tif"),
+                (2020, "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/KOR/kor_ppp_2020_1km_Aggregated.tif")]:
             try:
-                p.write_bytes(get(url, timeout=600)); break
+                p.write_bytes(get(url, timeout=600)); src_year = year; yp.write_text(str(year)); break
             except Exception as e:
-                log("  worldpop fail", e)
+                log("  worldpop fail", year, e)
+    if src_year is None:
+        src_year = 2020
     s = np.zeros(n)
     with rasterio.open(p) as ds:
         a = ds.read(1, masked=True).astype(float).filled(0)
@@ -398,7 +405,7 @@ def stage_pop():
             m = idx >= 0
             np.add.at(s, idx[m], v.ravel()[m])
     log("worldpop sum", round(s.sum()))
-    json.dump({"pop": np.round(s).astype(int).tolist()}, open(B / "pop.json", "w"))
+    json.dump({"pop": np.round(s).astype(int).tolist(), "year": src_year}, open(B / "pop.json", "w"))
 
 
 # ───────────────────────── 6. 하천 (OpenStreetMap, Overpass) ─────────────────────────
@@ -497,7 +504,7 @@ def stage_assemble():
             sido_lab[s] = [round(float(xs[m][j]), 2), round(float(ys[m][j]), 2)]
     out = {
         "meta": {"built": time.strftime("%Y-%m-%d"), "hexWidthKm": W_KM, "hexAreaKm2": round(HEX_AREA, 2), "R": R_KM,
-                 "origin": ORIGIN, "crs": "EPSG:5179", "n": n,
+                 "origin": ORIGIN, "crs": "EPSG:5179", "n": n, "popYear": (pop or {}).get("year"),
                  "has": {"elev": bool(elev), "landcover": bool(lc), "climate": bool(cl), "pop": bool(pop), "rivers": bool(rivers)}},
         "keys": keys,
         "q": [c[0] for c in cells], "r": [c[1] for c in cells], "reg": [c[2] for c in cells],

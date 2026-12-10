@@ -379,9 +379,9 @@ function drawVec() {
   }
   ctx.restore();
   ctx.lineJoin = "round"; ctx.lineCap = "round";
-  ctx.strokeStyle = layer === "terrain" ? "rgba(60,40,20,.5)" : "rgba(15,25,40,.45)"; ctx.lineWidth = lw(.8);
+  ctx.strokeStyle = layer === "terrain" ? "rgba(60,40,20,.6)" : "rgba(15,25,40,.6)"; ctx.lineWidth = lw(1.4);
   for (const p of regPath) if (p) ctx.stroke(p);
-  ctx.strokeStyle = layer === "terrain" ? "rgba(120,30,25,.85)" : "rgba(10,18,30,.9)"; ctx.lineWidth = lw(Math.max(1.2, Math.min(2.4, R * view.k * .14)));
+  ctx.strokeStyle = layer === "terrain" ? "rgba(120,30,25,.9)" : "rgba(10,18,30,.95)"; ctx.lineWidth = lw(Math.max(2.4, Math.min(4, R * view.k * .22)));
   for (const s in sidoPath) ctx.stroke(sidoPath[s]);
   ctx.strokeStyle = "rgba(8,22,40,.85)"; ctx.lineWidth = lw(1.6); ctx.stroke(landPath);
   ctx.strokeStyle = "rgba(20,28,38,.7)"; ctx.lineWidth = lw(1); ctx.stroke(foreignPath);
@@ -569,9 +569,9 @@ function drawRiverNames(hp) {
 function minHpFor(l) {
   // 시군구 라벨은 확대할수록 나타난다(작은 시군구일수록 더 확대해야). 겹치면 drawLabels에서 생략한다.
   if (l.kind === "metro") return 0;
-  if (l.kind === "gu") return l.pop > 4e5 ? 10 : 14;
+  if (l.kind === "gu") return l.pop > 4e5 ? 6.5 : 8;
   const p = l.pop || 0;
-  return p >= 5e5 ? 0 : p >= 2.5e5 ? 1 : p >= 1e5 ? 2 : p >= 5e4 ? 3 : 4.5;
+  return p >= 5e5 ? 4.5 : p >= 2.5e5 ? 5 : p >= 1e5 ? 5.5 : p >= 5e4 ? 5.8 : 6.2;
 }
 let placed = [];
 // 광역지자체를 먼저 인구 적은 순으로 그린다(큰 곳이 위에 오도록). 시군구 라벨은 그 뒤에 그리며 광역 라벨과 겹치면 생략한다.
@@ -955,7 +955,7 @@ function renderBook() {
     ["지형(고도)", "AWS Terrain Tiles (Mapzen terrarium, SRTM 등 합성)", "–", "m", "z10 타일 화소(약 150m)를 헥스별 평균·최고·표준편차로 집계", "https://registry.opendata.aws/terrain-tiles/"],
     ["토지피복", "ESA WorldCover 10m v200", "2021", "%", "약 100m로 줄여 칸 안 숲·농경지·시가지·초지·수역 비율 계산", "https://esa-worldcover.org/"],
     ["기온·강수량", "WorldClim 2.1 월별 평년값", "1970–2000", "°C·mm", "헥스 중심 값. 최근 기후보다 0.5~1°C 낮을 수 있음", "https://www.worldclim.org/data/worldclim21.html"],
-    ["인구 분포", "WorldPop 1km 격자 + 시군구 주민등록인구로 보정", "2020→" + (s?.population?.year || ""), "명", "격자 분포를 시군구 인구 합계에 맞춰 나눈 추정치", "https://www.worldpop.org/"],
+    ["인구 분포", "WorldPop R2025A 1km 격자 + 시군구 주민등록인구로 보정", (D.meta.popYear || 2025) + "년 격자 → " + (s?.population?.year || "") + "년 시군구", "명", "격자 분포를 시군구 인구 합계에 맞춰 나눈 추정치", "https://www.worldpop.org/"],
     ["하천", "OpenStreetMap 기여자", "–", "–", "주요 하천 38개 이름 기준", "https://www.openstreetmap.org/copyright"],
     ["행정경계", "통계청 2018 시군구 경계 (southkorea-maps)", "2018", "–", "일반구는 시로 합침, 군위군은 대구로 옮김, 광주·전남은 전남광주통합특별시(2026.7.1)로 묶음", "https://github.com/southkorea/southkorea-maps"],
   ];
