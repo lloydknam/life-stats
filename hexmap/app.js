@@ -572,12 +572,18 @@ function minHpFor(l) {
   return l.pop >= 1e6 ? 0 : l.pop >= 5e5 ? 2.2 : l.pop >= 2.5e5 ? 3.2 : l.pop >= 1e5 ? 4.6 : l.pop >= 5e4 ? 7 : 9.5;
 }
 let placed = [];
+// 광역지자체를 먼저 인구 적은 순으로 그린다(큰 곳이 위에 오도록). 시군구 라벨은 그 뒤에 그리며 광역 라벨과 겹치면 생략한다.
+function drawOrder() {
+  const small = labels.filter(l => l.kind !== "metro");
+  const big = labels.filter(l => l.kind === "metro").sort((a, b) => a.pop - b.pop);
+  return [...big, ...small];
+}
 function drawLabels(hp) {
   placed = [];
   const boxes = [];
   ctx.textBaseline = "middle";
   const fs = hp < 4 ? 11.5 : 12.5;
-  for (const l of labels) {
+  for (const l of drawOrder()) {
     if (hp < minHpFor(l)) continue;
     if (l.kind === "metro" && hp > 30 && l.name !== "세종") continue;
     if (!visible(l.x, l.y, 40)) continue;
@@ -587,22 +593,26 @@ function drawLabels(hp) {
     ctx.font = f1; const w1 = ctx.measureText(l.name).width;
     const ps = man(l.pop); ctx.font = f2; const w2 = ctx.measureText(ps).width;
     const dot = big ? 16 : 11, h = big ? 25 : 22, w = 8 + dot + 6 + w1 + 5 + w2 + 10;
-    // 광역시 라벨은 겹치면 위·아래로 밀어 자리를 찾는다 (울산처럼 가까운 도시가 사라지지 않게)
-    let bx = X - w / 2, by = Y - h - 6, box = null;
-    const cands = big
-      ? [[0, 0], [0, 44], [0, -44], [0, 88], [0, -88], [0, 132], [0, -132], [-w * .6, 0], [w * .6, 0], [-w * .6, 44], [w * .6, 44], [-w * .6, -44], [w * .6, -44]]
-      : [[0, 0]];
-    for (const [ox, dy] of cands) {
-      bx = X - w / 2 + ox; by = Y - h - 6 + dy;
-      if (big) bx = Math.min(Math.max(bx, 6), Math.max(6, W - w - 6)); // 화면 밖으로 잘리지 않게
-      const cand = [bx - 2, by - 2, bx + w + 2, by + h + 8];
-      if (!boxes.some(b => !(cand[2] < b[0] || cand[0] > b[2] || cand[3] < b[1] || cand[1] > b[3]))) { box = cand; break; }
+    // 라벨은 제 점(위치) 가까이에 둔다. 자리가 없으면 위·아래·좌·우 순으로 가까운 빈자리를 고르고,
+    // 멀리 떨어진 곳으로 옮기지 않는다. 점에서 떨어뜨린 라벨은 얇은 선으로 점과 잇는다.
+    let bx = X - w / 2, by = Y - h - 6, box = null, lead = false;
+    const clx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6));
+    // 광역지자체: 제 자리(점 위)에 두고, 겹치면 인구가 많은 쪽이 위에 오도록 그린다(drawOrder)
+    const opts = big ? [] : [[X - w / 2, Y - h - 6, false]];
+    for (const [ox, oy, ld] of opts) {
+      if (ox < 2 || ox + w > W - 2) continue;
+      const cand = [ox - 2, oy - 2, ox + w + 2, oy + h + 8];
+      if (!boxes.some(b => !(cand[2] < b[0] || cand[0] > b[2] || cand[3] < b[1] || cand[1] > b[3]))) { bx = ox; by = oy; box = cand; lead = ld; break; }
     }
-    // 광역지자체 라벨은 겹쳐도 빼지 않는다(16곳 모두 표시)
-    if (!box && big) { bx = Math.min(Math.max(X - w / 2, 6), Math.max(6, W - w - 6)); by = Y - h - 6; box = [bx - 2, by - 2, bx + w + 2, by + h + 8]; }
+    // 광역지자체 라벨은 자리가 없어도 빼지 않는다(16곳 모두 표시) — 기본 위치에 겹쳐 둔다
+    if (!box && big) { bx = clx; by = Y - h - 8; box = [bx - 2, by - 2, bx + w + 2, by + h + 8]; }
     if (!box) continue;
     boxes.push(box);
     const on = sel && ((sel.type === "sido" && l.kind === "metro" && sel.sido === l.sido) || (sel.type === "reg" && l.reg === sel.reg));
+    if (lead) { // 점과 라벨을 잇는 선
+      const nx = Math.min(Math.max(X, bx), bx + w), ny = Math.min(Math.max(Y, by), by + h);
+      ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(nx, ny); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.stroke();
+    }
     // 위치 표시 고리
     ctx.beginPath(); ctx.arc(X, Y, 3.6, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fill();
     ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(20,30,45,.9)"; ctx.stroke();
