@@ -20,6 +20,7 @@ const LC_COLS = ["#3e7a3f", "#e0c35a", "#d9584f", "#9aa58a", "#3d82b5"];
 let D, N, R, cx, cy, reg, keyIdx, regHex, regSido, regName, terrain, shade;
 let coastSeg, sggSeg, sidoSeg, ring1 = [], ring2 = [], fogC = [];
 let labels = [], riverLab = [];
+let showLabels = true;
 let mode = "vec", VEC = null, regPath = [], regBox = [], sidoPath = {}, sidoBox = {}, landPath = null, foreignPath = null;
 const isVec = () => mode === "vec" && !!VEC;
 const hctx = document.createElement("canvas").getContext("2d");
@@ -302,6 +303,7 @@ function buildVectors(V) {
   for (const s of Object.keys(V.sido)) { sidoPath[s] = mk(V.sido[s]); sidoBox[s] = bb(V.sido[s]); }
   landPath = mk(V.land); foreignPath = mk(V.foreign);
   $("zmode").hidden = false;
+  $("zlab").onclick = () => { showLabels = !showLabels; $("zlab").classList.toggle("on", showLabels); redraw(); };
   $("zmode").onclick = () => { mode = mode === "vec" ? "hex" : "vec"; $("zmode").classList.toggle("on", mode === "hex"); redraw(); };
 }
 function flyToBox(x0, y0, x1, y1) {
@@ -349,7 +351,7 @@ function draw() {
   }
   drawPOI(hp);
   drawRiverNames(hp);
-  drawLabels(hp);
+  if (showLabels) drawLabels(hp);
   updateScale();
 }
 // 실제 경계 모드: 좌표를 km 그대로 쓰고 변환 행렬로 화면에 맞춤 (y축 뒤집힘)
