@@ -133,3 +133,7 @@ table.src td:nth-child(3),table.src td:nth-child(4){white-space:nowrap;color:var
 }
 
 .zoom button.on{background:#e9c46a;color:#1d1a10}
+/* 모바일: 탭이 더 있다는 신호(오른쪽 페이드) */
+@media (max-width: 720px){
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}
+}

@@ -536,26 +536,35 @@ def geom_rings(g):
     return out
 
 
+def clean(g, tol):
+    """자기교차·얇은 가시 제거 후 위상 보존 단순화. 가시(spike)는 음·양 버퍼로 잘라낸다."""
+    g = shapely.make_valid(g)
+    if tol > 0:
+        g = g.simplify(tol, preserve_topology=True)
+    g = g.buffer(0.02, join_style=2).buffer(-0.02, join_style=2)
+    g = shapely.make_valid(g)
+    return g
+
+
 def stage_vectors():
     groups = load_groups()
     keys = list(groups)
     TOL = float(os.environ.get("VEC_TOL", "0.12"))
-    regions, sido_parts = {}, {}
-    polys = {}
+    # 원본 해상도로 먼저 합친 뒤 한 번만 단순화 → 조각 사이 틈(가시) 방지
+    full = {k: to_km_geom(unary_union(groups[k]).buffer(0)) for k in keys}
+    regions = {k: geom_rings(clean(full[k], TOL)) for k in keys}
+    sido_parts = {}
     for k in keys:
-        g = to_km_geom(unary_union(groups[k]).buffer(0)).buffer(0).simplify(TOL)
-        polys[k] = g
-        regions[k] = geom_rings(g)
         s = SIDO_MERGE.get(k.split("|")[0], k.split("|")[0])
-        sido_parts.setdefault(s, []).append(g)
-    sido = {s: geom_rings(unary_union(v).buffer(0).simplify(TOL)) for s, v in sido_parts.items()}
-    land = unary_union(list(polys.values())).buffer(0)
+        sido_parts.setdefault(s, []).append(full[k])
+    sido = {s: geom_rings(clean(unary_union(v), TOL)) for s, v in sido_parts.items()}
+    land = clean(unary_union(list(full.values())), TOL)
     minx, miny, maxx, maxy = land.bounds
     nb = json.loads((ROOT / "scripts" / "ref" / "neighbors.json").read_text())
     from shapely.geometry import box
     clip = box(minx - 80, miny - 80, maxx + 80, maxy + 80)
     foreign = unary_union([to_km_geom(shape(f["geometry"]).buffer(0)) for f in nb["features"] if f["properties"]["a3"] != "KOR"])
-    foreign = foreign.intersection(clip).buffer(0).simplify(TOL * 2)
+    foreign = clean(foreign.intersection(clip), TOL * 2)
     out = {"meta": {"tol_km": TOL, "unit": "0.1km", "source": "southkorea-maps 2018 시군구, 4326→EPSG:5179"},
            "regions": regions, "sido": sido, "land": geom_rings(land), "foreign": geom_rings(foreign)}
     p = ROOT / "data" / "boundaries.json"
