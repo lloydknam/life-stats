@@ -853,11 +853,9 @@ function renderPanel() {
     if ((METRO.has(s) || s === UNI) && s !== "세종") crumb = `<button class="crumb" data-sido="${s}">‹ ${SIDO_FULL[s]} 전체</button>`;
     html += `${crumb}<h3>${s === "세종" ? "세종특별자치시" : regName[r]}</h3><div class="sub">${SIDO_FULL[s]} · ${s === "세종" ? "특별자치시" : typ}</div>`;
     html += `<div class="sec"><h5>주민</h5>${row("인구", yr, fmtInt(P0) + "명", share(P0))}${row("인구밀도", "", fmtInt(P0 / (D.areas[key] || a.km2)) + "명/km²")}`;
-    for (const [id, nm] of STAT_ROWS) { const v = statValue(id, key); if (v != null) html += row(nm, findInd(id)?.yearSigungu, fmtStat(id, v), rankOf(id, key), id === layer); }
-    if (findInd(layer) && !STAT_ROWS.some(x => x[0] === layer)) {
-      const v = statValue(layer, key); html += row(findInd(layer).name, findInd(layer).yearSigungu, fmtStat(layer, v), rankOf(layer, key), true);
-    }
+    { const pc = statValue("popchg", key); if (pc != null) html += row("인구 증감률", findInd("natural_inc")?.yearSigungu, fmtStat("popchg", pc), rankOf("popchg", key), layer === "popchg"); }
     html += `</div>`;
+    html += catSecs(key, layer);
     html += landSec(a);
   }
   if (selHex >= 0) html += hexSec(selHex);
@@ -868,6 +866,17 @@ function renderPanel() {
   body.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => selectReg(+b.dataset.reg, -1, true));
   body.querySelectorAll("[data-sido]").forEach(b => b.onclick = () => selectSido(b.dataset.sido, true));
   function share(p) { const tot = Object.entries(pop?.sido || {}).filter(([k]) => k !== UNI).reduce((a, [, b]) => a + b, 0); return tot ? `전국의 ${(p / tot * 100).toFixed(1)}%` : ""; }
+}
+// 시군구 패널: 주제(테마)별로 그 시군구에 값이 있는 지표를 전부 보여준다. 값 없는 지표는 숨긴다.
+function catSecs(key, layer) {
+  let h = "";
+  for (const t of D.stats?.themes || []) {
+    if (t.id === "qol") continue;
+    const rows = t.indicators.filter(i => statValue(i.id, key) != null);
+    if (!rows.length) continue;
+    h += `<div class="sec"><h5>${t.id === "pop" ? "인구 구조·가구" : t.name}</h5>` + rows.map(i => row(i.name, i.yearSigungu, fmtStat(i.id, statValue(i.id, key)), rankOf(i.id, key), i.id === layer)).join("") + `</div>`;
+  }
+  return h;
 }
 function row(name, year, val, extra = "", hl = false) {
   return `<div class="row${hl ? " hl" : ""}"><span>${name}${year ? `<small>${year}</small>` : ""}</span><b>${val}${extra ? `<small>${extra}</small>` : ""}</b></div>`;
