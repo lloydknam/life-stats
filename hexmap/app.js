@@ -567,9 +567,11 @@ function drawRiverNames(hp) {
   }
 }
 function minHpFor(l) {
+  // 시군구 라벨은 확대할수록 나타난다(작은 시군구일수록 더 확대해야). 겹치면 drawLabels에서 생략한다.
   if (l.kind === "metro") return 0;
-  if (l.kind === "gu") return l.pop > 4e5 ? 16 : 22;
-  return l.pop >= 1e6 ? 0 : l.pop >= 5e5 ? 2.2 : l.pop >= 2.5e5 ? 3.2 : l.pop >= 1e5 ? 4.6 : l.pop >= 5e4 ? 7 : 9.5;
+  if (l.kind === "gu") return l.pop > 4e5 ? 10 : 14;
+  const p = l.pop || 0;
+  return p >= 5e5 ? 0 : p >= 2.5e5 ? 1 : p >= 1e5 ? 2 : p >= 5e4 ? 3 : 4.5;
 }
 let placed = [];
 // 광역지자체를 먼저 인구 적은 순으로 그린다(큰 곳이 위에 오도록). 시군구 라벨은 그 뒤에 그리며 광역 라벨과 겹치면 생략한다.
