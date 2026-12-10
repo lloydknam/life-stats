@@ -1,4 +1,4 @@
-/* 클사무관의 문명 지도 — 대한민국 헥스 지도 */
+/* 클사무관의 행정지도 — 대한민국 헥스 지도 */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
