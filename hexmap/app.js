@@ -975,7 +975,7 @@ function renderBook() {
     ["행정경계", "통계청 2018 시군구 경계 (southkorea-maps)", "2018", "–", "일반구는 시로 합침, 군위군은 대구로 옮김, 광주·전남은 전남광주통합특별시(2026.7.1)로 묶음", "https://github.com/southkorea/southkorea-maps"],
   ];
   let h = `<p class="lead">이 지도의 지형·수치는 공개 데이터에서 다시 계산했습니다. 헥스 하나는 폭 ${D.meta.hexWidthKm}km, 넓이 약 ${D.meta.hexAreaKm2}km²이며 대한민국 영토는 ${n}개 헥스입니다. 바다 쪽 칸은 땅이 절반 이상일 때만 넣었고, 작은 섬은 한 칸씩 살렸습니다(독도 포함).</p>`;
-  h += `<div class="warn"><b>⚠ 참고용 개인 프로젝트</b><br>통계는 국가데이터처(KOSIS) 공개자료를 「클사무관의 라이프 인덱스」 수집 파이프라인으로 받은 것이고, 지형·인구 분포는 위성·격자 자료를 헥스로 옮긴 추정치입니다. 해석은 가능성의 범위로 봐 주시고, 어떤 기관의 공식 입장도 아닙니다.</div>`;
+  h += `<div class="warn"><b>⚠ 참고용 개인 프로젝트</b><br>통계는 국가데이터처(KOSIS) 공개자료를 「클사무관의 라이프맵」 수집 파이프라인으로 받은 것이고, 지형·인구 분포는 위성·격자 자료를 헥스로 옮긴 추정치입니다. 해석은 가능성의 범위로 봐 주시고, 어떤 기관의 공식 입장도 아닙니다.</div>`;
   h += `<div class="bk"><h3>지형·환경</h3><table class="src"><tr><th>지표</th><th>자료</th><th>시점</th><th>단위</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td><a href="${r[5]}" target="_blank" rel="noopener">${r[1]}</a><small>${r[4]}</small></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table>`;
   if (s) {
     h += `<h3>통계 (국가데이터처 KOSIS · ${s.updated || ""} 수집)</h3><table class="src"><tr><th>지표</th><th>통계</th><th>시점</th><th>단위</th></tr>`;
@@ -988,7 +988,7 @@ function renderBook() {
     h += `</table>`;
   }
   h += `</div><div class="credit"><a href="https://github.com/lloydknam" target="_blank" rel="noopener"><img src="../assets/brand/lockup-dark.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)"></a>
-    <span class="muted"><a style="color:var(--gold2)" href="../">← 클사무관의 라이프 인덱스</a> · 데이터 빌드 ${D.meta.built} · <a style="color:var(--gold2)" href="https://github.com/lloydknam/life-stats/tree/main/hexmap" target="_blank" rel="noopener">소스 코드</a></span></div>`;
+    <span class="muted"><a style="color:var(--gold2)" href="../">← 클사무관의 라이프맵</a> · 데이터 빌드 ${D.meta.built} · <a style="color:var(--gold2)" href="https://github.com/lloydknam/life-stats/tree/main/hexmap" target="_blank" rel="noopener">소스 코드</a></span></div>`;
   $("bookBody").innerHTML = h;
 }
 
