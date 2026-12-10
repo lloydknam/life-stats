@@ -305,7 +305,7 @@ function buildVectors(V) {
   $("zmode").onclick = () => { mode = mode === "vec" ? "hex" : "vec"; $("zmode").classList.toggle("on", mode === "hex"); redraw(); };
 }
 function flyToBox(x0, y0, x1, y1) {
-  const panelH = window.innerWidth >= 900 ? 0 : H * .45, panelW = window.innerWidth >= 900 ? 400 : 0;
+  const panelH = window.innerWidth >= 900 ? 0 : H * .6, panelW = window.innerWidth >= 900 ? 400 : 0;
   const w = Math.max(x1 - x0, 12), h = Math.max(y1 - y0, 12);
   const k = Math.min(60, Math.min((W - panelW - 40) / w, (H - 60 - panelH - 60) / h) * .85);
   flyTo((x0 + x1) / 2 + panelW / 2 / k, (y0 + y1) / 2 - (panelH - 60) / 2 / k + 30 / k, k);
@@ -325,7 +325,7 @@ function draw() {
   raf = 0;
   const hp = R * view.k;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const g = ctx.createRadialGradient(W * .5, H * .45, 50, W * .5, H * .5, Math.max(W, H) * .8);
+  const g = ctx.createRadialGradient(W * .5, H * .6, 50, W * .5, H * .5, Math.max(W, H) * .8);
   g.addColorStop(0, "#1d4f79"); g.addColorStop(1, "#0f2d4c");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (isVec()) drawVec(); else drawHex(hp);
@@ -684,7 +684,7 @@ function flyTo(x, y, k) {
 function flyToHexes(list) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const i of list) { x0 = Math.min(x0, cx[i]); x1 = Math.max(x1, cx[i]); y0 = Math.min(y0, cy[i]); y1 = Math.max(y1, cy[i]); }
-  const panelH = window.innerWidth >= 900 ? 0 : H * .45, panelW = window.innerWidth >= 900 ? 400 : 0;
+  const panelH = window.innerWidth >= 900 ? 0 : H * .6, panelW = window.innerWidth >= 900 ? 400 : 0;
   const w = Math.max(x1 - x0, 12), h = Math.max(y1 - y0, 12);
   const k = Math.min(60, Math.min((W - panelW - 40) / w, (H - 60 - panelH - 60) / h) * .85);
   flyTo((x0 + x1) / 2 + panelW / 2 / k, (y0 + y1) / 2 - (panelH - 60) / 2 / k + 30 / k, k);

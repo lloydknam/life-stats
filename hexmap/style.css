@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs button.more{color:var(--gold2)}
 
 /* 지역 패널 */
-.panel{position:absolute;z-index:15;left:0;right:0;bottom:calc(var(--tabs) + env(safe-area-inset-bottom));max-height:58%;background:#0f1d31f7;border-top:1px solid #e9c46a55;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px #0009;display:flex;flex-direction:column;transition:max-height .25s}
+.panel{position:absolute;z-index:15;left:5%;right:5%;bottom:calc(var(--tabs) + env(safe-area-inset-bottom));max-height:74%;background:#0f1d31f7;border-top:1px solid #e9c46a55;border-radius:16px;box-shadow:0 -10px 40px #0009;display:flex;flex-direction:column;transition:max-height .25s}
 .panel.min{max-height:128px}
 .grab{width:42px;height:5px;border-radius:3px;background:#ffffff33;margin:8px auto 2px;flex:none;cursor:ns-resize}
 .px{position:absolute;right:10px;top:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;font-size:13px}
@@ -126,7 +126,7 @@ table.src td:nth-child(3),table.src td:nth-child(4){white-space:nowrap;color:var
   #app.pop .legend{display:none}
 }
 @media (min-width:900px){
-  .panel{left:auto;right:12px;top:calc(var(--top) + 12px);bottom:calc(var(--tabs) + 12px);width:380px;max-height:none;border-radius:16px;border:1px solid #e9c46a44}
+  .panel{left:auto;right:12px;top:calc(var(--top) + 12px);bottom:calc(var(--tabs) + 12px);width:342px;max-height:none;border-radius:16px;border:1px solid #e9c46a44}
   .panel.min{max-height:none}
   .grab{display:none}
   #app.pop .zoom{right:404px}
