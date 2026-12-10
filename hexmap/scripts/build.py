@@ -448,9 +448,9 @@ out geom;"""
     json.dump(out, open(B / "rivers.json", "w"), ensure_ascii=False)
 
 
-# ───────────────────────── 7. 통계 (클사무관의 라이프맵 데이터 재사용) ─────────────────────────
+# ───────────────────────── 7. 통계 (클사무관의 라이프 인덱스 데이터 재사용) ─────────────────────────
 def stage_stats():
-    local = ROOT.parent / "data" / "data.json"   # 같은 레포(라이프맵) 데이터
+    local = ROOT.parent / "data" / "data.json"   # 같은 레포(라이프 인덱스) 데이터
     raw = local.read_bytes() if local.exists() else get("https://raw.githubusercontent.com/lloydknam/life-stats/main/data/data.json")
     (B / "lifestats.json").write_bytes(raw)
     log("life-stats data", len(raw) // 1024, "KB")
