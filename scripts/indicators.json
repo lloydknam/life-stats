@@ -153,6 +153,55 @@
           },
           "source": "국가데이터처 인구총조사(등록센서스)",
           "note": "가구원이 모두 65세 이상인 일반가구 ÷ 일반가구"
+        },
+        {
+          "id": "old_dep",
+          "name": "노년부양비(65세 이상 ÷ 15~64세)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1IN2030",
+          "itmId": "T3",
+          "objL1": "01",
+          "objL2": "ALL",
+          "regionDim": 2,
+          "source": "국가데이터처 인구총조사(등록센서스)",
+          "note": "생산연령(15~64세) 100명당 고령(65세 이상) 인구"
+        },
+        {
+          "id": "total_dep",
+          "name": "총부양비(유소년+노년 ÷ 생산연령)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1IN2030",
+          "itmId": "T1",
+          "objL1": "01",
+          "objL2": "ALL",
+          "regionDim": 2,
+          "source": "국가데이터처 인구총조사(등록센서스)",
+          "note": "생산연령(15~64세) 100명당 부양 대상 인구"
+        },
+        {
+          "id": "foreign_rate",
+          "name": "외국인 주민 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1IN1502",
+          "itmId": "T100",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T140"
+            },
+            "den": {
+              "itmId": "T100"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 인구·가구 현황",
+          "note": "외국인 수 ÷ 총인구"
         }
       ]
     },
@@ -258,6 +307,21 @@
           },
           "source": "건강보험심사평가원 의료인력 현황",
           "note": "요양기관 근무 간호사 ÷ 주민등록인구(근무지 기준)"
+        },
+        {
+          "id": "age_std_death",
+          "name": "연령표준화 사망률",
+          "unit": "십만 명당",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1B34E13",
+          "itmId": "T7",
+          "objL1": "0",
+          "objL2": "ALL",
+          "objL3": "0",
+          "regionDim": 2,
+          "source": "국가데이터처 사망원인통계",
+          "note": "인구 고령화 영향을 뺀 사망률(사망원인 전체·성별 계)"
         }
       ]
     },
@@ -597,6 +661,49 @@
           "itmId": "T10",
           "objL1": "ALL",
           "source": "국가데이터처(국토교통부 자료)"
+        },
+        {
+          "id": "apt_rate",
+          "name": "아파트 거주 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JC1505",
+          "itmId": "T102",
+          "objL1": "ALL",
+          "objL2": "0",
+          "ratio": {
+            "num": {
+              "itmId": "T102"
+            },
+            "den": {
+              "itmId": "T00"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 인구총조사(등록센서스)",
+          "note": "아파트 거주 일반가구 ÷ 일반가구"
+        },
+        {
+          "id": "multi_house_rate",
+          "name": "다가구주택 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1MH2090",
+          "itmId": "T40",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T40"
+            },
+            "den": {
+              "itmId": "T10"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 인구주택총조사(부가자료)",
+          "note": "다가구(구분거처 반영) 주택 ÷ 주택 전체"
         }
       ]
     },
