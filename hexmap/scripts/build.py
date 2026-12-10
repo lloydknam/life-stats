@@ -17,7 +17,7 @@ from pyproj import Transformer
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 B = ROOT / "build"
 B.mkdir(exist_ok=True)
-W_KM = float(os.environ.get("HEX_W", "2.0"))   # 헥스 폭(km), 기본 2km
+W_KM = float(os.environ.get("HEX_W", "4.0"))   # 헥스 폭(km), 기본 4km
 R_KM = W_KM / math.sqrt(3)      # 중심~꼭짓점
 HEX_AREA = W_KM * W_KM * math.sqrt(3) / 2
 TO = Transformer.from_crs("EPSG:4326", "EPSG:5179", always_xy=True)
