@@ -233,7 +233,14 @@ function layerColors(id) {
   // 색별로 묶어 그리기
   const groups = new Map();
   for (let i = 0; i < N; i++) { let g = groups.get(col[i]); if (!g) groups.set(col[i], g = []); g.push(i); }
-  return colorCache[id] = {col, groups: [...groups], leg, regCol};
+  // 축소 시(헥스가 아주 작을 때) 쓸 지역 대표색: 지역 안에서 가장 많은 색
+  let regLod = regCol;
+  if (!regLod) {
+    const cnt = D.keys.map(() => new Map());
+    for (let i = 0; i < N; i++) { const m = cnt[reg[i]]; m.set(col[i], (m.get(col[i]) || 0) + 1); }
+    regLod = cnt.map(m => { let best = "#555", bn = -1; for (const [c, n] of m) if (n > bn) { bn = n; best = c; } return best; });
+  }
+  return colorCache[id] = {col, groups: [...groups], leg, regCol, regLod};
 }
 
 /* ── 라벨 ── */
@@ -341,12 +348,14 @@ function drawVec() {
   ctx.fillStyle = "#33404e"; ctx.fill(foreignPath, "evenodd");
   ctx.fillStyle = "#c9b98a"; ctx.fill(landPath, "evenodd");
   ctx.save(); ctx.clip(landPath, "evenodd");
-  if (L.regCol) {
-    for (let p = 0; p < regPath.length; p++) if (regPath[p]) { ctx.fillStyle = L.regCol[p]; ctx.fill(regPath[p], "evenodd"); }
+  const hpx = R * k, vx0 = view.x - W / (2 * k) - 2, vx1 = view.x + W / (2 * k) + 2, vy0 = view.y - H / (2 * k) - 2, vy1 = view.y + H / (2 * k) + 2;
+  if (L.regCol || (hpx < 3 && L.regLod)) {
+    const rc = L.regCol || L.regLod;
+    for (let p = 0; p < regPath.length; p++) if (regPath[p]) { ctx.fillStyle = rc[p]; ctx.fill(regPath[p], "evenodd"); }
   } else {
     for (const [c, idx] of L.groups) {
       ctx.beginPath();
-      for (const i of idx) kHex(cx[i], cy[i], R);
+      for (const i of idx) { if (cx[i] < vx0 || cx[i] > vx1 || cy[i] < vy0 || cy[i] > vy1) continue; kHex(cx[i], cy[i], R); }
       ctx.fillStyle = c; ctx.fill();
     }
   }
