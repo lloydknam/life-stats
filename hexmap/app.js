@@ -20,6 +20,9 @@ const LC_COLS = ["#3e7a3f", "#e0c35a", "#d9584f", "#9aa58a", "#3d82b5"];
 let D, N, R, cx, cy, reg, keyIdx, regHex, regSido, regName, terrain, shade;
 let coastSeg, sggSeg, sidoSeg, ring1 = [], ring2 = [], fogC = [];
 let labels = [], riverLab = [];
+let mode = "vec", VEC = null, regPath = [], regBox = [], sidoPath = {}, sidoBox = {}, landPath = null, foreignPath = null;
+const isVec = () => mode === "vec" && !!VEC;
+const hctx = document.createElement("canvas").getContext("2d");
 let W = 0, H = 0, DPR = 1;
 const view = {x: 0, y: 0, k: 1};
 let layer = "terrain", sel = null, selHex = -1, selSeg = null;
@@ -65,7 +68,9 @@ const CORN = [...Array(6)].map((_, i) => [Math.cos((60 * i + 30) * Math.PI / 180
 
 /* ── 데이터 준비 ── */
 async function load() {
-  D = await (await fetch("data/map.json", {cache: "no-cache"})).json();
+  const [dj, vj] = await Promise.all([fetch("data/map.json", {cache: "no-cache"}).then(r => r.json()),
+    fetch("data/boundaries.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  D = dj;
   N = D.q.length; R = D.meta.R;
   cx = new Float64Array(N); cy = new Float64Array(N); reg = Int32Array.from(D.reg);
   keyIdx = new Map();
@@ -102,6 +107,7 @@ async function load() {
   classifyTerrain();
   buildLabels();
   buildRiverLabels();
+  buildVectors(vj);
 }
 
 /* ── 지형 분류 ── */
@@ -182,7 +188,7 @@ function sidoStat(id, s) {
 let colorCache = {};
 function layerColors(id) {
   if (colorCache[id]) return colorCache[id];
-  const col = new Array(N); let leg;
+  const col = new Array(N); let leg, regCol = null;
   const A = D.meta.hexAreaKm2;
   if (id === "terrain") {
     for (let i = 0; i < N; i++) { const base = hex2rgb(T_COL[terrain[i]]); const d = (shade[i] - 1) * .05; col[i] = rgb(d > 0 ? mix(base, [255, 255, 255], d) : mix(base, [0, 0, 0], -d)); }
@@ -219,6 +225,7 @@ function layerColors(id) {
       : ind.higherIsBetter === true ? P_GOOD : ind.higherIsBetter === false ? P_GOOD.map(s => [1 - s[0], s[1]]).reverse() : P_SEQ;
     const rc = vals.map(v => v == null ? "#46505e" : rgb(ramp(pal, (v - lo) / (hi - lo || 1))));
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
+    regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
     leg = {title: ind.name, sub: `${ind.unit || ""} · ${ind.yearSigungu || ""} · 시군구`, grad: pal, ticks: [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
@@ -226,7 +233,7 @@ function layerColors(id) {
   // 색별로 묶어 그리기
   const groups = new Map();
   for (let i = 0; i < N; i++) { let g = groups.get(col[i]); if (!g) groups.set(col[i], g = []); g.push(i); }
-  return colorCache[id] = {col, groups: [...groups], leg};
+  return colorCache[id] = {col, groups: [...groups], leg, regCol};
 }
 
 /* ── 라벨 ── */
@@ -258,6 +265,27 @@ function buildRiverLabels() {
     .sort((a, b) => b.len - a.len);
 }
 
+/* ── 실제 경계(벡터) ── */
+function buildVectors(V) {
+  if (!V) { mode = "hex"; return; }
+  VEC = V;
+  const mk = rings => { const p = new Path2D(); for (const a of rings) { if (a.length < 6) continue; p.moveTo(a[0] / 10, a[1] / 10); for (let i = 2; i < a.length; i += 2) p.lineTo(a[i] / 10, a[i + 1] / 10); p.closePath(); } return p; };
+  const bb = rings => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const a of rings) for (let i = 0; i < a.length; i += 2) { const x = a[i] / 10, y = a[i + 1] / 10; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
+  regPath = D.keys.map(k => V.regions[k] && V.regions[k].length ? mk(V.regions[k]) : null);
+  regBox = D.keys.map(k => V.regions[k] && V.regions[k].length ? bb(V.regions[k]) : null);
+  sidoPath = {}; sidoBox = {};
+  for (const s of Object.keys(V.sido)) { sidoPath[s] = mk(V.sido[s]); sidoBox[s] = bb(V.sido[s]); }
+  landPath = mk(V.land); foreignPath = mk(V.foreign);
+  $("zmode").hidden = false;
+  $("zmode").onclick = () => { mode = mode === "vec" ? "hex" : "vec"; $("zmode").classList.toggle("on", mode === "hex"); redraw(); };
+}
+function flyToBox(x0, y0, x1, y1) {
+  const panelH = window.innerWidth >= 900 ? 0 : H * .45, panelW = window.innerWidth >= 900 ? 400 : 0;
+  const w = Math.max(x1 - x0, 12), h = Math.max(y1 - y0, 12);
+  const k = Math.min(60, Math.min((W - panelW - 40) / w, (H - 60 - panelH - 60) / h) * .85);
+  flyTo((x0 + x1) / 2 + panelW / 2 / k, (y0 + y1) / 2 - (panelH - 60) / 2 / k + 30 / k, k);
+}
+
 /* ── 그리기 ── */
 let raf = 0;
 const redraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
@@ -270,38 +298,13 @@ function visible(x, y, pad) { const X = sx(x), Y = sy(y); return X > -pad && X <
 
 function draw() {
   raf = 0;
-  const k = view.k, hp = R * k;           // 헥스 반지름(px)
+  const hp = R * view.k;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  // 바다
   const g = ctx.createRadialGradient(W * .5, H * .45, 50, W * .5, H * .5, Math.max(W, H) * .8);
   g.addColorStop(0, "#1d4f79"); g.addColorStop(1, "#0f2d4c");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const pad = hp * 2, rr = hp + .45;
-  // 얕은 바다 2겹
-  for (const [arr, c] of [[ring2, "#235f8d"], [ring1, "#2f75a5"]]) {
-    ctx.beginPath();
-    for (const [x, y] of arr) if (visible(x, y, pad)) hexPath(ctx, sx(x), sy(y), rr);
-    ctx.fillStyle = c; ctx.fill();
-  }
-  // 안개(이웃나라)
-  ctx.beginPath();
-  for (const [x, y] of fogC) if (visible(x, y, pad)) hexPath(ctx, sx(x), sy(y), rr);
-  ctx.fillStyle = "#33404e"; ctx.fill();
-  if (hp > 5) { ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1; ctx.stroke(); }
-  // 땅
-  const L = layerColors(layer) || layerColors("terrain");
-  for (const [c, idx] of L.groups) {
-    ctx.beginPath();
-    for (const i of idx) if (visible(cx[i], cy[i], pad)) hexPath(ctx, sx(cx[i]), sy(cy[i]), rr);
-    ctx.fillStyle = c; ctx.fill();
-  }
-  // 헥스 격자선
-  if (hp > 6) {
-    ctx.beginPath();
-    for (let i = 0; i < N; i++) if (visible(cx[i], cy[i], pad)) hexPath(ctx, sx(cx[i]), sy(cy[i]), hp);
-    ctx.strokeStyle = `rgba(20,25,20,${Math.min(.22, (hp - 6) / 40 + .06)})`; ctx.lineWidth = 1; ctx.stroke();
-  }
-  if (layer === "terrain" && hp >= 9) drawGlyphs(hp);
+  if (isVec()) drawVec(); else drawHex(hp);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   // 하천
   if (D.rivers.length && (layer === "terrain" || layer === "lc" || layer === "elev" || hp > 10)) {
     ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -319,11 +322,81 @@ function draw() {
       ctx.stroke();
     }
   }
+  drawPOI(hp);
+  drawRiverNames(hp);
+  drawLabels(hp);
+  updateScale();
+}
+// 실제 경계 모드: 좌표를 km 그대로 쓰고 변환 행렬로 화면에 맞춤 (y축 뒤집힘)
+function kT() { const k = view.k; ctx.setTransform(DPR * k, 0, 0, -DPR * k, DPR * (W / 2 - view.x * k), DPR * (H / 2 + view.y * k)); }
+function kHex(x, y, rr) {
+  ctx.moveTo(x + rr * CORN[0][0], y + rr * CORN[0][1]);
+  for (let e = 1; e < 6; e++) ctx.lineTo(x + rr * CORN[e][0], y + rr * CORN[e][1]);
+  ctx.closePath();
+}
+function drawVec() {
+  const k = view.k, lw = w => w / k;   // CSS px → km
+  const L = layerColors(layer) || layerColors("terrain");
+  kT();
+  ctx.fillStyle = "#33404e"; ctx.fill(foreignPath, "evenodd");
+  ctx.fillStyle = "#c9b98a"; ctx.fill(landPath, "evenodd");
+  ctx.save(); ctx.clip(landPath, "evenodd");
+  if (L.regCol) {
+    for (let p = 0; p < regPath.length; p++) if (regPath[p]) { ctx.fillStyle = L.regCol[p]; ctx.fill(regPath[p], "evenodd"); }
+  } else {
+    for (const [c, idx] of L.groups) {
+      ctx.beginPath();
+      for (const i of idx) kHex(cx[i], cy[i], R);
+      ctx.fillStyle = c; ctx.fill();
+    }
+  }
+  ctx.restore();
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.strokeStyle = layer === "terrain" ? "rgba(60,40,20,.5)" : "rgba(15,25,40,.45)"; ctx.lineWidth = lw(.8);
+  for (const p of regPath) if (p) ctx.stroke(p);
+  ctx.strokeStyle = layer === "terrain" ? "rgba(120,30,25,.85)" : "rgba(10,18,30,.9)"; ctx.lineWidth = lw(Math.max(1.2, Math.min(2.4, R * view.k * .14)));
+  for (const s in sidoPath) ctx.stroke(sidoPath[s]);
+  ctx.strokeStyle = "rgba(8,22,40,.85)"; ctx.lineWidth = lw(1.6); ctx.stroke(landPath);
+  ctx.strokeStyle = "rgba(20,28,38,.7)"; ctx.lineWidth = lw(1); ctx.stroke(foreignPath);
+  if (sel) {
+    const path = sel.type === "reg" ? regPath[sel.reg] : sidoPath[sel.sido];
+    if (path) {
+      ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = lw(5); ctx.stroke(path);
+      ctx.strokeStyle = "#f4d58d"; ctx.lineWidth = lw(2.4); ctx.stroke(path);
+    }
+  }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+function drawHex(hp) {
+  const rr = hp + .45;
+  // 얕은 바다 2겹
+  for (const [arr, c] of [[ring2, "#235f8d"], [ring1, "#2f75a5"]]) {
+    ctx.beginPath();
+    for (const [x, y] of arr) if (visible(x, y, hp * 2)) hexPath(ctx, sx(x), sy(y), rr);
+    ctx.fillStyle = c; ctx.fill();
+  }
+  // 안개(이웃나라)
+  ctx.beginPath();
+  for (const [x, y] of fogC) if (visible(x, y, hp * 2)) hexPath(ctx, sx(x), sy(y), rr);
+  ctx.fillStyle = "#33404e"; ctx.fill();
+  if (hp > 5) { ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1; ctx.stroke(); }
+  // 땅
+  const L = layerColors(layer) || layerColors("terrain");
+  for (const [c, idx] of L.groups) {
+    ctx.beginPath();
+    for (const i of idx) if (visible(cx[i], cy[i], hp * 2)) hexPath(ctx, sx(cx[i]), sy(cy[i]), rr);
+    ctx.fillStyle = c; ctx.fill();
+  }
+  if (hp > 6) {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) if (visible(cx[i], cy[i], hp * 2)) hexPath(ctx, sx(cx[i]), sy(cy[i]), hp);
+    ctx.strokeStyle = `rgba(20,25,20,${Math.min(.22, (hp - 6) / 40 + .06)})`; ctx.lineWidth = 1; ctx.stroke();
+  }
+  if (layer === "terrain" && hp >= 9) drawGlyphs(hp);
   // 경계
   segs(coastSeg, "rgba(8,22,40,.75)", Math.max(1, Math.min(2.2, hp * .12)));
   if (hp > 2.5) segs(sggSeg, layer === "terrain" ? "rgba(60,40,20,.55)" : "rgba(15,25,40,.45)", Math.max(.6, Math.min(1.6, hp * .07)), hp > 8 ? [Math.max(2, hp * .3), Math.max(2, hp * .2)] : null);
   segs(sidoSeg, layer === "terrain" ? "rgba(120,30,25,.85)" : "rgba(10,18,30,.9)", Math.max(1.2, Math.min(3, hp * .16)));
-  // 선택
   if (selSeg) {
     segs(selSeg, "rgba(0,0,0,.5)", Math.max(4, Math.min(7, hp * .4)));
     segs(selSeg, "#f4d58d", Math.max(2, Math.min(3.5, hp * .2)));
@@ -332,10 +405,6 @@ function draw() {
     ctx.beginPath(); hexPath(ctx, sx(cx[selHex]), sy(cy[selHex]), hp);
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
   }
-  drawPOI(hp);
-  drawRiverNames(hp);
-  drawLabels(hp);
-  updateScale();
 }
 function segs(a, color, w, dash) {
   ctx.beginPath();
@@ -626,6 +695,17 @@ function tap(X, Y) {
       return;
     }
   }
+  if (isVec()) {
+    const x = wx(X), y = wy(Y); let f = -1;
+    for (let p = 0; p < regPath.length; p++) {
+      const b = regBox[p]; if (!b || x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+      if (hctx.isPointInPath(regPath[p], x, y, "evenodd")) { f = p; break; }
+    }
+    if (f < 0) { closePanel(); return; }
+    const s = regSido[f];
+    if (METRO.has(s) && s !== "세종" && R * view.k < 7) selectSido(s, false); else selectReg(f, -1, false);
+    return;
+  }
   const [q, r] = axial(wx(X), wy(Y));
   const i = keyIdx.get(hkey(q, r));
   if (i === undefined) { closePanel(); return; }
@@ -648,14 +728,18 @@ function edgesOf(set) {
 function hexSet(list) { const s = new Set(list); s.list = list; return s; }
 function selectReg(r, hexI = -1, fly = false) {
   sel = {type: "reg", reg: r, sido: regSido[r]}; selHex = hexI;
-  selSeg = edgesOf(hexSet(regHex[r]));
-  renderPanel(); if (fly) flyToHexes(regHex[r]); redraw(); setHash();
+  selSeg = isVec() ? null : edgesOf(hexSet(regHex[r]));
+  renderPanel();
+  if (fly) { if (isVec() && regBox[r]) flyToBox(...regBox[r]); else flyToHexes(regHex[r]); }
+  redraw(); setHash();
 }
 function selectSido(s, fly = false, hexI = -1) {
   const list = []; D.keys.forEach((k, r) => { if (regSido[r] === s) list.push(...regHex[r]); });
   sel = {type: "sido", sido: s}; selHex = hexI;
-  selSeg = edgesOf(hexSet(list));
-  renderPanel(); if (fly) flyToHexes(list); redraw(); setHash();
+  selSeg = isVec() ? null : edgesOf(hexSet(list));
+  renderPanel();
+  if (fly) { if (isVec() && sidoBox[s]) flyToBox(...sidoBox[s]); else flyToHexes(list); }
+  redraw(); setHash();
 }
 function closePanel() { sel = null; selHex = -1; selSeg = null; $("panel").hidden = true; $("app").classList.remove("pop"); redraw(); setHash(); }
 $("panelX").onclick = closePanel;

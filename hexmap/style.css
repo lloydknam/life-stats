@@ -131,3 +131,5 @@ table.src td:nth-child(3),table.src td:nth-child(4){white-space:nowrap;color:var
   .grab{display:none}
   #app.pop .zoom{right:404px}
 }
+
+.zoom button.on{background:#e9c46a;color:#1d1a10}

@@ -120,7 +120,7 @@ def to_km_geom(g):
 
 
 # ───────────────────────── 1. 격자 ─────────────────────────
-def stage_grid():
+def load_groups():
     src_p = B / "skorea-mun.json"
     if not src_p.exists():
         log("download municipalities")
@@ -141,6 +141,11 @@ def stage_grid():
             name = "미추홀구"
         g = shape(f["geometry"]).buffer(0)
         groups.setdefault(f"{sido}|{name}", []).append(g)
+    return groups
+
+
+def stage_grid():
+    groups = load_groups()
     keys = list(groups)
     polys = [to_km_geom(unary_union(groups[k]).buffer(0)).simplify(0.03) for k in keys]
     log("regions", len(keys))
@@ -511,8 +516,55 @@ def stage_assemble():
     log("map.json", p.stat().st_size // 1024, "KB", "hexes", n)
 
 
+# ───────────────────────── 4. 실제 경계 벡터 ─────────────────────────
+SIDO_MERGE = {"광주": "전남광주", "전남": "전남광주"}
+
+
+def ring_ints(coords):
+    a = np.asarray(coords, dtype=float)
+    return np.round(a[:-1] * 10).astype(int).ravel().tolist()   # 0.1 km 단위 정수
+
+
+def geom_rings(g):
+    out = []
+    for part in getattr(g, "geoms", [g]):
+        if part.is_empty or part.geom_type != "Polygon":
+            continue
+        out.append(ring_ints(part.exterior.coords))
+        for h in part.interiors:
+            out.append(ring_ints(h.coords))
+    return out
+
+
+def stage_vectors():
+    groups = load_groups()
+    keys = list(groups)
+    TOL = float(os.environ.get("VEC_TOL", "0.12"))
+    regions, sido_parts = {}, {}
+    polys = {}
+    for k in keys:
+        g = to_km_geom(unary_union(groups[k]).buffer(0)).buffer(0).simplify(TOL)
+        polys[k] = g
+        regions[k] = geom_rings(g)
+        s = SIDO_MERGE.get(k.split("|")[0], k.split("|")[0])
+        sido_parts.setdefault(s, []).append(g)
+    sido = {s: geom_rings(unary_union(v).buffer(0).simplify(TOL)) for s, v in sido_parts.items()}
+    land = unary_union(list(polys.values())).buffer(0)
+    minx, miny, maxx, maxy = land.bounds
+    nb = json.loads((ROOT / "scripts" / "ref" / "neighbors.json").read_text())
+    from shapely.geometry import box
+    clip = box(minx - 80, miny - 80, maxx + 80, maxy + 80)
+    foreign = unary_union([to_km_geom(shape(f["geometry"]).buffer(0)) for f in nb["features"] if f["properties"]["a3"] != "KOR"])
+    foreign = foreign.intersection(clip).buffer(0).simplify(TOL * 2)
+    out = {"meta": {"tol_km": TOL, "unit": "0.1km", "source": "southkorea-maps 2018 시군구, 4326→EPSG:5179"},
+           "regions": regions, "sido": sido, "land": geom_rings(land), "foreign": geom_rings(foreign)}
+    p = ROOT / "data" / "boundaries.json"
+    p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log("boundaries.json", p.stat().st_size // 1024, "KB", "regions", len(regions))
+
+
 STAGES = {"grid": stage_grid, "elev": stage_elev, "landcover": stage_landcover, "climate": stage_climate,
-          "pop": stage_pop, "rivers": stage_rivers, "stats": stage_stats, "assemble": stage_assemble}
+          "pop": stage_pop, "rivers": stage_rivers, "stats": stage_stats, "assemble": stage_assemble, "vectors": stage_vectors}
 
 if __name__ == "__main__":
     args = sys.argv[1:] or ["all"]

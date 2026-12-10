@@ -34,7 +34,7 @@ jobs:
       - name: 빌드
         run: |
           STAGES="${{ github.event.inputs.stages }}"
-          if [ -z "$STAGES" ]; then STAGES="stats assemble"; fi
+          if [ -z "$STAGES" ]; then STAGES="stats assemble vectors"; fi
           mkdir -p build
           # 부분 실행이면 저장해 둔 중간결과를 씀
           if [ "$STAGES" != "all" ]; then cp data/build/*.json build/ 2>/dev/null || true; fi
