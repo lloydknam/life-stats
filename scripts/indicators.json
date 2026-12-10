@@ -758,30 +758,6 @@
           ],
           "source": "국가데이터처(경찰청 자료)",
           "note": "시도 단위만 공표. 발생건수 ÷ 주민등록인구"
-        },
-        {
-          "id": "car_fail_rate",
-          "name": "자동차 정기검사 부적합률",
-          "unit": "%",
-          "higherIsBetter": false,
-          "orgId": "426",
-          "tblId": "DT_426002_001",
-          "itmId": "T001",
-          "objL1": "ALL",
-          "objL2": "B01",
-          "objL3": "C01",
-          "objL4": "D01",
-          "ratio": {
-            "num": {
-              "itmId": "T002"
-            },
-            "den": {
-              "itmId": "T001"
-            },
-            "scale": 100
-          },
-          "source": "한국교통안전공단 자동차검사현황",
-          "note": "부적합 대수 ÷ 검사 대수(전체·전체 차종·전체 규모)"
         }
       ]
     },
