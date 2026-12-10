@@ -569,9 +569,14 @@ function drawLabels(hp) {
     ctx.font = f1; const w1 = ctx.measureText(l.name).width;
     const ps = man(l.pop); ctx.font = f2; const w2 = ctx.measureText(ps).width;
     const dot = big ? 16 : 11, h = big ? 25 : 22, w = 8 + dot + 6 + w1 + 5 + w2 + 10;
-    const bx = X - w / 2, by = Y - h - 6;
-    const box = [bx - 2, by - 2, bx + w + 2, by + h + 8];
-    if (boxes.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
+    // 광역시 라벨은 겹치면 위·아래로 밀어 자리를 찾는다 (울산처럼 가까운 도시가 사라지지 않게)
+    let bx = X - w / 2, by = Y - h - 6, box = null;
+    for (const dy of big ? [0, 44, -44, 88, -88] : [0]) {
+      bx = X - w / 2; by = Y - h - 6 + dy;
+      const cand = [bx - 2, by - 2, bx + w + 2, by + h + 8];
+      if (!boxes.some(b => !(cand[2] < b[0] || cand[0] > b[2] || cand[3] < b[1] || cand[1] > b[3]))) { box = cand; break; }
+    }
+    if (!box) continue;
     boxes.push(box);
     const on = sel && ((sel.type === "sido" && l.kind === "metro" && sel.sido === l.sido) || (sel.type === "reg" && l.reg === sel.reg));
     // 위치 표시 고리
