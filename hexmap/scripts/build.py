@@ -3,7 +3,7 @@
 단계별로 build/ 에 중간 결과를 저장하고, 마지막에 data/map.json 을 만든다.
   python scripts/build.py [grid elev landcover climate pop rivers stats assemble | all]
 
-헥스: 꼭짓점이 위로 향한(pointy-top) 정육각형, 폭(평행한 두 변 사이) 4 km, 넓이 ≈ 13.86 km².
+헥스: 꼭짓점이 위로 향한(pointy-top) 정육각형, 폭(평행한 두 변 사이) 2 km, 넓이 ≈ 13.86 km².
 좌표계: EPSG:5179(UTM-K, m) → km 로 바꿔 원점을 빼서 저장.
 """
 import io, json, math, os, pathlib, re, sys, time, zipfile, urllib.request, urllib.parse
@@ -17,7 +17,7 @@ from pyproj import Transformer
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 B = ROOT / "build"
 B.mkdir(exist_ok=True)
-W_KM = float(os.environ.get("HEX_W", "4.0"))   # 헥스 폭(km), 기본 4km
+W_KM = float(os.environ.get("HEX_W", "2.0"))   # 헥스 폭(km), 기본 4km
 R_KM = W_KM / math.sqrt(3)      # 중심~꼭짓점
 HEX_AREA = W_KM * W_KM * math.sqrt(3) / 2
 TO = Transformer.from_crs("EPSG:4326", "EPSG:5179", always_xy=True)
