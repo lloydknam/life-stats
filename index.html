@@ -163,6 +163,12 @@ details.all[open] summary::before{content:"－ ";}
 .chips a:hover{border-color:var(--hi);color:var(--hi)}
 .srcs{margin-top:26px;font-size:14.5px;color:var(--mute)}
 .srcs b{color:var(--text)}
+.waittag{display:block;font-size:11px;color:#8a5a00;margin-top:3px;font-weight:650}
+.empty-state{margin:16px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);color:var(--mute);font-size:14px}
+.empty-state b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
+.empty-state p{margin:0 0 5px}
+.empty-state small{font-size:12px}
+.map-empty{margin:8px 0}
 .mnav{display:none;margin-bottom:10px}
 .mnav a{display:inline-block;font-size:14px;font-weight:650;color:var(--hi);text-decoration:none;padding:6px 2px}
 .rail .home-link{display:block;font-size:15.5px;font-weight:700;color:var(--hi);text-decoration:none;padding:4px 10px 0}
@@ -352,7 +358,7 @@ function pick(ordered,n=3){
 }
 
 function panel(title,items,info,nameOf,yearLabel){
-  if(!items.length) return "";
+  if(!items.length) return `<section class="panel"><h3>${title}</h3><div class="empty-state"><b>통계 연계 대기</b><p>이 지표의 공식 통계표와 시군구 자료를 연결하는 작업이 남아 있습니다.</p><small>${esc(info.source||"공식 통계")} · 실제 값이 확보되면 순위와 지도가 자동으로 표시됩니다.</small></div></section>`;
   const hib=info.higherIsBetter;
   const best=rankList(items,hib);
   const vals=best.map(x=>x.v), fmt=fmtFn(vals,info.unit), pl=plain(vals,info.unit);
@@ -373,14 +379,17 @@ function panel(title,items,info,nameOf,yearLabel){
 function renderHome(){
   const d=S.d, th=d.themes.filter(t=>t.id!=="qol"), lab=d.themes.find(t=>t.id==="qol");
   const nInd=th.reduce((a,t)=>a+t.indicators.length,0);
-  const sg=th.flatMap(t=>t.indicators).filter(i=>i.yearSigungu).length;
+  const allInd=th.flatMap(t=>t.indicators);
+  const populated=allInd.filter(i=>Object.keys(d.values[i.id]||{}).length>0||Object.keys((d.sidoValues||{})[i.id]||{}).length>0);
+  const pending=allInd.length-populated.length;
+  const sg=populated.filter(i=>Object.keys(d.values[i.id]||{}).length>0).length;
   const srcs=[...new Set(th.flatMap(t=>t.indicators.map(i=>(i.source||"").replace(/\(.*?\)/g,"").trim())).filter(Boolean))];
-  const chip=i=>`<a href="#${i.id}">${esc(i.name)}</a>`;
+  const chip=i=>`<a href="#${i.id}" title="${esc(i.source||"공식 통계")}">${esc(i.name)}${i.status==="연계 대기"?'<small class="waittag">연계 대기</small>':""}</a>`;
   $("card").innerHTML=`<div class="home">
     <div class="hero"><img src="assets/clerk.jpg" alt="클사무관"><div>
       <h2>우리 동네 삶의 질,<br><em>${th.length}개 분야 ${nInd}개 지표</em>로 비교해 보세요</h2>
-      <p>클사무관의 라이프 인덱스는 국가데이터처(KOSIS) 등 공식 통계를 모아 광역 17개 시도와 기초 ${d.regions.length}개 시군구의 순위를 한눈에 보여줍니다. 지표를 고르면 상위·하위 3곳과 지도가 바로 나옵니다.</p></div></div>
-    <div class="stats"><div><b>${th.length}</b><span>분야</span></div><div><b>${nInd}</b><span>지표 (시군구 비교 ${sg}개)</span></div><div><b>${d.sidos.length}</b><span>광역 시도</span></div><div><b>${d.regions.length}</b><span>기초 시군구</span></div></div>
+      <p>국가데이터처(KOSIS)와 행정안전부·지방재정365 등 공식 통계를 바탕으로 광역 17개 시도와 기초 ${d.regions.length}개 시군구를 비교합니다. 등록된 모든 지표를 살펴볼 수 있으며, 통계값이 확보된 지표는 순위와 지도로, 추가 지표는 출처와 함께 연계 대기 상태로 표시합니다.</p></div></div>
+    <div class="stats"><div><b>${th.length}</b><span>분야</span></div><div><b>${nInd}</b><span>전체 등록 지표</span></div><div><b>${populated.length}</b><span>통계값 확보 지표</span></div><div><b>${pending}</b><span>추가 연계 대기</span></div></div>
     <ol class="how"><li>아래에서 분야와 지표를 고릅니다</li><li>광역·기초 상위 3, 하위 3과 지도를 봅니다</li><li>지역 이름을 검색하거나 군·시·자치구끼리 비교합니다</li></ol>
     <h3 class="sec">분야별 지표</h3>
     <div class="tcards">${th.map((t,k)=>`<div class="tcard"><h4><i>${k+1}.</i>${esc(t.name)}<small>${t.indicators.length}개</small></h4><div class="chips">${t.indicators.map(chip).join("")}</div></div>`).join("")}
@@ -401,7 +410,8 @@ function render(){
 
   const meta=[`단위 ${info.unit}`,
     info.yearSido?`광역 ${info.yearSido}`:null,
-    info.yearSigungu?`기초 ${info.yearSigungu}`:(info.year?`기초 ${info.year}`:null)].filter(Boolean)
+    info.yearSigungu?`기초 ${info.yearSigungu}`:(info.year?`기초 ${info.year}`:null),
+    info.status==="연계 대기"?"통계 연계 대기":null].filter(Boolean)
     .map(t=>`<li>${esc(t)}</li>`).join("")+`<li class="dir">${info.higherIsBetter?"높을수록 좋음":"낮을수록 좋음"}</li><li>순위는 좋은 쪽이 1위</li>`;
 
   $("card").innerHTML=`
@@ -611,7 +621,7 @@ async function drawMap(sgItems,sidoItems,info,sgName){
   const seq=++MAPSEQ, useSg=!!sgItems;
   const items=useSg?sgItems:sidoItems;
   const el=$("map");
-  if(!items.length){el.innerHTML="";return}
+  if(!items.length){el.innerHTML='<div class="empty-state map-empty"><b>지도 데이터 연계 대기</b><p>공식 통계값이 확보되면 지역별 색상 지도가 표시됩니다.</p></div>';return}
   let G; try{G=await geo(useSg?"sigungu":"sido")}catch(e){el.innerHTML='<p class="hint">지도를 불러오지 못했어요.</p>';return}
   if(seq!==MAPSEQ) return;
   const ranked=rankList(items,info.higherIsBetter), n=ranked.length;
