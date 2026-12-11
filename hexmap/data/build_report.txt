@@ -1,9 +1,3 @@
-grid: ok (10s)
-elev: ok (40s)
-landcover: ok (14s)
-climate: ok (2s)
-pop: ok (1s)
-rivers: FAIL overpass
 stats: ok (0s)
 assemble: ok (0s)
-vectors: ok (5s)
+vectors: ok (4s)
