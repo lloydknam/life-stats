@@ -202,6 +202,48 @@
           },
           "source": "국가데이터처 인구·가구 현황",
           "note": "외국인 수 ÷ 총인구"
+        },
+        {
+          "id": "youth_share",
+          "name": "청년인구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20643",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "청년 연령 정의는 원 통계표 기준. e-지방지표 시도·시군구 표."
+        },
+        {
+          "id": "youth_net_mig",
+          "name": "청년 순이동률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20642",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "청년층 순이동률. 통계표의 청년 연령 정의를 따름."
+        },
+        {
+          "id": "single_elderly",
+          "name": "독거노인가구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL12701",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "독거노인가구 비율. 통계표 정의 및 기준연도 적용."
         }
       ]
     },
@@ -322,6 +364,20 @@
           "regionDim": 2,
           "source": "국가데이터처 사망원인통계",
           "note": "인구 고령화 영향을 뺀 사망률(사망원인 전체·성별 계)"
+        },
+        {
+          "id": "doctors_per_1000",
+          "name": "인구 천 명당 의사 수",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20981",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "인구 천 명당 의료기관 종사 의사 수."
         }
       ]
     },
@@ -450,6 +506,48 @@
           "sidoCodeLen": 0,
           "sigunguCodeLen": 4,
           "source": "국가데이터처 지역별고용조사"
+        },
+        {
+          "id": "youth_unemployment",
+          "name": "청년 실업률",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL20531E",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "source": "KOSIS e-지방지표",
+          "note": "시도 단위 청년 실업률."
+        },
+        {
+          "id": "nonregular_share",
+          "name": "비정규직 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL15002",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "source": "KOSIS e-지방지표",
+          "note": "시도 단위 비정규직근로자 비율."
+        },
+        {
+          "id": "regular_share",
+          "name": "상용근로자 비중",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL15004",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "시군구 단위 상용직 비중."
         }
       ]
     },
@@ -704,6 +802,20 @@
           },
           "source": "국가데이터처 인구주택총조사(부가자료)",
           "note": "다가구(구분거처 반영) 주택 ÷ 주택 전체"
+        },
+        {
+          "id": "housing_supply",
+          "name": "주택보급률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL13401E",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "source": "KOSIS e-지방지표",
+          "note": "시도 단위 주택보급률."
         }
       ]
     },
@@ -758,6 +870,20 @@
           ],
           "source": "국가데이터처(경찰청 자료)",
           "note": "시도 단위만 공표. 발생건수 ÷ 주민등록인구"
+        },
+        {
+          "id": "disaster_fund",
+          "name": "재난관리기금 적립액",
+          "unit": "백만원",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL10801",
+          "itmId": "ALL",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "source": "KOSIS e-지방지표",
+          "note": "시도 단위 재난재해관리기금 현황."
         }
       ]
     },
