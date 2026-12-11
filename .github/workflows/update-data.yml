@@ -1,5 +1,11 @@
 name: update-data
 on:
+  push:
+    paths:
+      - "scripts/discover_indicators.py"
+      - "scripts/sync_hexmap_stats.py"
+      - "scripts/fetch_kosis.py"
+      - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 21 * * 0"   # 매주 월요일 06:00 KST
   workflow_dispatch:
@@ -26,12 +32,19 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/fetch_realestate.py
+      - name: Sync Life Map statistics
+        run: python scripts/sync_hexmap_stats.py
+      - name: Discover pending KOSIS tables
+        continue-on-error: true
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: python scripts/discover_indicators.py
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/data.json data/fetch_report.txt data/realestate_report.txt
+          git add data/data.json data/fetch_report.txt data/realestate_report.txt data/indicator_discovery.json hexmap/data/map.json
           git diff --staged --quiet || git commit -m "data: update $(date +%F)"
           git pull --rebase -q origin main
           git push
