@@ -219,6 +219,12 @@ function layerColors(id) {
   } else {
     const ind = findInd(id); if (!ind) return null;
     const vals = D.keys.map(k => statValue(id, k));
+    if (!vals.some(v => v != null && Number.isFinite(+v))) {
+      col.fill("#46505e");
+      const groups = new Map([["#46505e", Array.from({length:N}, (_, i) => i)]]);
+      leg = {title: ind.name, sub: "자료 연계 대기 · " + (ind.source || "공식 통계"), na: true};
+      return colorCache[id] = {id, col, groups: [...groups], leg, regCol: null};
+    }
     const div = ["popchg", "natural_inc", "net_migration"].includes(id);
     let lo = quant(vals, .04), hi = quant(vals, .96);
     if (div) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; }
@@ -995,9 +1001,13 @@ function openMore() {
   if (!D.stats) return;
   let h = "";
   for (const t of D.stats.themes) {
-    const inds = t.indicators.filter(i => Object.keys(D.stats.values[i.id] || {}).length > 10);
+    const inds = t.indicators;
     if (!inds.length) continue;
-    h += `<div class="morehd">${t.name}</div><div class="mgrid">${inds.map(i => `<button data-i="${i.id}" class="${i.id === layer ? "on" : ""}">${i.name}<small>${i.unit || ""} · ${i.yearSigungu || ""}</small></button>`).join("")}</div>`;
+    h += `<div class="morehd">${t.name}</div><div class="mgrid">${inds.map(i => {
+      const count = Object.keys(D.stats.values[i.id] || {}).length;
+      const ready = count > 10;
+      return `<button data-i="${i.id}" class="${i.id === layer ? "on" : ""}">${i.name}<small>${i.unit || ""} · ${ready ? (i.yearSigungu || i.yearSido || "수집됨") : "자료 연계 대기"}</small></button>`;
+    }).join("")}</div>`;
   }
   $("moreBody").innerHTML = h;
   $("moreBody").querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
