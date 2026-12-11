@@ -909,11 +909,12 @@ function renderPanel() {
     const typ = /구$/.test(regName[r]) ? "자치구" : /군$/.test(regName[r]) ? "군" : "시";
     if ((METRO.has(s) || s === UNI) && s !== "세종") crumb = `<button class="crumb" data-sido="${s}">‹ ${SIDO_FULL[s]} 전체</button>`;
     html += `${crumb}<h3>${s === "세종" ? "세종특별자치시" : regName[r]}</h3><div class="sub">${SIDO_FULL[s]} · ${s === "세종" ? "특별자치시" : typ}</div>`;
+    // 개별 시군구 패널은 국토 → 주민 → 정부·재정 순서로 핵심 정보를 먼저 보여준다.
+    html += landSec(a);
     html += `<div class="sec"><h5>주민</h5>${row("인구", yr, fmtInt(P0) + "명", share(P0))}${row("인구밀도", "", fmtInt(P0 / (D.areas[key] || a.km2)) + "명/km²")}`;
     { const pc = statValue("popchg", key); if (pc != null) html += row("인구 증감률", findInd("natural_inc")?.yearSigungu, fmtStat("popchg", pc), rankOf("popchg", key), layer === "popchg"); }
     html += `</div>`;
     html += catSecs(key, layer);
-    html += landSec(a);
   }
   if (selHex >= 0) html += hexSec(selHex);
   html += `<div class="note">인구: 국가데이터처 주민등록연앙인구(${yr}) · 통계는 [연감]에 출처가 있습니다.</div>`;
@@ -927,7 +928,11 @@ function renderPanel() {
 // 시군구 패널: 주제(테마)별로 그 시군구에 값이 있는 지표를 전부 보여준다. 값 없는 지표는 숨긴다.
 function catSecs(key, layer) {
   let h = "";
-  for (const t of D.stats?.themes || []) {
+  const themes = [...(D.stats?.themes || [])].sort((a, b) => {
+    const priority = t => /정부|재정/.test((t.name || "") + " " + (t.id || "")) ? 0 : 1;
+    return priority(a) - priority(b);
+  });
+  for (const t of themes) {
     if (t.id === "qol") continue;
     const rows = t.indicators.filter(i => statValue(i.id, key) != null);
     if (!rows.length) continue;
