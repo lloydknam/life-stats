@@ -1,4 +1,5 @@
 name: update-data
+# Triggered after indicator configuration or collector changes.
 on:
   push:
     paths:
