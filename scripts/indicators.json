@@ -533,7 +533,8 @@
           "sidoCodeLen": 2,
           "sigunguCodeLen": 0,
           "source": "KOSIS e-지방지표",
-          "note": "시도 단위 비정규직근로자 비율."
+          "note": "시도 단위 비정규직근로자 비율. 원자료 항목·단위가 지표 정의와 일치하지 않아 검증 전 수집·표시를 중단함.",
+          "disabled": true
         },
         {
           "id": "regular_share",
@@ -547,7 +548,8 @@
           "sidoCodeLen": 2,
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
-          "note": "시군구 단위 상용직 비중."
+          "note": "시군구 단위 상용직 비중. 원자료 항목·단위가 지표 정의와 일치하지 않아 검증 전 수집·표시를 중단함.",
+          "disabled": true
         }
       ]
     },
@@ -815,7 +817,8 @@
           "sidoCodeLen": 2,
           "sigunguCodeLen": 0,
           "source": "KOSIS e-지방지표",
-          "note": "시도 단위 주택보급률."
+          "note": "시도 단위 주택보급률.",
+          "nameOnlyRegion": true
         }
       ]
     },
