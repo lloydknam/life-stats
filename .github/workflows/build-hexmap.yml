@@ -1,5 +1,8 @@
 name: build-hexmap
 on:
+  push:
+    paths:
+      - "hexmap/scripts/build.py"
   workflow_dispatch:
     inputs:
       stages:
@@ -35,6 +38,7 @@ jobs:
       - name: 빌드
         run: |
           STAGES="${{ github.event.inputs.stages }}"
+          if [ "${{ github.event_name }}" = "push" ]; then STAGES="all"; fi
           if [ -z "$STAGES" ]; then STAGES="stats assemble vectors"; fi
           mkdir -p build
           # 부분 실행이면 저장해 둔 중간결과를 씀
