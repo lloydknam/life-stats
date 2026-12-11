@@ -347,6 +347,32 @@ if POP:
     pop_out = {"year": max((r["per"] for r in _prow if r.get("per")), default=None),
                "sido": {k: round(v) for k, v in POP["sd"].items()},
                "sigungu": {f"{a}|{b}": round(v) for (a, b), v in POP["sg"].items()}}
+
+# Preserve catalogue-only indicators added by the Life Map/Life Index.
+# They remain visible until a verified KOSIS/API collector is configured.
+old_path = ROOT / "data" / "data.json"
+if old_path.exists():
+    try:
+        old = json.loads(old_path.read_text(encoding="utf-8"))
+        by_id = {i["id"] for t in themes for i in t["indicators"]}
+        theme_by_id = {t["id"]: t for t in themes}
+        for old_theme in old.get("themes", []):
+            for ind in old_theme.get("indicators", []):
+                iid = ind.get("id")
+                if not iid or iid in by_id:
+                    continue
+                target = theme_by_id.get(old_theme["id"])
+                if target is None:
+                    target = {"id": old_theme["id"], "name": old_theme.get("name", old_theme["id"]), "indicators": []}
+                    themes.append(target)
+                    theme_by_id[old_theme["id"]] = target
+                target["indicators"].append(ind)
+                by_id.add(iid)
+                values[iid] = old.get("values", {}).get(iid, {})
+                sido_values[iid] = old.get("sidoValues", {}).get(iid, {})
+    except (ValueError, OSError, KeyError):
+        report.append("WARN: previous catalogue could not be preserved")
+
 out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat()},
        "themes": themes, "sidos": SIDO_ORDER, "regions": regions,
        "values": values, "sidoValues": sido_values, "population": pop_out}
