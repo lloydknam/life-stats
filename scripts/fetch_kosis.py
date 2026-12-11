@@ -228,6 +228,12 @@ def split_levels(rows, ind, canon_codes=None):
             if s:
                 sidomap[r["code"]] = s
                 sd[s] = r["v"]
+    if ind.get("nameOnlyRegion"):
+        for r in rows:
+            s = short_sido(r.get("name", ""))
+            if s and s != "전남광주":
+                sd[s] = r["v"]
+        return sd, {}, {}
     cand = [r for r in rows if gl and len(r["code"]) == gl and not r["code"].startswith("0" * gl)]
     codes = {r["code"] for r in cand}
     # 시 행이 없고 일반구만 있는 표: 기준 목록(canon)에 시가 있으면 구의 분자·분모를 합산해 시 값을 만든다
@@ -295,6 +301,9 @@ values, sido_values, themes, report = {}, {}, [], []
 for theme in CFG["themes"]:
     items = []
     for ind in theme["indicators"]:
+        if ind.get("disabled"):
+            report.append(f'SKIP {ind["id"]}: {ind.get("note", "검증 대기")}')
+            continue
         rows = prepare(ind)
         if isinstance(rows, dict):
             report.append(f'SKIP {ind["id"]}: {rows.get("errMsg")}')
@@ -360,6 +369,11 @@ if old_path.exists():
             for ind in old_theme.get("indicators", []):
                 iid = ind.get("id")
                 if not iid or iid in by_id:
+                    continue
+                configured = next((x for th in CFG["themes"] for x in th["indicators"] if x.get("id") == iid), None)
+                if configured and configured.get("disabled"):
+                    values[iid] = {}
+                    sido_values[iid] = {}
                     continue
                 target = theme_by_id.get(old_theme["id"])
                 if target is None:
