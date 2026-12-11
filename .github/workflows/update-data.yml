@@ -5,6 +5,7 @@ on:
       - "scripts/discover_indicators.py"
       - "scripts/sync_hexmap_stats.py"
       - "scripts/fetch_kosis.py"
+      - "scripts/indicators.json"
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 21 * * 0"   # 매주 월요일 06:00 KST
