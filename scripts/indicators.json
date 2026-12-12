@@ -252,6 +252,20 @@
           "note": "지역구분 B2(감소) 기준 생활인구. 표 지역은 인구감소지역 중심이라 전 시군구 아님. 지역구분 B1(관심) 해석은 확인 필요."
         },
         {
+          "id": "newlywed_hh",
+          "name": "신혼부부 수",
+          "unit": "가구",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1NW2036",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "objL2": "0",
+          "sidoCodeLen": 3,
+          "source": "신혼부부통계 (국가데이터처)",
+          "note": "시도 단위만 공표. 혼인연차 합계 기준. 시군구 값 없음."
+        },
+        {
           "id": "single_elderly",
           "name": "독거노인가구 비율",
           "unit": "%",
