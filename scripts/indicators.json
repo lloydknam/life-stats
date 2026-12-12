@@ -210,12 +210,13 @@
           "higherIsBetter": true,
           "orgId": "101",
           "tblId": "DT_1YL20643",
-          "itmId": "ALL",
+          "itmId": "T001",
           "objL1": "ALL",
           "sidoCodeLen": 2,
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
-          "note": "청년 연령 정의는 원 통계표 기준. e-지방지표 시도·시군구 표."
+          "note": "청년 연령 정의는 원 통계표 기준. e-지방지표 시도·시군구 표.",
+          "objL2": "11"
         },
         {
           "id": "youth_net_mig",
@@ -224,12 +225,31 @@
           "higherIsBetter": true,
           "orgId": "101",
           "tblId": "DT_1YL20642",
-          "itmId": "ALL",
+          "itmId": "T001",
           "objL1": "ALL",
           "sidoCodeLen": 2,
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
-          "note": "청년층 순이동률. 통계표의 청년 연령 정의를 따름."
+          "note": "청년층 순이동률. 통계표의 청년 연령 정의를 따름.",
+          "objL2": "11"
+        },
+        {
+          "id": "living_pop",
+          "name": "인구감소지역 생활인구",
+          "unit": "명 (천 명당)",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL12001E",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "objL2": "B2",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표",
+          "note": "지역구분 B2(감소) 기준 생활인구. 표 지역은 인구감소지역 중심이라 전 시군구 아님. 지역구분 B1(관심) 해석은 확인 필요."
         },
         {
           "id": "single_elderly",
