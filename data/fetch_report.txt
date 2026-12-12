@@ -19,8 +19,9 @@ OK old_dep: 시도 17, 시군구 229, 2025
 OK total_dep: 시도 17, 시군구 229, 2025
   · foreign_rate 기준목록 밖 광주·전남 3개: ['전남|동부', '전남|읍부', '전남|면부']
 OK foreign_rate: 시도 17, 시군구 229, 2025
-SKIP youth_share: 필수요청변수값이 누락되었습니다. (objL)
-SKIP youth_net_mig: 필수요청변수값이 누락되었습니다. (objL)
+OK youth_share: 시도 17, 시군구 228, 2025
+OK youth_net_mig: 시도 17, 시군구 228, 2025
+OK living_pop: 시도 0, 시군구 89, 202606
 OK single_elderly: 시도 17, 시군구 228, 2025
 OK suicide: 시도 17, 시군구 228, 2025
 OK death_rate: 시도 17, 시군구 229, 2025
