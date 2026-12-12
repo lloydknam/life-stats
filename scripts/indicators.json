@@ -584,6 +584,20 @@
           "source": "KOSIS e-지방지표",
           "note": "시군구 단위 상용직 비중. 원자료 항목·단위가 지표 정의와 일치하지 않아 검증 전 수집·표시를 중단함.",
           "disabled": true
+        },
+        {
+          "id": "health_welfare_share",
+          "name": "보건·사회복지 종사자 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL13102",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "보건업 및 사회복지 서비스업 종사자 ÷ 전체 산업 종사자 × 100 (표 제공값)."
         }
       ]
     },
@@ -981,6 +995,20 @@
             "scale": 100000
           },
           "note": "운동장·공공체육시설 등 도시·군계획시설 체육시설 수 ÷ 인구"
+        },
+        {
+          "id": "academy_per_10k",
+          "name": "인구 천 명당 사설학원 수",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL21191",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "KOSIS e-지방지표",
+          "note": "사설학원수 ÷ 주민등록인구 × 1000 (표 제공값). 방향성(높을수록 좋음)은 임의 설정."
         }
       ]
     }
