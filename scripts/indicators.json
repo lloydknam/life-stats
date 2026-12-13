@@ -567,6 +567,24 @@
           },
           "source": "KOSIS e-지방지표(보건복지부 자료)",
           "note": "사회복지시설 수 ÷ 주민등록인구 × 100,000"
+        },
+        {
+          "id": "social_workers",
+          "name": "인구 1만 명당 사회복지직 공무원",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20261",
+          "itmId": "T01",
+          "objL1": "ALL",
+          "objL2": "02",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "perPop": {
+            "scale": 10000
+          },
+          "source": "KOSIS e-지방지표 (사회복지전담 공무원 현원)",
+          "note": "시도 단위만 공표. 사회복지전담 공무원 현원 ÷ 주민등록인구 × 1만"
         }
       ]
     },
@@ -1235,6 +1253,26 @@
           },
           "source": "KOSIS e-지방지표(행정안전부 지역안전지수)",
           "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균(5개 이상 분야가 있는 지역)"
+        },
+        {
+          "id": "disaster_damage_pc",
+          "name": "주민 1인당 자연재해 피해액",
+          "unit": "원",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL202106E",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "exclude": {
+            "C1": "B01"
+          },
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "행정안전부 자연재해 피해현황 (KOSIS e-지방지표)",
+          "note": "시도 단위만 공표. 피해액(천원) ÷ 주민등록인구 × 1000 → 1인당 원. 총계 행 제외"
         }
       ]
     },
@@ -1538,6 +1576,23 @@
             "scale": 100
           },
           "note": "녹지지역 면적 ÷ 도시지역 면적 × 100"
+        },
+        {
+          "id": "city_gas",
+          "name": "도시가스 보급률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20061",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "exclude": {
+            "C1": "00"
+          },
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "source": "KOSIS e-지방지표 (도시가스 보급률)",
+          "note": "시도 단위만 공표. 전국 행 제외"
         }
       ]
     }
