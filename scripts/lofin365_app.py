@@ -89,7 +89,7 @@ def fetch_all(key, log):
     for ds in cfg["datasets"]:
         rows_all = []
         try:
-            for fyr in cfg["years"]:
+            for fyr in ds.get("years", cfg["years"]):
                 page = 1
                 while True:
                     params = {**ds.get("params", {}), "fyr": fyr, "pIndex": page}

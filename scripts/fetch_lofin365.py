@@ -86,7 +86,7 @@ def main() -> int:
     failed = []
     for ds in cfg["datasets"]:
         try:
-            rows = fetch_dataset(ds, key, cfg["years"])
+            rows = fetch_dataset(ds, key, ds.get("years", cfg["years"]))
             result["datasets"][ds["id"]] = {"code": ds["code"], "rows": rows}
             print(f"{ds['id']}: {len(rows)}행")
         except Exception as e:  # 한 데이터셋 실패가 전체를 막지 않게
