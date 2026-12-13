@@ -7,7 +7,6 @@ on:
       - "scripts/sync_hexmap_stats.py"
       - "scripts/fetch_kosis.py"
       - "scripts/indicators.json"
-      - "scripts/fetch_lofin365.py"
       - "scripts/lofin365.json"
       - "scripts/sync_lofin365.py"
       - ".github/workflows/update-data.yml"
@@ -31,11 +30,6 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: python scripts/fetch_kosis.py
-      - name: Fetch 지방재정365 (lofin365)
-        continue-on-error: true
-        env:
-          LOFIN365_KEY: ${{ secrets.LOFIN365_KEY }}
-        run: python scripts/fetch_lofin365.py
       - name: Fetch 실거래가 (공공데이터포털)
         continue-on-error: true
         env:
