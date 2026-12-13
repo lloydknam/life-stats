@@ -1011,22 +1011,27 @@ function indGroups() {
   add("기타", TABS.map(t => t.id));
   return groups;
 }
+// PC(721px 이상)에서는 지표 목록을 항상 펼쳐 둔다. 모바일은 버튼을 눌렀을 때만 연다.
+const PC = matchMedia("(min-width:721px)");
 function renderTabs() {
   $("indCur").textContent = layerName(layer);
+  if (!$("indMenu").hidden || PC.matches) openIndMenu(true);
 }
 function openIndMenu(open) {
   const m = $("indMenu"), btn = $("indBtn");
+  open = open || PC.matches;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   if (!open) return;
   m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       `<button data-l="${i.id}" class="${i.id === layer ? "on" : ""}"><i class="dot ${i.ok ? "ok" : "no"}"></i>${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button>`).join("")).join("");
-  m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { openIndMenu(false); setLayer(b.dataset.l); });
-  const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"});
+  m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); setLayer(b.dataset.l); });
+  if (!PC.matches) { const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"}); }
 }
-$("indBtn").onclick = e => { e.stopPropagation(); openIndMenu($("indMenu").hidden); };
-document.addEventListener("click", e => { if (!$("indDd").contains(e.target)) openIndMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") openIndMenu(false); });
+$("indBtn").onclick = e => { e.stopPropagation(); if (!PC.matches) openIndMenu($("indMenu").hidden); };
+document.addEventListener("click", e => { if (!PC.matches && !$("indDd").contains(e.target)) openIndMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !PC.matches) openIndMenu(false); });
+PC.addEventListener("change", () => openIndMenu(PC.matches));
 function setLayer(id) {
   layer = id; renderTabs(); renderLegend(); if (sel) renderPanel(); redraw(); setHash();
 }
