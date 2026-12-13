@@ -7,6 +7,8 @@ on:
       - "scripts/sync_hexmap_stats.py"
       - "scripts/fetch_kosis.py"
       - "scripts/indicators.json"
+      - "scripts/fetch_lofin365.py"
+      - "scripts/lofin365.json"
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 21 * * 0"   # 매주 월요일 06:00 KST
@@ -28,6 +30,11 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: python scripts/fetch_kosis.py
+      - name: Fetch 지방재정365 (lofin365)
+        continue-on-error: true
+        env:
+          LOFIN365_KEY: ${{ secrets.LOFIN365_KEY }}
+        run: python scripts/fetch_lofin365.py
       - name: Fetch 실거래가 (공공데이터포털)
         continue-on-error: true
         env:
@@ -46,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/data.json data/fetch_report.txt data/realestate_report.txt data/indicator_discovery.json hexmap/data/map.json
+          git add data/data.json data/fetch_report.txt data/realestate_report.txt data/indicator_discovery.json data/lofin365.json hexmap/data/map.json
           git diff --staged --quiet || git commit -m "data: update $(date +%F)"
           git pull --rebase -q origin main
           git push

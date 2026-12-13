@@ -1,0 +1,20 @@
+{
+  "years": ["2024", "2025", "2026"],
+  "datasets": [
+    {
+      "id": "social_cash_welfare",
+      "name": "사회보장적 수혜금(현금성복지비)",
+      "code": "LIMHJ",
+      "pdtaId": "07QQYJO7ATGN2JU9QCUL1706494",
+      "fields": {
+        "fyr": "회계연도",
+        "laf_cd": "자치단체코드",
+        "wa_laf_hg_nm": "지역명",
+        "laf_hg_nm": "자치단체명",
+        "smy_cntt_amt1": "세출예산액(A)",
+        "smy_cntt_amt2": "사회보장적 수혜금(B)",
+        "smy_cntt_amt_rt": "비율(B/A)"
+      }
+    }
+  ]
+}
