@@ -14,6 +14,7 @@
   filters / exclude: 응답 행 필터. 값 "re:정규식", "~부분문자열", 그 외는 일치
   ratio: {"num": {...질의 덮어쓰기...}, "den": {...}, "scale": 100}  → 지역별 num/den*scale
   shareOf: {"dim": 3, "numRegex": "...", "totalName": "계", "scale": 100} → 분류 n의 이름이 정규식에 맞는 합 ÷ 총계
+  sidoDim: 1 (+ regionDim: 2) → 시도가 별도 분류인 표. 시군구 분류의 '계'(totalName) 행이 시도 값
   meanOf: {"min": 6} → 지역별로 받은 행(분류 n개)의 단순 평균 (예: 지역안전등급 6개 분야)
   perPop: {"scale": 1000}  → 지역별 값 ÷ 주민등록인구(DT_1B040M5_1 총계) × scale  (표가 서로 달라도 (시도,지역명)으로 맞춘다)
 """
@@ -210,17 +211,29 @@ def prepare(ind):
             if bands[nm][1] >= 999:
                 break
             cur = bands[nm][1] + 1
-        SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: band(x)[0])} (제외 {sorted(labs - set(chosen))})')
+        if not bands:   # 연령 구간이 아닌 분류(산업 등)는 정규식에 맞는 항목을 모두 더한다
+            chosen = sorted(labs)
+        SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: (band(x) or (0,))[0])} (제외 {sorted(labs - set(chosen))})')
         return [{"code": c, "name": g["name"], "v": sum(g["lab"].get(nm, 0) for nm in chosen) / g["t"] * so.get("scale", 100),
                  "per": g["per"], "unit": "%"} for c, g in agg.items() if g["t"]]
     out = []
+    sdim = ind.get("sidoDim")   # 시도와 시군구가 서로 다른 분류에 있는 표(예: 미분양): 2자리 시도 + 3자리 순번 코드로 바꾼다
+    sido_ix, gu_ix = {}, {}
     for r in rows:
         if not match(r, ind.get("filters")) or match(r, ind.get("exclude")) and ind.get("exclude"):
             continue
         v = num(r.get("DT"))
         if v is None:
             continue
-        out.append({"code": r.get(cf, ""), "name": r.get(nf, ""), "v": v,
+        code, name = r.get(cf, ""), r.get(nf, "")
+        if sdim:
+            sc = r.get(f"C{sdim}")
+            si = sido_ix.setdefault(sc, f"{len(sido_ix) + 1:02d}")
+            if (name or "").strip() == ind.get("totalName", "계"):
+                code, name = si, r.get(f"C{sdim}_NM", "")
+            else:
+                code = si + gu_ix.setdefault((sc, code), f"{len(gu_ix) + 1:03d}")
+        out.append({"code": code, "name": name, "v": v,
                     "per": r.get("PRD_DE"), "unit": r.get("UNIT_NM") or ""})
     return out
 

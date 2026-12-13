@@ -278,6 +278,26 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "독거노인가구 비율. 통계표 정의 및 기준연도 적용."
+        },
+        {
+          "id": "registered_foreigners",
+          "name": "등록외국인 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL21271",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(법무부 자료)",
+          "note": "등록외국인 ÷ 주민등록인구 × 100"
         }
       ]
     },
@@ -433,6 +453,27 @@
           },
           "source": "KOSIS e-지방지표(건강보험심사평가원 자료)",
           "note": "의료기관 총병상수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "emergency_facilities",
+          "name": "인구 10만 명당 응급의학과 전문의",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4S",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "filters": {
+            "C2_NM": "응급의학과"
+          },
+          "sidoCodeLen": 22,
+          "sigunguCodeLen": 26,
+          "perPop": {
+            "scale": 100000
+          },
+          "prdSe": "Q",
+          "source": "건강보험심사평가원",
+          "note": "응급의료 접근성 대리지표: 응급의학과 전문의 수 ÷ 주민등록인구 × 100,000"
         }
       ]
     },
@@ -753,6 +794,70 @@
           },
           "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
           "note": "인구 천 명당 사업체 수(사업체 수 ÷ 주민등록인구 × 1,000)"
+        },
+        {
+          "id": "employee_count",
+          "name": "인구 천 명당 종사자 수",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20852",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
+          "note": "종사자수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "manufacturing_share",
+          "name": "제조업 종사자 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL5802",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "tblId": "DT_1YL5802",
+              "itmId": "T10"
+            },
+            "den": {
+              "tblId": "DT_1YL15014",
+              "itmId": "T001"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
+          "note": "제조업 종사자수 ÷ 전체 종사자수 × 100"
+        },
+        {
+          "id": "service_share",
+          "name": "서비스업 종사자 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "118",
+          "tblId": "DT_118N_MONA59",
+          "itmId": "16118z1",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "prdSe": "M",
+          "sidoCodeLen": 0,
+          "sigunguCodeLen": 15,
+          "shareOf": {
+            "dim": 2,
+            "numRegex": "GI|EL~S|DHJK",
+            "totalName": "전산업",
+            "scale": 100
+          },
+          "source": "고용노동부 사업체노동력조사",
+          "note": "도소매·음식숙박, 전기·운수·통신·금융, 사업·개인·공공서비스업 종사자 ÷ 전산업 종사자 × 100 (표본조사 추정치)"
         }
       ]
     },
@@ -952,6 +1057,35 @@
           "source": "한국부동산원",
           "note": "시군구 분기 지수(2017년 4분기=100). 표본 지역만 제공.",
           "sidoMeta": true
+        },
+        {
+          "id": "unsold_homes",
+          "name": "미분양 주택",
+          "unit": "호",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL202004E",
+          "itmId": "13103871087T1",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "regionDim": 2,
+          "sidoDim": 1,
+          "prdSe": "M",
+          "source": "KOSIS e-지방지표(국토교통부 미분양주택현황)",
+          "note": "최근 월말 미분양 주택 수"
+        },
+        {
+          "id": "land_price_change",
+          "name": "지가변동률(최근 월)",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL20881E",
+          "itmId": "13103890822T1",
+          "objL1": "ALL",
+          "prdSe": "M",
+          "source": "KOSIS e-지방지표(국토교통부·한국부동산원)",
+          "note": "전월 대비 지가변동률"
         }
       ]
     },
@@ -1094,22 +1228,24 @@
           "note": "도시·군계획시설로 결정된 공원 면적 ÷ 주민등록인구"
         },
         {
-          "orgId": "460",
+          "orgId": "101",
           "objL1": "ALL",
-          "sidoCodeLen": 11,
-          "sigunguCodeLen": 14,
-          "source": "국토교통부 도시·군계획시설 결정현황(한국국토정보공사 지적통계)",
+          "source": "KOSIS e-지방지표(문화체육관광부 문화기반시설)",
           "id": "culture_fac",
           "name": "인구 10만 명당 문화시설",
           "unit": "개",
           "higherIsBetter": true,
-          "tblId": "TX_315_2009_H1054",
-          "itmId": "16315T2009_013",
-          "objL2": "15315SSB000",
-          "perPop": {
+          "tblId": "DT_1YL20931",
+          "note": "문화기반시설(도서관·박물관·미술관·공연장 등) ÷ 주민등록인구 × 100,000",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
             "scale": 100000
-          },
-          "note": "공연장·박물관·미술관 등 도시·군계획시설 문화시설 수 ÷ 인구"
+          }
         },
         {
           "orgId": "460",
