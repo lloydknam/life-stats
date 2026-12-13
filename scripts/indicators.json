@@ -1255,26 +1255,6 @@
           "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균(5개 이상 분야가 있는 지역)"
         },
         {
-          "id": "disaster_damage_pc",
-          "name": "주민 1인당 자연재해 피해액",
-          "unit": "원",
-          "higherIsBetter": false,
-          "orgId": "101",
-          "tblId": "DT_1YL202106E",
-          "itmId": "T001",
-          "objL1": "ALL",
-          "exclude": {
-            "C1": "B01"
-          },
-          "sidoCodeLen": 2,
-          "sigunguCodeLen": 0,
-          "perPop": {
-            "scale": 1000
-          },
-          "source": "행정안전부 자연재해 피해현황 (KOSIS e-지방지표)",
-          "note": "시도 단위만 공표. 피해액(천원) ÷ 주민등록인구 × 1000 → 1인당 원. 총계 행 제외"
-        },
-        {
           "id": "car_fail_rate",
           "name": "자동차 정기검사 부적합률",
           "unit": "%",
@@ -1298,6 +1278,27 @@
           "sigunguCodeLen": 5,
           "source": "한국교통안전공단 자동차검사현황 (KOSIS)",
           "note": "부적합대수 ÷ 검사대수 × 100 (전체 용도·규모)"
+        },
+        {
+          "id": "disaster_damage_pc",
+          "name": "주민 1인당 자연재해 피해액",
+          "unit": "원",
+          "higherIsBetter": false,
+          "orgId": "110",
+          "tblId": "DT_156003_013",
+          "itmId": "T001",
+          "objL1": "A01",
+          "regionDim": 2,
+          "exclude": {
+            "C2": "B01"
+          },
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 0,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "행정안전부 자연재난 시도별 피해 (KOSIS)",
+          "note": "시도 단위만 공표. 총피해액(천원) ÷ 주민등록인구 × 1000 → 1인당 원"
         }
       ]
     },
