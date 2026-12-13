@@ -2,6 +2,11 @@ name: crawl-kosis-parallel
 # KOSIS 통계목록을 10개 워커로 나눠 동시에 크롤하고, 결과를 하나로 합친다.
 on:
   workflow_dispatch:
+    inputs:
+      max_calls:
+        description: "워커당 최대 호출 수"
+        required: false
+        default: "1500"
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           SHARD: ${{ matrix.shard }}
           NSHARD: "10"
+          MAX_CALLS: ${{ inputs.max_calls || '1500' }}
         run: python scripts/crawl_kosis_list.py
       - uses: actions/upload-artifact@v4
         with:
@@ -45,24 +51,34 @@ jobs:
         run: |
           python - <<'PY'
           import json, glob, pathlib
-          tables, errors, calls, remaining, seen = [], [], 0, 0, set()
-          for f in sorted(glob.glob("shards/kosis_shard_*.json")):
-              d = json.load(open(f, encoding="utf-8"))
-              calls += d.get("calls", 0); remaining += d.get("remaining_folders", 0)
-              errors += d.get("errors", [])
-              for t in d.get("tables", []):
+          tables, errors, calls, pending, seen = [], [], 0, [], set()
+          old = pathlib.Path("data/kosis_sigungu_tables.json")
+          if old.exists():
+              for t in json.loads(old.read_text(encoding="utf-8")).get("tables", []):
                   k = (t.get("ORG_ID"), t.get("TBL_ID"))
                   if k not in seen:
                       seen.add(k); tables.append(t)
-          out = {"calls": calls, "remaining_folders": remaining, "errors": errors[:20], "tables": tables}
-          pathlib.Path("data/kosis_sigungu_tables.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-          print("shards", len(glob.glob("shards/*.json")), "tables", len(tables), "calls", calls)
+          for f in sorted(glob.glob("shards/kosis_shard_*.json")):
+              d = json.load(open(f, encoding="utf-8"))
+              calls += d.get("calls", 0)
+              errors += d.get("errors", [])
+              pending += d.get("pending", [])
+              for k in d.get("seen", []):
+                  seen.add(tuple(k))
+              for t in d.get("tables", []):
+                  k = (t.get("ORG_ID"), t.get("TBL_ID"))
+                  if k not in [(x.get("ORG_ID"), x.get("TBL_ID")) for x in tables]:
+                      tables.append(t)
+          out = {"calls": calls, "remaining_folders": len(pending), "errors": errors[:20], "tables": tables}
+          old.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+          pathlib.Path("data/kosis_queue.json").write_text(json.dumps({"pending": pending, "seen": [list(k) for k in seen]}, ensure_ascii=False), encoding="utf-8")
+          print("shards", len(glob.glob("shards/*.json")), "tables", len(tables), "calls", calls, "pending", len(pending))
           PY
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/kosis_sigungu_tables.json
+          git add data/kosis_sigungu_tables.json data/kosis_queue.json
           git diff --staged --quiet || git commit -m "data: KOSIS 시군구 통계표 크롤 결과"
           git pull --rebase -q origin main
           git push
