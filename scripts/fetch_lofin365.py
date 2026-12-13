@@ -20,15 +20,23 @@ CONFIG = ROOT / "scripts" / "lofin365.json"
 OUT = ROOT / "data" / "lofin365.json"
 BASE = "https://www.lofin365.go.kr/lf/hub/"
 PAGE_SIZE = 100
-TIMEOUT = 30
+TIMEOUT = 60
+RETRIES = 3
 
 
 def call(code: str, key: str, params: dict) -> dict:
     q = {"Key": key, "Type": "json", "pIndex": 1, "pSize": PAGE_SIZE, **params}
     url = BASE + code + "?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"User-Agent": "life-stats/1.0"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last = None
+    for attempt in range(RETRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except OSError as e:  # 타임아웃·연결 오류는 재시도
+            last = e
+            time.sleep(5 * (attempt + 1))
+    raise last
 
 
 def extract_rows(payload: dict, code: str):
