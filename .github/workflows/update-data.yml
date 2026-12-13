@@ -53,5 +53,10 @@ jobs:
           git add data/data.json data/fetch_report.txt data/realestate_report.txt data/indicator_discovery.json hexmap/data/map.json
           [ -f data/lofin365.json ] && git add data/lofin365.json || true
           git diff --staged --quiet || git commit -m "data: update $(date +%F)"
-          git pull --rebase -q origin main
+          # 다른 실행이 같은 생성 파일을 먼저 바꿨을 수 있음: 충돌 시 이번 실행 결과(theirs)를 채택
+          if ! git pull --rebase -q origin main; then
+            GEN="data/data.json data/indicator_discovery.json hexmap/data/map.json data/fetch_report.txt data/realestate_report.txt data/lofin365.json"
+            for f in $GEN; do [ -f "$f" ] && git checkout --theirs -- "$f" && git add "$f" || true; done
+            GIT_EDITOR=true git rebase --continue
+          fi
           git push
