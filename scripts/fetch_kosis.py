@@ -279,7 +279,9 @@ def split_levels(rows, ind, canon_codes=None):
 # 행정구역 개편으로 옛 이름이 남은 표: (옛 시도, 옛 이름) → 기준 키
 RENAMED = {("경북", "군위군"): ("대구", "군위군"),      # 2023.7.1 대구 편입
            ("인천", "남구"): ("인천", "미추홀구"),      # 2018.7.1 명칭 변경
-           ("경기", "여주군"): ("경기", "여주시"), ("충북", "청원군"): ("충북", "청주시")}
+           ("경기", "여주군"): ("경기", "여주시"), ("충북", "청원군"): ("충북", "청주시"),
+           ("경남", "통합창원시"): ("경남", "창원시"), ("인천", "미추홀구(남구)"): ("인천", "미추홀구"),
+           ("부산", "진구"): ("부산", "부산진구")}            # 심평원 표는 부산진구를 '진구'로 적는다
 GAP_LOG = []
 
 
@@ -302,14 +304,14 @@ def fill_gaps(ind, rows, sd, sg):
         parts = nm.split(" ")
         if len(parts) > 1 and short_sido(parts[0]):
             parts = parts[1:]
-        m = re.match(r"^(\S+시)\s?(\S+구)$", " ".join(parts))
+        m = re.match(r"^(\S+?시)\s?(\S.*구)$", " ".join(parts))   # '고양시 일산 동구'처럼 구 이름에 띄어쓰기
         if not m:
             continue
         sido = short_sido(nm.split(" ")[0]) or SIDO_STAT.get(str(r.get("code", ""))[:2])
         cand = [k for k in CANON_KEYS if k[1] == m.group(1) and (sido is None or k[0] == sido)]
         if len(cand) != 1 or cand[0] in out:
             continue
-        agg.setdefault(cand[0], {})[m.group(2)] = r   # 같은 구가 여러 행이면 split_levels처럼 마지막 행
+        agg.setdefault(cand[0], {})[m.group(2).replace(" ", "")] = r   # 같은 구가 여러 행이면 split_levels처럼 마지막 행
     for k, kids in agg.items():
         ks = list(kids.values())
         if summable:
