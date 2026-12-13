@@ -634,7 +634,8 @@ function drawOrder() {
 // 화면 좌표 한 점이 지정한 시군구(reg) 안에 있는지 (헥스 단위로 판정)
 function inOwnRegion(px, py, r) {
   const wx = (px - W / 2) / view.k + view.x, wy = -(py - H / 2) / view.k + view.y;
-  const rr = Math.round(wy / S3), qq = Math.round((wx - rr) / 2);
+  // 헥스 폭(R 기준)에 맞춘 좌표 역변환: ctr(q,r) = [R·√3·(q + r/2), 1.5·R·r]
+  const rr = Math.round(wy / (1.5 * R)), qq = Math.round(wx / (R * S3) - rr / 2);
   const i = keyIdx.get(hkey(qq, rr));
   return i !== undefined && reg[i] === r;
 }
