@@ -285,3 +285,5 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .ind-menu .im .pl{flex:none;width:18px;height:24px;padding:0;border:0;background:none;color:var(--ok);font-size:12px;line-height:1;cursor:pointer}
 .ind-menu .im .pl.off{width:18px;cursor:default}
 .ind-menu .im.on .pl{background:none;color:var(--ok)}
+
+.indkey .pkey{color:var(--ok);font-size:11px;line-height:1}

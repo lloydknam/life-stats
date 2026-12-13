@@ -1038,7 +1038,7 @@ function openIndMenu(open) {
   open = open || PC.matches;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   if (!open) return;
-  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span></div>`
+  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>연혁 보기</span></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       indItem(i)).join("")).join("");
   m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); setLayer(b.dataset.l); });
