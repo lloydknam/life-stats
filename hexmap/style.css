@@ -134,6 +134,12 @@ table.src td:nth-child(3),table.src td:nth-child(4){white-space:nowrap;color:var
   #app.pop .legend{display:none}
 }
 @media (min-width:900px){
+  .legend{zoom:1;font-size:13px;min-width:460px;max-width:min(860px,calc(100vw - 420px))}
+  .legend h4{font-size:15px}.legend h4 small{font-size:12.5px}
+  .legend .bar{height:12px}.legend .ticks{font-size:12.5px}
+  .legend .sw{font-size:12.5px}.legend .sw i{width:14px;height:14px}
+}
+@media (min-width:900px){
   .panel{left:auto;right:12px;top:calc(var(--top) + 12px);bottom:calc(var(--tabs) + 12px);width:342px;max-height:none;border-radius:16px;border:1px solid #e9c46a44}
   .panel.min{max-height:none}
   .grab{display:none}
