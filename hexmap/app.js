@@ -979,24 +979,54 @@ function hexSec(i) {
 }
 
 /* ── 탭·범례 ── */
-// 사용자가 고른 지표는 브라우저(localStorage)에 기억하고, 가장 최근에 고른 것이 맨 왼쪽(＋ 지표 바로 옆)에 온다
-const EXTRA_KEY = "hexmap.extraTabs";
-let extraIds = (() => { try { return JSON.parse(localStorage.getItem(EXTRA_KEY) || "[]").filter(x => typeof x === "string"); } catch (e) { return []; } })();
-function saveExtra() { try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraIds.slice(0, 12))); } catch (e) {} }
-function addExtra(id) {
-  if (TABS.some(t => t.id === id) || !findInd(id)) return;
-  extraIds = [id, ...extraIds.filter(x => x !== id)].slice(0, 12); saveExtra();
+/* ── 지표 선택: 상단 드롭다운(카테고리별, 데이터 유무 표시) ── */
+const DATA_LAYERS = new Set(["terrain", "density", "elev", "lc", "temp", "prec", "popchg"]);
+const LAYER_NAME = {terrain: "지형", density: "인구밀도", elev: "고도", lc: "토지피복", temp: "기온", prec: "강수량", popchg: "인구 증감"};
+const layerName = id => LAYER_NAME[id] || findInd(id)?.name || TABS.find(t => t.id === id)?.name || id;
+function hasData(id) {
+  if (DATA_LAYERS.has(id)) return true;
+  const n = Object.keys(D.stats?.values?.[id] || {}).length;
+  const s = Object.keys(D.stats?.sidoValues?.[id] || {}).length;
+  return n > 10 || s >= 10;
 }
-function extraShort(id) { return findInd(id).name.replace(/\(.*\)/, "").slice(0, 10); }
+// 카테고리: 지형·기후 → 인구 → 통계 주제(테마) 순. 같은 지표는 한 번만 나온다.
+function indGroups() {
+  const used = new Set(), groups = [];
+  const add = (name, ids, unitOf) => {
+    const items = [];
+    for (const id of ids) {
+      if (used.has(id)) continue;
+      used.add(id);
+      if (layerColors(id) === null) continue;
+      items.push({id, name: layerName(id), unit: unitOf?.(id) || "", ok: hasData(id)});
+    }
+    if (items.length) groups.push({name, items});
+  };
+  add("지형·기후", ["terrain", "elev", "lc", "temp", "prec"]);
+  add("인구", ["density", "popchg"]);
+  for (const t of (D.stats?.themes || [])) {
+    const unit = id => t.indicators.find(i => i.id === id)?.unit || "";
+    add(t.name, t.indicators.map(i => i.id), unit);
+  }
+  add("기타", TABS.map(t => t.id));
+  return groups;
+}
 function renderTabs() {
-  const extra = extraIds.filter(id => findInd(id)).map(id => ({id, name: extraShort(id)}));
-  const tabs = [...extra, ...TABS];
-  $("tabs").innerHTML = `<button class="more" data-more>＋ 지표</button>`
-    + tabs.filter(t => layerColors(t.id) !== null).map(t => `<button data-l="${t.id}" class="${t.id === layer ? "on" : ""}">${t.name}</button>`).join("");
-  $("tabs").querySelectorAll("[data-l]").forEach(b => b.onclick = () => setLayer(b.dataset.l));
-  $("tabs").querySelector("[data-more]").onclick = openMore;
-  const on = $("tabs").querySelector(".on"); if (on && !on.closest(".more")) { const bar = $("tabs"), a = on.offsetLeft, b = a + on.offsetWidth; if (a < bar.scrollLeft + 8 || b > bar.scrollLeft + bar.clientWidth - 8) bar.scrollTo({left: Math.max(0, a - 8), behavior: "smooth"}); }
+  $("indCur").textContent = layerName(layer);
 }
+function openIndMenu(open) {
+  const m = $("indMenu"), btn = $("indBtn");
+  m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span></div>`
+    + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
+      `<button data-l="${i.id}" class="${i.id === layer ? "on" : ""}"><i class="dot ${i.ok ? "ok" : "no"}"></i>${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button>`).join("")).join("");
+  m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { openIndMenu(false); setLayer(b.dataset.l); });
+  const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"});
+}
+$("indBtn").onclick = e => { e.stopPropagation(); openIndMenu($("indMenu").hidden); };
+document.addEventListener("click", e => { if (!$("indDd").contains(e.target)) openIndMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") openIndMenu(false); });
 function setLayer(id) {
   layer = id; renderTabs(); renderLegend(); if (sel) renderPanel(); redraw(); setHash();
 }
@@ -1010,27 +1040,6 @@ function renderLegend() {
   $("legend").innerHTML = h;
 }
 $("legend").onclick = () => $("legend").classList.toggle("mini");
-function openMore() {
-  if (!D.stats) return;
-  let h = "";
-  for (const t of D.stats.themes) {
-    const inds = t.indicators;
-    if (!inds.length) continue;
-    h += `<div class="morehd">${t.name}</div><div class="mgrid">${inds.map(i => {
-      const count = Object.keys(D.stats.values[i.id] || {}).length;
-      const sido = Object.keys(D.stats.sidoValues?.[i.id] || {}).length >= 10;
-      const tag = count > 10 ? (i.yearSigungu || i.yearSido || "수집됨") : sido ? `${i.yearSido || ""} 시도 단위` : "자료 연계 대기";
-      return `<button data-i="${i.id}" class="${i.id === layer ? "on" : ""}">${i.name}<small>${i.unit || ""} · ${tag}</small></button>`;
-    }).join("")}</div>`;
-  }
-  $("moreBody").innerHTML = h;
-  $("moreBody").querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
-    const id = b.dataset.i; addExtra(id);
-    $("mMore").hidden = true; setLayer(id);
-  });
-  $("mMore").hidden = false;
-}
-
 /* ── 연감 ── */
 function renderBook() {
   const n = N.toLocaleString("ko-KR");
@@ -1094,7 +1103,7 @@ function setHash() {
 }
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const l = p.get("l"); if (l && (TABS.some(t => t.id === l) || findInd(l))) { addExtra(l); layer = l; }
+  const l = p.get("l"); if (l && (TABS.some(t => t.id === l) || findInd(l))) layer = l;
   const r = p.get("r"), s = MERGE[p.get("s")] || p.get("s");
   if (r && D.keys.includes(r)) setTimeout(() => selectReg(D.keys.indexOf(r), -1, true), 300);
   else if (s && SIDO_FULL[s]) setTimeout(() => selectSido(s, true), 300);

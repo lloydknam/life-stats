@@ -2,7 +2,7 @@
 :root{
   --bg:#0e1a2b; --bg2:#13233a; --line:rgba(255,255,255,.10); --ink:#eef2f7; --soft:#9fb0c6; --dim:#6b7d95;
   --gold:#e9c46a; --gold2:#f4d58d; --red:#e5574e; --ok:#5fbf7a;
-  --top:52px; --tabs:46px;
+  --top:52px; --tabs:0px;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -171,4 +171,29 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 /* 모바일: 범례가 줌 버튼을 가리지 않도록 폭 제한 */
 @media (max-width:720px){
   .legend{max-width:calc(100vw - 196px);min-width:354px}
+}
+
+/* 지표 드롭다운 (상단) */
+.tabs{display:none}
+.ind-dd{position:relative;flex:none}
+.ind-btn{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:20px;border:1px solid #e9c46a88;background:#e9c46a14;color:var(--gold2);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ind-btn em{font-style:normal;color:var(--dim);font-size:11px}
+.ind-menu{position:absolute;top:calc(100% + 8px);left:0;width:min(340px,calc(100vw - 20px));max-height:min(70vh,560px);overflow-y:auto;background:#0f1d31fb;border:1px solid #e9c46a55;border-radius:14px;box-shadow:0 12px 40px #000a;padding:8px;z-index:30}
+.ind-menu h6{margin:10px 6px 4px;font-size:11.5px;color:#7fd0c1;font-weight:700}
+.ind-menu h6:first-of-type{margin-top:4px}
+.ind-menu button{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:0;background:none;color:var(--soft);padding:7px 8px;border-radius:8px;font-size:13px;cursor:pointer}
+.ind-menu button:hover{background:#ffffff0d}
+.ind-menu button.on{background:#e9c46a;color:#1d1a10}
+.ind-menu button small{margin-left:auto;font-size:11px;color:var(--dim)}
+.ind-menu button.on small{color:#1d1a10aa}
+.indkey{display:flex;gap:12px;font-size:11.5px;color:var(--dim);padding:2px 6px 4px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.indkey span{display:flex;align-items:center;gap:5px}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.ok{background:#7fd0c1}
+.dot.no{border:1.5px solid #6b7785;background:none}
+.ind-menu button.on .dot.ok{background:#1d1a10}
+.ind-menu button.on .dot.no{border-color:#1d1a10}
+@media (max-width:720px){
+  .ind-btn{height:30px;padding:0 9px;font-size:12px}
+  .ind-menu{position:fixed;top:calc(var(--top) + env(safe-area-inset-top) + 8px);left:10px;right:10px;width:auto;max-height:70vh}
 }

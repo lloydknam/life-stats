@@ -20,6 +20,10 @@
     <div class="ttl"><b><i class="long">클사무관의 </i>라이프맵</b><span>대한민국 헥스 지도</span></div>
     <div class="chip" id="chipPop"><i></i>인구 <b>–</b></div>
     <div class="chip hide-s" id="chipHex"><i class="g"></i>국토 <b>–</b></div>
+    <div class="ind-dd" id="indDd">
+      <button class="ind-btn" id="indBtn" aria-haspopup="true" aria-expanded="false"><span id="indCur">지형</span><em>▾</em></button>
+      <div class="ind-menu" id="indMenu" hidden></div>
+    </div>
     <div class="search">
       <input id="q" type="search" placeholder="도시·시군 검색" autocomplete="off" enterkeyhint="search">
       <ul id="qres" hidden></ul>
@@ -33,7 +37,6 @@
   <div class="zoom"><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button id="zfit" aria-label="전체 보기">⤢</button><button id="zmode" aria-label="격자 보기 전환" title="격자 보기 전환" hidden>⬡</button><button id="zlab" class="on" aria-label="라벨 켜기/끄기" title="라벨 켜기/끄기">가</button></div>
 
   <div class="legend" id="legend"></div>
-  <nav class="tabs" id="tabs"></nav>
 
   <section class="panel" id="panel" hidden>
     <div class="grab" id="grab"></div>
@@ -61,15 +64,9 @@
     <div class="credit"><a href="https://github.com/lloydknam" target="_blank" rel="noopener"><img src="../assets/brand/lockup-dark.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)"></a></div>
   </div></div>
 
-  <div class="sheet" id="mMore" hidden><div class="mbox">
-    <button class="mx" data-close aria-label="닫기">✕</button>
-    <h2>지표 더 보기</h2>
-    <div id="moreBody"></div>
-  </div></div>
-
   <div class="loading" id="loading"><div class="hx"></div><p>헥스 7천 칸을 까는 중…</p></div>
   <div class="toast" id="toast" hidden></div>
 </div>
-<script src="app.js?v=20261213b"></script>
+<script src="app.js?v=20261213c"></script>
 </body>
 </html>
