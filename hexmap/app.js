@@ -1029,7 +1029,7 @@ function renderTabs() {
 function indItem(i) {
   const s = D.stats?.series?.[i.id], can = !!s && s.p.length > 1;
   const on = i.id === layer ? " on" : "";
-  return `<div class="im${on}"><i class="dot ${i.ok ? "ok" : "no"}"></i>`
+  return `<div class="im${on}"><i class="dot ${i.ok ? "ok" : "no"}" data-info="${i.id}"></i>`
     + (can ? `<button class="pl" data-p="${i.id}" title="과거부터 재생" aria-label="${i.name} 과거부터 재생">▶</button>` : `<span class="pl off"></span>`)
     + `<button class="nm" data-l="${i.id}">${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button></div>`;
 }
@@ -1037,7 +1037,7 @@ function openIndMenu(open) {
   const m = $("indMenu"), btn = $("indBtn");
   open = open || PC.matches;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-  if (!open) return;
+  if (!open) { TIP.hidden = true; return; }
   m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>연혁 보기</span></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       indItem(i)).join("")).join("");
@@ -1081,6 +1081,38 @@ function playStart(id) {
 $("pTog").onclick = () => playPause();
 $("pRange").oninput = e => { if (!PLAY) return; if (PLAY.timer) playPause(); playAt(+e.target.value); };
 $("pX").onclick = () => { endPlay(); renderLegend(); redraw(); };
+
+/* ── 데이터 설명 말풍선: 초록 점에 올리면 출처·시점·단위·산출 공식 ── */
+const TIP = document.createElement("div");
+TIP.className = "indtip"; TIP.hidden = true; document.body.appendChild(TIP);
+function indInfo(id) {
+  const i = findInd(id); if (!i) return "";
+  const s = D.stats?.series?.[id];
+  const per = s && s.p.length > 1 ? `${fmtPer(s.p[0])} ~ ${fmtPer(s.p[s.p.length - 1])} (${s.p.length}개 시점)` : (i.yearSigungu || i.yearSido || "–");
+  return `<b>${i.name}</b><dl><dt>통계 출처</dt><dd>${i.source || "–"}</dd>`
+    + `<dt>기준 시점</dt><dd>${per}</dd><dt>단위</dt><dd>${i.unit || "–"}</dd>`
+    + `<dt>산출 공식</dt><dd>${i.note || "–"}</dd></dl>`;
+}
+function showTip(el) {
+  TIP.innerHTML = indInfo(el.dataset.info); TIP.hidden = false;
+  const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight;
+  let x = r.right + 10, y = r.top + r.height / 2 - h / 2;
+  if (x + w > innerWidth - 8) x = Math.max(8, r.left - w - 10);
+  y = Math.min(Math.max(8, y), innerHeight - h - 8);
+  TIP.style.left = x + "px"; TIP.style.top = y + "px";
+}
+let lastPT = "mouse";
+const dotOf = e => e.target.closest?.(".dot[data-info]");
+$("indMenu").addEventListener("pointerdown", e => { lastPT = e.pointerType; });
+$("indMenu").addEventListener("pointerover", e => { const d = dotOf(e); if (d && e.pointerType === "mouse") showTip(d); });
+$("indMenu").addEventListener("pointerout", e => { const d = dotOf(e); if (d && e.pointerType === "mouse" && !d.contains(e.relatedTarget)) TIP.hidden = true; });
+$("indMenu").addEventListener("click", e => {   // 터치: 점을 탭하면 열고 닫는다
+  const d = dotOf(e); if (!d) return;
+  e.stopPropagation();
+  if (lastPT !== "touch") return;
+  if (!TIP.hidden && TIP.dataset.for === d.dataset.info) TIP.hidden = true;
+  else { TIP.dataset.for = d.dataset.info; showTip(d); }
+});
 
 $("indBtn").onclick = e => { e.stopPropagation(); if (!PC.matches) openIndMenu($("indMenu").hidden); };
 document.addEventListener("click", e => { if (!PC.matches && !$("indDd").contains(e.target)) openIndMenu(false); });

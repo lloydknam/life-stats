@@ -287,3 +287,10 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .ind-menu .im.on .pl{background:none;color:var(--ok)}
 
 .indkey .pkey{color:var(--ok);font-size:11px;line-height:1}
+/* 데이터 설명 말풍선 */
+.indtip{position:fixed;z-index:60;max-width:300px;background:#0b1626f7;border:1px solid #e9c46a66;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--soft);box-shadow:0 10px 30px #000a;pointer-events:none;line-height:1.45}
+.indtip[hidden]{display:none}
+.indtip b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.indtip dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.indtip dt{color:var(--dim);white-space:nowrap}
+.indtip dd{margin:0;color:var(--ink);word-break:keep-all}
