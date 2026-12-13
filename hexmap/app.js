@@ -1049,14 +1049,16 @@ function indItem(i) {
     + (can ? `<button class="pl" data-p="${i.id}" title="과거부터 재생" aria-label="${i.name} 과거부터 재생">▶</button>` : `<span class="pl off"></span>`)
     + `<button class="nm" data-l="${i.id}">${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button></div>`;
 }
+let indClosedPC = false;   // PC: X로 닫으면 다시 열 때까지 숨김
 function openIndMenu(open) {
   const m = $("indMenu"), btn = $("indBtn");
-  open = open || PC.matches;
+  open = PC.matches ? !indClosedPC : open;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   if (!open) { TIP.hidden = true; return; }
-  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>연혁 보기</span></div>`
+  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>연혁 보기</span><button class="ind-x" aria-label="지표 목록 닫기">✕</button></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       indItem(i)).join("")).join("");
+  m.querySelector(".ind-x").onclick = e => { e.stopPropagation(); indClosedPC = true; openIndMenu(false); };
   m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); setLayer(b.dataset.l); });
   m.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); playStart(b.dataset.p); });
   if (!PC.matches) { const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"}); }
@@ -1149,7 +1151,7 @@ $("indMenu").addEventListener("click", e => {   // 터치: 점을 탭하면 열�
   else { TIP.dataset.for = d.dataset.info; showTip(d); }
 });
 
-$("indBtn").onclick = e => { e.stopPropagation(); if (!PC.matches) openIndMenu($("indMenu").hidden); };
+$("indBtn").onclick = e => { e.stopPropagation(); if (!PC.matches) openIndMenu($("indMenu").hidden); else { indClosedPC = false; openIndMenu(true); } };
 document.addEventListener("click", e => { if (!PC.matches && !$("indDd").contains(e.target)) openIndMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !PC.matches) openIndMenu(false); });
 PC.addEventListener("change", () => openIndMenu(PC.matches));
