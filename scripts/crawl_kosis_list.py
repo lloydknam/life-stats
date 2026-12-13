@@ -35,6 +35,14 @@ queue = [("", "")] + [(c, c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
 # 병렬 실행: SHARD(0~NSHARD-1)가 시드 목록을 나눠 맡는다. 미지정 시 전체를 한 번에 돈다.
 SHARD = os.environ.get("SHARD")
 NSHARD = int(os.environ.get("NSHARD", "10"))
+QUEUE_FILE = ROOT / "data" / "kosis_queue.json"
+if QUEUE_FILE.exists():   # 이전 실행의 대기 폴더부터 이어서 돈다
+    _q = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
+    queue = [tuple(x) for x in _q.get("pending", [])]
+    seen_prev = set(tuple(x) for x in _q.get("seen", []))
+else:
+    seen_prev = set()
+seen_tbl = set(seen_prev)
 if SHARD is not None:
     queue = [q for i, q in enumerate(queue) if i % NSHARD == int(SHARD)]
 errors = []
@@ -63,6 +71,7 @@ while queue and calls < MAX_CALLS:
 (ROOT / "data").mkdir(exist_ok=True)
 out_name = f"kosis_shard_{SHARD}.json" if SHARD is not None else "kosis_sigungu_tables.json"
 (ROOT / "data" / out_name).write_text(
-    json.dumps({"calls": calls, "remaining_folders": len(queue), "errors": errors, "tables": found},
+    json.dumps({"calls": calls, "remaining_folders": len(queue), "errors": errors, "tables": found,
+                "pending": [list(q) for q in queue], "seen": [list(k) for k in seen_tbl]},
                ensure_ascii=False, indent=1), encoding="utf-8")
 print("calls", calls, "tables", len(found), "remaining", len(queue))
