@@ -1055,7 +1055,7 @@ function openIndMenu(open) {
   open = PC.matches ? !indClosedPC : open;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   if (!open) { TIP.hidden = true; return; }
-  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>연혁 보기</span><button class="ind-x" aria-label="지표 목록 닫기">✕</button></div>`
+  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>Play</span><button class="ind-x" aria-label="지표 목록 닫기">✕</button></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       indItem(i)).join("")).join("");
   m.querySelector(".ind-x").onclick = e => { e.stopPropagation(); indClosedPC = true; openIndMenu(false); };
