@@ -72,6 +72,33 @@ def main() -> int:
         ("local_subsidy_share", "local_subsidy", val("lsa_rt")),
     ]
 
+    # 재원별 세입결산(순계): 총괄 대비 자체재원(지방세·세외수입), 이전재원(지방교부세·보조금) 비율 (%)
+    if "revenue_settlement_by_source" in raw:
+        groups = {}
+        for r in raw["revenue_settlement_by_source"]["rows"]:
+            k = (r.get("wa_laf_hg_nm"), r.get("laf_hg_nm") or r.get("laf_cd"), r.get("fyr"))
+            g = groups.setdefault(k, {"total": 0.0, "own": 0.0, "transfer": 0.0})
+            amt = float(r.get("prsm_amt") or 0)
+            lvl, code = str(r.get("lvl_no")), str(r.get("armk_cd"))
+            if lvl == "1":
+                g["total"] = amt
+            elif lvl == "2" and code in ("10000", "20000"):
+                g["own"] += amt
+            elif lvl == "2" and code in ("30000", "50000"):
+                g["transfer"] += amt
+        own_rows, tr_rows = [], []
+        for (sido, name, fyr), g in groups.items():
+            if g["total"]:
+                base = {"wa_laf_hg_nm": sido, "laf_hg_nm": name, "fyr": fyr}
+                own = g["own"] / g["total"] * 100
+                if own <= 100:  # 자체재원이 총계를 넘는 행은 데이터 오류로 보고 제외
+                    own_rows.append({**base, "share": own})
+                tr_rows.append({**base, "share": g["transfer"] / g["total"] * 100})
+        raw["_own_share"] = {"rows": own_rows}
+        raw["_transfer_share"] = {"rows": tr_rows}
+        specs.append(("own_revenue_share", "_own_share", val("share")))
+        specs.append(("transfer_dependence", "_transfer_share", val("share")))
+
     stats = {}
     for ind_id, ds_id, fn in specs:
         if ds_id not in raw:
