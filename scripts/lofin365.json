@@ -5,15 +5,59 @@
       "id": "social_cash_welfare",
       "name": "사회보장적 수혜금(현금성복지비)",
       "code": "LIMHJ",
-      "pdtaId": "07QQYJO7ATGN2JU9QCUL1706494",
+      "years": ["2024", "2025", "2026"],
       "fields": {
-        "fyr": "회계연도",
-        "laf_cd": "자치단체코드",
-        "wa_laf_hg_nm": "지역명",
-        "laf_hg_nm": "자치단체명",
         "smy_cntt_amt1": "세출예산액(A)",
         "smy_cntt_amt2": "사회보장적 수혜금(B)",
         "smy_cntt_amt_rt": "비율(B/A)"
+      }
+    },
+    {
+      "id": "fiscal_overview",
+      "name": "재정운용상황 개요",
+      "code": "MLNXOJ",
+      "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+      "fields": {
+        "smy_cntt_amt_rt": "재정자립도",
+        "smy_cntt_amt_rt2": "재정자주도",
+        "smy_cntt_amt_rt3": "사회복지분야 예산비율",
+        "smy_cntt_amt_rt4": "자체사업 비율",
+        "smy_cntt_amt_rt5": "보조사업 비율",
+        "smy_cntt_amt_rt6": "지방세와 세외수입 중 인건비 비율"
+      }
+    },
+    {
+      "id": "fiscal_balance_settlement",
+      "name": "통합재정수지비율[결산]",
+      "code": "UNIST",
+      "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "fields": {
+        "pfa_amt1": "세입",
+        "pfa_amt2": "지출",
+        "pfa_amt3": "순융자",
+        "pfa_amt4": "통합재정규모",
+        "rate": "통합재정수지비율[결산]"
+      }
+    },
+    {
+      "id": "debt_ratio",
+      "name": "예산대비채무비율",
+      "code": "HEDFC",
+      "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "fields": {
+        "pfa_amt1": "채무잔액",
+        "pfa_amt2": "최종예산액",
+        "rate": "예산대비채무비율(%)"
+      }
+    },
+    {
+      "id": "local_tax_collection",
+      "name": "지방세 징수실적",
+      "code": "DFGDGG",
+      "years": ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "fields": {
+        "pfin_stl_amt5": "회계연도 징수액(최근)",
+        "rate": "최근 3년간 평균 증가율"
       }
     }
   ]
