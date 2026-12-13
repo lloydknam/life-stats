@@ -29,7 +29,7 @@ const view = {x: 0, y: 0, k: 1};
 let layer = "terrain", sel = null, selHex = -1, selSeg = null;
 let PLAY = null;          // 재생 중인 시계열: {id, i(시점 인덱스), n, timer, raf, hold}
 let TWEEN = null;         // 재생 중 시점 사이 보간 상태: {id, a, b, e} (e: 0~1 이징 값)
-const TWEEN_MS = 700, HOLD_MS = 300;   // 한 칸 색 전환 시간, 칸 사이 멈춤
+const TWEEN_MS = 412, HOLD_MS = 176;   // 한 칸 색 전환 시간, 칸 사이 멈춤 (재생 속도 1.7배)
 const RANGE = {};         // 지표별 전 시점 값(색 범위를 시점과 무관하게 고정)
 const cv = $("map"), ctx = cv.getContext("2d");
 
