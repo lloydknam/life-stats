@@ -474,6 +474,25 @@
           "prdSe": "Q",
           "source": "건강보험심사평가원",
           "note": "응급의료 접근성 대리지표: 응급의학과 전문의 수 ÷ 주민등록인구 × 100,000"
+        },
+        {
+          "id": "health_cost_pc",
+          "name": "1인당 건강보험 진료비",
+          "unit": "천원",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL202115E",
+          "itmId": "16350AAA4",
+          "objL1": "ALL",
+          "objL2": "15350AG100",
+          "sidoCodeLen": 10,
+          "sigunguCodeLen": 12,
+          "fuzzyNames": true,
+          "perPop": {
+            "scale": 1
+          },
+          "source": "KOSIS e-지방지표(국민건강보험공단 자료)",
+          "note": "건강보험 진료비(의료기관+약국, 거주지 기준) ÷ 주민등록인구"
         }
       ]
     },

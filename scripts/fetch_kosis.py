@@ -335,6 +335,10 @@ def fill_gaps(ind, rows, sd, sg):
     out = {k: v for k, v in sg.items() if k in CANON_KEYS}
     for k, v in sg.items():
         nk = RENAMED.get(k)
+        if not nk and k not in CANON_KEYS and ind.get("fuzzyNames"):
+            # 줄임 이름 표(심평원 '동대문'·'수원장안' 등): 접미사 시·군·구를 붙여 기준 목록에 하나만 맞으면 쓴다
+            hit = [(k[0], k[1] + x) for x in ("구", "시", "군") if (k[0], k[1] + x) in CANON_KEYS]
+            nk = hit[0] if len(hit) == 1 else None
         if nk and nk in CANON_KEYS and nk not in out:
             out[nk] = v
     # ❷ 일반구 합산: 이름이 '수원시 장안구'·'수원시장안구'이거나, 같은 표에 '장안구' 행만 있고 코드 앞자리가 시와 같은 경우
