@@ -181,7 +181,7 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .ind-btn{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:20px;border:1px solid #e9c46a88;background:#e9c46a14;color:var(--gold2);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
 .ind-btn em{font-style:normal;color:var(--dim);font-size:11px}
 .ind-menu{position:absolute;top:calc(100% + 8px);left:0;width:min(340px,calc(100vw - 20px));max-height:min(70vh,560px);overflow-y:auto;background:#0f1d31fb;border:1px solid #e9c46a55;border-radius:14px;box-shadow:0 12px 40px #000a;padding:8px;z-index:30}
-.ind-menu h6{margin:10px 6px 4px;font-size:11.5px;color:#7fd0c1;font-weight:700}
+.ind-menu h6{margin:10px 6px 4px;font-size:12.65px;color:#7fd0c1;font-weight:700}
 .ind-menu h6:first-of-type{margin-top:4px}
 .ind-menu button{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:0;background:none;color:var(--soft);padding:7px 8px;border-radius:8px;font-size:13px;cursor:pointer}
 .ind-menu button:hover{background:#ffffff0d}
