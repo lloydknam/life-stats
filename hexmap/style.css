@@ -288,7 +288,7 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .ind-menu .im.on .pl{background:none;color:var(--ok)}
 
 .indkey .pkey{color:var(--ok);font-size:11px;line-height:1}
-.indkey .ind-x{margin-left:auto;background:none;border:0;color:var(--dim);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer}
+.indkey .ind-x{width:auto;flex:none;margin-left:auto;background:none;border:0;color:var(--dim);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer}
 .indkey .ind-x:hover{color:var(--gold2)}
 /* 데이터 설명 말풍선 */
 .indtip{position:fixed;z-index:60;max-width:300px;background:#0b1626f7;border:1px solid #e9c46a66;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--soft);box-shadow:0 10px 30px #000a;pointer-events:none;line-height:1.45}
