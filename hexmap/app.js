@@ -27,7 +27,9 @@ const hctx = document.createElement("canvas").getContext("2d");
 let W = 0, H = 0, DPR = 1;
 const view = {x: 0, y: 0, k: 1};
 let layer = "terrain", sel = null, selHex = -1, selSeg = null;
-let PLAY = null;          // 재생 중인 시계열: {id, i(시점 인덱스), n, timer}
+let PLAY = null;          // 재생 중인 시계열: {id, i(시점 인덱스), n, timer, raf, hold}
+let TWEEN = null;         // 재생 중 시점 사이 보간 상태: {id, a, b, e} (e: 0~1 이징 값)
+const TWEEN_MS = 700, HOLD_MS = 300;   // 한 칸 색 전환 시간, 칸 사이 멈춤
 const RANGE = {};         // 지표별 전 시점 값(색 범위를 시점과 무관하게 고정)
 const cv = $("map"), ctx = cv.getContext("2d");
 
@@ -205,9 +207,19 @@ function seriesAll(id) {   // 색 범위는 전 시점 값으로 잡아 재생 �
   const out = []; for (const a of Object.values(s.sg)) for (const v of a) if (v != null) out.push(v);
   return RANGE[id] = out;
 }
+function tweenVals(id) {   // 두 시점 사이 값을 e 비율로 섞는다 (한쪽이 비면 다른 쪽 값을 쓴다)
+  const sg = D.stats.series[id].sg;
+  return D.keys.map(k => {
+    const arr = sg[k]; if (!arr) return null;
+    const va = arr[TWEEN.a], vb = arr[TWEEN.b];
+    if (va == null && vb == null) return null;
+    const x = +(va ?? vb), y = +(vb ?? va);
+    return x + (y - x) * TWEEN.e;
+  });
+}
 function layerColors(id) {
   const ck = id + (PLAY && PLAY.id === id ? "@" + PLAY.i : "");
-  if (colorCache[ck]) return colorCache[ck];
+  if (!TWEEN && colorCache[ck]) return colorCache[ck];
   const col = new Array(N); let leg, regCol = null;
   const A = D.meta.hexAreaKm2;
   if (id === "terrain") {
@@ -237,7 +249,7 @@ function layerColors(id) {
     leg = {title: "연강수량", sub: "1970–2000 평년, mm", grad: P_PREC, ticks: ["950", "1,300", "1,650", "2,000"]};
   } else {
     const ind = findInd(id); if (!ind) return null;
-    let vals = D.keys.map(k => statValue(id, k)), sidoOnly = false;
+    let vals = TWEEN && TWEEN.id === id ? tweenVals(id) : D.keys.map(k => statValue(id, k)), sidoOnly = false;
     // 시군구 값이 없고 시도 값만 공표되는 지표: 시군구를 소속 시도 값으로 칠한다
     if (!vals.some(v => v != null && Number.isFinite(+v))) {
       const sv = D.keys.map((k, r) => sidoStat(id, regSido[r]));
@@ -265,7 +277,9 @@ function layerColors(id) {
   // 색별로 묶어 그리기
   const groups = new Map();
   for (let i = 0; i < N; i++) { let g = groups.get(col[i]); if (!g) groups.set(col[i], g = []); g.push(i); }
-  return colorCache[ck] = {id, col, groups: [...groups], leg, regCol};
+  const out = {id, ck, col, groups: [...groups], leg, regCol};
+  if (!TWEEN) colorCache[ck] = out;   // 보간 중간 프레임은 캐시하지 않는다
+  return out;
 }
 
 /* ── 라벨 ── */
@@ -465,9 +479,11 @@ function drawHex(hp) {
 // 지역 대표색으로 뭉개지 않고 모든 헥스 값을 그대로 보여주면서, 수백 가지 색을 매 프레임 따로 채우는 비용을 피한다.
 const BM_RES = 3;   // 비트맵 해상도(px/km)
 const bmCache = {};
-const useBitmap = () => view.k * DPR <= BM_RES * 1.3;
+const useBitmap = () => !TWEEN && view.k * DPR <= BM_RES * 1.3;
 function hexBitmap(L) {
-  if (bmCache[L.id]) return bmCache[L.id];
+  const bk = L.ck || L.id;
+  if (bmCache[bk]) return bmCache[bk];
+  for (const k in bmCache) delete bmCache[k];   // 비트맵은 큰 캔버스라 최신 하나만 보관
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (let i = 0; i < N; i++) { if (cx[i] < x0) x0 = cx[i]; if (cx[i] > x1) x1 = cx[i]; if (cy[i] < y0) y0 = cy[i]; if (cy[i] > y1) y1 = cy[i]; }
   x0 -= R + 1; y0 -= R + 1; x1 += R + 1; y1 += R + 1;
@@ -485,7 +501,7 @@ function hexBitmap(L) {
     }
     g.fillStyle = col; g.fill();
   }
-  return bmCache[L.id] = {c, x0, y1};
+  return bmCache[bk] = {c, x0, y1};
 }
 function blitHexes(L) {
   const b = hexBitmap(L), k = view.k;
@@ -1046,7 +1062,12 @@ function openIndMenu(open) {
   if (!PC.matches) { const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"}); }
 }
 /* ── 시계열 재생: 지표마다 자기 시점 목록을 따라 한 칸씩 넘긴다 ── */
-function endPlay() { if (PLAY) clearInterval(PLAY.timer); PLAY = null; $("play").hidden = true; }
+function stopAnim() {
+  if (!PLAY) return;
+  cancelAnimationFrame(PLAY.raf); clearTimeout(PLAY.hold);
+  PLAY.raf = 0; PLAY.hold = 0; TWEEN = null;
+}
+function endPlay() { stopAnim(); PLAY = null; $("play").hidden = true; }
 function playShow() {
   if (!PLAY) { $("play").hidden = true; return; }
   const s = D.stats.series[PLAY.id];
@@ -1056,25 +1077,39 @@ function playShow() {
   $("pTog").textContent = PLAY.timer ? "❚❚" : "▶";
   $("pTog").setAttribute("aria-label", PLAY.timer ? "일시정지" : "재생");
 }
-function playAt(i) {
+function playAt(i) {   // 수동 이동(슬라이더 등): 보간 없이 바로 그 시점으로
   if (!PLAY) return;
+  stopAnim();
   PLAY.i = i; playShow(); renderLegend(); if (sel) renderPanel(); redraw();
+}
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+// 한 칸 전진: 시점 값을 TWEEN_MS 동안 부드럽게 섞어 그린 뒤, HOLD_MS 쉬고 다음 칸
+function playNext() {
+  if (!PLAY) return;
+  PLAY.hold = 0;
+  if (PLAY.i >= PLAY.n - 1) { PLAY.timer = false; playShow(); return; }   // 마지막 시점에서 멈춤
+  const from = PLAY.i, to = from + 1, t0 = performance.now();
+  PLAY.i = to; playShow(); renderLegend(); if (sel) renderPanel();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / TWEEN_MS);
+    if (p < 1) { TWEEN = {id: PLAY.id, a: from, b: to, e: easeInOut(p)}; redraw(); PLAY.raf = requestAnimationFrame(step); return; }
+    TWEEN = null; PLAY.raf = 0; redraw();
+    PLAY.hold = setTimeout(playNext, HOLD_MS);
+  };
+  PLAY.raf = requestAnimationFrame(step);
 }
 function playPause() {
   if (!PLAY) return;
-  if (PLAY.timer) { clearInterval(PLAY.timer); PLAY.timer = null; playShow(); return; }
+  if (PLAY.timer) { stopAnim(); PLAY.timer = false; playShow(); return; }
   if (PLAY.i >= PLAY.n - 1) playAt(0);   // 끝까지 갔으면 처음부터
-  PLAY.timer = setInterval(() => {
-    if (PLAY.i >= PLAY.n - 1) { playPause(); return; }   // 마지막 시점에서 멈춤
-    playAt(PLAY.i + 1);
-  }, 900);
-  playShow();
+  PLAY.timer = true; playShow();
+  PLAY.hold = setTimeout(playNext, HOLD_MS);
 }
 function playStart(id) {
   const s = D.stats?.series?.[id];
   if (!s || s.p.length < 2) { toast("시계열 자료가 없습니다"); return; }
   endPlay();
-  PLAY = {id, i: 0, n: s.p.length, timer: null};
+  PLAY = {id, i: 0, n: s.p.length, timer: false, raf: 0, hold: 0};
   setLayer(id);
   playPause();
 }
