@@ -228,10 +228,10 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 }
 
 /* 헤더 버튼·칩 높이 통일 (인구 칩 = 연감 = ? 버튼 = 32px) */
-.top .chip,.top .pill{height:32px;box-sizing:border-box;padding-top:0;padding-bottom:0;display:flex;align-items:center}
-.top .pill.round{width:32px;padding:0;justify-content:center}
+.top .chip:not(.hide-s),.top .pill{height:32px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+.top .pill.round{width:32px;padding:0}
 @media (max-width:720px){
-  .top .chip{padding-left:8px;padding-right:8px}
+  .top .chip:not(.hide-s){padding-left:8px;padding-right:8px}
   .top .pill{padding-left:9px;padding-right:9px}
   .top .pill.round{width:32px}
 }
