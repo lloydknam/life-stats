@@ -1042,7 +1042,10 @@ function renderLegend() {
   if (g.grad) h += `<div class="bar" style="background:${gradCSS(g.grad)}"></div><div class="ticks">${g.ticks.map(t => `<span>${t}</span>`).join("")}</div>`;
   if (g.sw) h += `<div class="sw">${g.sw.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>`;
   if (g.na) h += `<div class="sw" style="margin-top:4px"><span><i style="background:#46505e"></i>자료 없음</span></div>`;
-  $("legend").innerHTML = h;
+  const lg = $("legend");
+  lg.innerHTML = h;
+  // 지표가 바뀔 때마다 범례를 왼쪽에서 오른쪽으로 닦아내며 보여준다
+  lg.classList.remove("wipe"); void lg.offsetWidth; lg.classList.add("wipe");
 }
 $("legend").onclick = () => $("legend").classList.toggle("mini");
 /* ── 연감 ── */
