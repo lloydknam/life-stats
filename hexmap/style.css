@@ -246,3 +246,17 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 @media (max-width:720px){
   .legend{zoom:1;top:calc(var(--top) + env(safe-area-inset-top) + 8px)}
 }
+
+/* 헤더: 인구·국토는 글자만(누를 수 없는 표시), 연감·?·지표는 누르는 버튼으로 컴팩트하게 */
+.top .chip{border:0;background:none;padding:0 4px;height:auto;gap:4px;font-size:12px}
+.top .chip b{font-size:12.5px}
+.top .pill{height:28px;padding:0 10px;font-size:12px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2a;color:var(--ink);font-weight:700;box-sizing:border-box}
+.top .pill:hover{background:#ffffff22}
+.top .pill.round{width:28px;padding:0;border-radius:50%}
+.top .ind-btn{height:28px;padding:0 9px;font-size:12px;gap:4px;background:#e9c46a1a;border-color:#e9c46a99}
+.top .ind-btn em{font-size:10px}
+@media (max-width:720px){
+  .top .chip{padding:0 2px}
+  .top .pill{padding:0 8px}
+  .top .pill.round{width:28px}
+}
