@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T13:00:00.511067+00:00",
+  "generated": "2026-12-13T13:21:23.461679+00:00",
   "method": "KOSIS integrated search; candidate tables only",
   "indicators": [
     {
@@ -125,13 +125,6 @@
       "id": "local_subsidy_share",
       "name": "지방보조금 비율",
       "source": "지방재정365",
-      "status": "non-KOSIS source; manual/API integration required",
-      "candidates": []
-    },
-    {
-      "id": "car_fail_rate",
-      "name": "자동차 정기검사 부적합률",
-      "source": "한국교통안전공단 자동차검사현황",
       "status": "non-KOSIS source; manual/API integration required",
       "candidates": []
     },
