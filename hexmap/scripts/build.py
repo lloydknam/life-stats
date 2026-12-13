@@ -517,7 +517,7 @@ def stage_assemble():
     }
     if ls:
         out["stats"] = {"themes": ls["themes"], "values": ls["values"], "sidoValues": ls["sidoValues"],
-                        "population": ls["population"], "updated": ls["meta"].get("updated")}
+                        "population": ls["population"], "series": ls.get("series", {}), "updated": ls["meta"].get("updated")}
     p = ROOT / "data" / "map.json"
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log("map.json", p.stat().st_size // 1024, "KB", "hexes", n)

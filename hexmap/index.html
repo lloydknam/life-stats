@@ -11,7 +11,7 @@
 <link rel="icon" href="../assets/clerk.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261213p">
+<link rel="stylesheet" href="style.css?v=20261213q">
 </head>
 <body>
 <div id="app">
@@ -37,6 +37,12 @@
   <div class="zoom"><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button id="zfit" aria-label="전체 보기">⤢</button><button id="zmode" aria-label="격자 보기 전환" title="격자 보기 전환" hidden>⬡</button><button id="zlab" class="on" aria-label="라벨 켜기/끄기" title="라벨 켜기/끄기">가</button></div>
 
   <div class="legend" id="legend"></div>
+  <div class="play" id="play" hidden>
+    <button id="pTog" aria-label="재생">▶</button>
+    <span id="pLab">–</span>
+    <input id="pRange" type="range" min="0" max="0" value="0" aria-label="시점">
+    <button id="pX" class="px2" aria-label="재생 끄기">✕</button>
+  </div>
 
   <section class="panel" id="panel" hidden>
     <div class="grab" id="grab"></div>
@@ -67,6 +73,6 @@
   <div class="loading" id="loading"><p id="loadMsg">전국 데이터 hex를 까는 중…</p><div class="lbar"><i></i></div></div>
   <div class="toast" id="toast" hidden></div>
 </div>
-<script src="app.js?v=20261213g"></script>
+<script src="app.js?v=20261213h"></script>
 </body>
 </html>

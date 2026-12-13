@@ -27,6 +27,8 @@ const hctx = document.createElement("canvas").getContext("2d");
 let W = 0, H = 0, DPR = 1;
 const view = {x: 0, y: 0, k: 1};
 let layer = "terrain", sel = null, selHex = -1, selSeg = null;
+let PLAY = null;          // 재생 중인 시계열: {id, i(시점 인덱스), n, timer}
+const RANGE = {};         // 지표별 전 시점 값(색 범위를 시점과 무관하게 고정)
 const cv = $("map"), ctx = cv.getContext("2d");
 
 /* ── 유틸 ── */
@@ -177,6 +179,7 @@ function sidoPop(s) {
 }
 function statValue(id, key) {
   const V = D.stats?.values; if (!V) return null;
+  if (PLAY && PLAY.id === id) return D.stats.series[id].sg[key]?.[PLAY.i] ?? null;
   if (id === "popchg") { const a = V.natural_inc?.[key], b = V.net_migration?.[key]; return a != null && b != null ? a + b : null; }
   const v = V[id]?.[key]; return v == null ? null : v;
 }
@@ -195,8 +198,16 @@ function sidoStat(id, s) {
 }
 
 let colorCache = {};
+function fmtPer(p) { p = String(p); return p.length === 6 ? `${p.slice(0, 4)}.${p.slice(4)}` : p; }
+function seriesAll(id) {   // 색 범위는 전 시점 값으로 잡아 재생 중에도 기준이 흔들리지 않게 한다
+  if (RANGE[id]) return RANGE[id];
+  const s = D.stats?.series?.[id]; if (!s) return null;
+  const out = []; for (const a of Object.values(s.sg)) for (const v of a) if (v != null) out.push(v);
+  return RANGE[id] = out;
+}
 function layerColors(id) {
-  if (colorCache[id]) return colorCache[id];
+  const ck = id + (PLAY && PLAY.id === id ? "@" + PLAY.i : "");
+  if (colorCache[ck]) return colorCache[ck];
   const col = new Array(N); let leg, regCol = null;
   const A = D.meta.hexAreaKm2;
   if (id === "terrain") {
@@ -239,7 +250,8 @@ function layerColors(id) {
       return colorCache[id] = {id, col, groups: [...groups], leg, regCol: null};
     }
     const div = ["popchg", "natural_inc", "net_migration"].includes(id);
-    let lo = quant(vals, .04), hi = quant(vals, .96);
+    const rv = (!div && seriesAll(id)) || vals;
+    let lo = quant(rv, .04), hi = quant(rv, .96);
     if (div) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; }
     const pal = div ? (ind.higherIsBetter === false ? P_DIV : P_DIV.map(s => [1 - s[0], s[1]]).reverse())
       : ind.higherIsBetter === true ? P_GOOD : ind.higherIsBetter === false ? P_GOOD.map(s => [1 - s[0], s[1]]).reverse() : P_SEQ;
@@ -247,13 +259,13 @@ function layerColors(id) {
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${ind.yearSigungu || ""} · 시군구`, grad: pal, ticks: [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
   const groups = new Map();
   for (let i = 0; i < N; i++) { let g = groups.get(col[i]); if (!g) groups.set(col[i], g = []); g.push(i); }
-  return colorCache[id] = {id, col, groups: [...groups], leg, regCol};
+  return colorCache[ck] = {id, col, groups: [...groups], leg, regCol};
 }
 
 /* ── 라벨 ── */
@@ -1013,6 +1025,14 @@ function renderTabs() {
   $("indCur").textContent = layerName(layer);
   if (!$("indMenu").hidden || PC.matches) openIndMenu(true);
 }
+// 드롭다운 한 줄: [초록 점][▶ 재생(시계열 있을 때)][이름 · 단위]
+function indItem(i) {
+  const s = D.stats?.series?.[i.id], can = !!s && s.p.length > 1;
+  const on = i.id === layer ? " on" : "";
+  return `<div class="im${on}"><i class="dot ${i.ok ? "ok" : "no"}"></i>`
+    + (can ? `<button class="pl" data-p="${i.id}" title="과거부터 재생" aria-label="${i.name} 과거부터 재생">▶</button>` : `<span class="pl off"></span>`)
+    + `<button class="nm" data-l="${i.id}">${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button></div>`;
+}
 function openIndMenu(open) {
   const m = $("indMenu"), btn = $("indBtn");
   open = open || PC.matches;
@@ -1020,15 +1040,54 @@ function openIndMenu(open) {
   if (!open) return;
   m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span></div>`
     + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
-      `<button data-l="${i.id}" class="${i.id === layer ? "on" : ""}"><i class="dot ${i.ok ? "ok" : "no"}"></i>${i.name}${i.unit ? `<small>${i.unit}</small>` : ""}</button>`).join("")).join("");
+      indItem(i)).join("")).join("");
   m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); setLayer(b.dataset.l); });
+  m.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); playStart(b.dataset.p); });
   if (!PC.matches) { const on = m.querySelector(".on"); if (on) on.scrollIntoView({block: "nearest"}); }
 }
+/* ── 시계열 재생: 지표마다 자기 시점 목록을 따라 한 칸씩 넘긴다 ── */
+function endPlay() { if (PLAY) clearInterval(PLAY.timer); PLAY = null; $("play").hidden = true; }
+function playShow() {
+  if (!PLAY) { $("play").hidden = true; return; }
+  const s = D.stats.series[PLAY.id];
+  $("play").hidden = false;
+  $("pRange").max = s.p.length - 1; $("pRange").value = PLAY.i;
+  $("pLab").textContent = fmtPer(s.p[PLAY.i]);
+  $("pTog").textContent = PLAY.timer ? "❚❚" : "▶";
+  $("pTog").setAttribute("aria-label", PLAY.timer ? "일시정지" : "재생");
+}
+function playAt(i) {
+  if (!PLAY) return;
+  PLAY.i = i; playShow(); renderLegend(); if (sel) renderPanel(); redraw();
+}
+function playPause() {
+  if (!PLAY) return;
+  if (PLAY.timer) { clearInterval(PLAY.timer); PLAY.timer = null; playShow(); return; }
+  if (PLAY.i >= PLAY.n - 1) playAt(0);   // 끝까지 갔으면 처음부터
+  PLAY.timer = setInterval(() => {
+    if (PLAY.i >= PLAY.n - 1) { playPause(); return; }   // 마지막 시점에서 멈춤
+    playAt(PLAY.i + 1);
+  }, 900);
+  playShow();
+}
+function playStart(id) {
+  const s = D.stats?.series?.[id];
+  if (!s || s.p.length < 2) { toast("시계열 자료가 없습니다"); return; }
+  endPlay();
+  PLAY = {id, i: 0, n: s.p.length, timer: null};
+  setLayer(id);
+  playPause();
+}
+$("pTog").onclick = () => playPause();
+$("pRange").oninput = e => { if (!PLAY) return; if (PLAY.timer) playPause(); playAt(+e.target.value); };
+$("pX").onclick = () => { endPlay(); renderLegend(); redraw(); };
+
 $("indBtn").onclick = e => { e.stopPropagation(); if (!PC.matches) openIndMenu($("indMenu").hidden); };
 document.addEventListener("click", e => { if (!PC.matches && !$("indDd").contains(e.target)) openIndMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !PC.matches) openIndMenu(false); });
 PC.addEventListener("change", () => openIndMenu(PC.matches));
 function setLayer(id) {
+  if (PLAY && PLAY.id !== id) endPlay();
   layer = id; renderTabs(); renderLegend(); if (sel) renderPanel(); redraw(); setHash();
 }
 function renderLegend() {

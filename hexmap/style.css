@@ -260,3 +260,24 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
   .top .pill{padding:0 8px}
   .top .pill.round{width:28px}
 }
+
+/* 시계열 재생 막대 · 드롭다운 항목의 ▶ 버튼 */
+.play{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 42px);z-index:7;display:flex;align-items:center;gap:8px;background:#0e1a2bea;border:1px solid #e9c46a55;border-radius:12px;padding:6px 8px 6px 6px;width:min(520px,calc(100vw - 20px))}
+.play[hidden]{display:none}
+.play button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#e9c46a;color:#1d1a10;font-size:13px;line-height:1;padding:0}
+.play button.px2{width:26px;height:26px;background:none;color:var(--soft);border-color:var(--line);font-size:11px}
+.play span{flex:none;min-width:58px;font-size:13px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+.play input{flex:1;min-width:0;accent-color:#e9c46a}
+.ind-menu .im{display:flex;align-items:center;gap:6px;border-radius:8px;padding:0 4px 0 8px;color:var(--soft)}
+.ind-menu .im:hover{background:#ffffff0d}
+.ind-menu .im.on{background:#e9c46a;color:#1d1a10}
+.ind-menu .im .dot{flex:none}
+.ind-menu .im .nm{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:0;background:none;color:inherit;padding:7px 4px;font-size:13px;text-align:left;cursor:pointer}
+.ind-menu .im .nm small{margin-left:auto;font-size:11px;color:var(--dim)}
+.ind-menu .im.on .nm small{color:#1d1a10aa}
+.ind-menu .im .pl{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--gold);background:#e9c46a1f;color:var(--gold2);font-size:9px;line-height:1;cursor:pointer}
+.ind-menu .im .pl.off{border:0;background:none;width:24px;cursor:default}
+.ind-menu .im.on .pl{background:#1d1a10;color:#e9c46a;border-color:#1d1a10}
+.ind-menu .im.on .pl.off{background:none;border:0}
+.ind-menu .im.on .dot.ok{background:#1d1a10}
+.ind-menu .im.on .dot.no{border-color:#1d1a10}

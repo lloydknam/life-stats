@@ -23,6 +23,7 @@ import json, os, re, sys, time, datetime, pathlib, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "scripts" / "indicators.json").read_text(encoding="utf-8"))
 KEY = os.environ.get("KOSIS_API_KEY") or sys.exit("KOSIS_API_KEY 환경변수가 필요합니다.")
+HIST_N = int(os.environ.get("HIST_N", "300"))   # 최근 N개 시점: KOSIS가 가진 과거 전체를 받는다
 
 SIDO_ORDER = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원",
               "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
@@ -80,7 +81,7 @@ def query(ind, over=None):
     cfg = {**ind, **(over or {})}
     q = {"method": "getList", "apiKey": KEY, "format": "json", "jsonVD": "Y",
          "orgId": cfg["orgId"], "tblId": cfg["tblId"], "itmId": cfg.get("itmId", "ALL"),
-         "newEstPrdCnt": cfg.get("newEstPrdCnt", 1)}
+         "newEstPrdCnt": cfg.get("newEstPrdCnt", HIST_N)}
     for i in range(1, 5):
         v = cfg.get(f"objL{i}")
         if v is None:
@@ -102,6 +103,9 @@ def query(ind, over=None):
         if isinstance(rows, list):
             return rows
         last = rows
+    if q["newEstPrdCnt"] > 1:   # 과거 전체 질의가 실패하면 최신 1시점으로라도 받는다
+        FALLBACK.append(ind["id"])
+        return query(ind, {**(over or {}), "newEstPrdCnt": 1})
     return last
 
 
@@ -127,6 +131,7 @@ def num(x):
 
 
 SHARE_LOG = []
+FALLBACK = []   # 과거 전체 질의가 실패해 최신 1시점으로 내려간 지표
 
 
 def prepare(ind):
@@ -139,12 +144,12 @@ def prepare(ind):
         for x in (a, b):
             if isinstance(x, dict):
                 return x
-        den = {r[cf]: num(r.get("DT")) for r in b if match(r, ind.get("filters"))}
+        den = {(r.get("PRD_DE"), r[cf]): num(r.get("DT")) for r in b if match(r, ind.get("filters"))}
         out = []
         for r in a:
             if not match(r, ind.get("filters")):
                 continue
-            n, d = num(r.get("DT")), den.get(r[cf])
+            n, d = num(r.get("DT")), den.get((r.get("PRD_DE"), r[cf]))
             if n is None and rt.get("nullAsZero") and d:
                 n = 0.0  # KOSIS의 '-'(해당 없음)를 0으로 본다
             if n is None or not d:
@@ -163,10 +168,10 @@ def prepare(ind):
             v = num(r.get("DT"))
             if v is None:
                 continue
-            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "s": 0.0, "k": 0, "per": r.get("PRD_DE")})
+            g = agg.setdefault((r.get("PRD_DE"), r[cf]), {"name": r.get(nf, ""), "s": 0.0, "k": 0, "per": r.get("PRD_DE")})
             g["s"] += v; g["k"] += 1
         need = ind["meanOf"].get("min", 1)
-        return [{"code": c, "name": g["name"], "v": g["s"] / g["k"], "per": g["per"], "unit": ""}
+        return [{"code": c[1], "name": g["name"], "v": g["s"] / g["k"], "per": g["per"], "unit": ""}
                 for c, g in agg.items() if g["k"] >= need]
     if "shareOf" in ind:
         so = ind["shareOf"]
@@ -179,7 +184,7 @@ def prepare(ind):
             v = num(r.get("DT"))
             if v is None:
                 continue
-            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "lab": {}, "t": None, "per": r.get("PRD_DE")})
+            g = agg.setdefault((r.get("PRD_DE"), r[cf]), {"name": r.get(nf, ""), "lab": {}, "t": None, "per": r.get("PRD_DE")})
             nm = (r.get(d) or "").strip()
             if nm == so.get("totalName", "계"):
                 g["t"] = v
@@ -214,7 +219,7 @@ def prepare(ind):
         if not bands:   # 연령 구간이 아닌 분류(산업 등)는 정규식에 맞는 항목을 모두 더한다
             chosen = sorted(labs)
         SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: (band(x) or (0,))[0])} (제외 {sorted(labs - set(chosen))})')
-        return [{"code": c, "name": g["name"], "v": sum(g["lab"].get(nm, 0) for nm in chosen) / g["t"] * so.get("scale", 100),
+        return [{"code": c[1], "name": g["name"], "v": sum(g["lab"].get(nm, 0) for nm in chosen) / g["t"] * so.get("scale", 100),
                  "per": g["per"], "unit": "%"} for c, g in agg.items() if g["t"]]
     out = []
     sdim = ind.get("sidoDim")   # 시도와 시군구가 서로 다른 분류에 있는 표(예: 미분양): 2자리 시도 + 3자리 순번 코드로 바꾼다
@@ -384,27 +389,46 @@ def fill_gaps(ind, rows, sd, sg):
     return out
 
 
-# 기준 시·군·구 목록(229): 합계출산율 표에서 가져온다. 다른 표는 이 목록에 있는 지역만 사용.
+def latest_only(rows):
+    if not isinstance(rows, list):
+        return rows
+    m = max((r["per"] for r in rows if r.get("per")), default=None)
+    return [r for r in rows if r.get("per") == m]
+
+
+def group_by_per(rows):
+    g = {}
+    for r in rows:
+        g.setdefault(r.get("per"), []).append(r)
+    return g
+
+
+# 기준 시·군·구 목록(229): 합계출산율 표의 최신 시점에서 가져온다. 다른 표는 이 목록에 있는 지역만 사용.
 _bi = next(i for t in CFG["themes"] for i in t["indicators"] if i["id"] == "birth")
-_rows = prepare(_bi)
+_rows = latest_only(prepare(_bi))
 CANON_CODES, CANON_KEYS = {}, set()
 if isinstance(_rows, list):
     _sd, _sg, _cm = split_levels(_rows, _bi)
     CANON_KEYS = set(_sg.keys())
     CANON_CODES = {c: k for k, c in _cm.items()}
 
-# 인구(분모) — 주민등록연앙인구 총계. perPop 지표가 공통으로 쓴다.
-POP = {}
+# 인구(분모) — 시점별 주민등록연앙인구 총계. perPop 지표는 같은 시점의 인구로 나눈다.
+POP_BY = {}
 _ag = next(i for t in CFG["themes"] for i in t["indicators"] if i["id"] == "aging")
 _pi = {k: v for k, v in _ag.items() if k != "shareOf"}
 _pi["filters"] = {"C3_NM": "계"}
 _prow = prepare(_pi)
 if isinstance(_prow, list):
-    _psd, _psg, _ = split_levels(_prow, _pi, CANON_CODES)
-    POP = {"sd": _psd, "sg": {k: v for k, v in _psg.items() if k in CANON_KEYS}}
+    for p_, rs in group_by_per(_prow).items():
+        if not p_:
+            continue
+        psd, psg, _ = split_levels(rs, _pi, CANON_CODES)
+        POP_BY[p_] = {"sd": psd, "sg": {k: v for k, v in psg.items() if k in CANON_KEYS}}
+POP = POP_BY.get(max(POP_BY, default=None), {})
 
 regions, rindex = [], {}
 values, sido_values, themes, report = {}, {}, [], []
+series = {}   # 지표 id → {"p": [시점…], "sg": {"시도|시군구": [값 또는 null…]}, "sd": {시도: [...]}}
 
 for theme in CFG["themes"]:
     items = []
@@ -416,52 +440,71 @@ for theme in CFG["themes"]:
         if isinstance(rows, dict):
             report.append(f'SKIP {ind["id"]}: {rows.get("errMsg")}')
             continue
-        sd, sg, _ = split_levels(rows, ind, CANON_CODES)
-        if CANON_KEYS:
-            lost = [f"{a}|{b}" for (a, b) in sg if (a, b) not in CANON_KEYS and a in ("광주", "전남", "전남광주")]
-            if lost:
-                report.append(f'  · {ind["id"]} 기준목록 밖 광주·전남 {len(lost)}개: {lost[:6]}')
-            gjjn = sorted({r["code"] + ":" + r["name"] for r in rows if "광주" in r["name"] or "전남" in r["name"] or "전라남" in r["name"]})[:8]
-            if not any(k[0] in ("광주", "전남") for k in sg if k in CANON_KEYS) and gjjn:
-                report.append(f'  · {ind["id"]} 광주·전남 원자료 예: {gjjn}')
-                lens = sorted({len(r["code"]) for r in rows})
-                p12 = sorted({r["code"] + ":" + r["name"] for r in rows if r["code"].startswith(("12", "24", "36", "46"))})[:30]
-                report.append(f'    코드 길이 {lens} / 12·24·36·46으로 시작: {p12}')
-                report.append(f'    앞 25행: {[r["code"] + ":" + r["name"] for r in rows[:25]]}')
-            sg = fill_gaps(ind, rows, sd, sg)
-        if "perPop" in ind:
-            if not POP:
-                report.append(f'SKIP {ind["id"]}: 인구 분모 없음')
+        if "perPop" in ind and not POP_BY:
+            report.append(f'SKIP {ind["id"]}: 인구 분모 없음')
+            continue
+        raw, res = {}, {}
+        for p_, rs in sorted(group_by_per(rows).items()):
+            if not p_:
                 continue
-            k = ind["perPop"].get("scale", 1)
-            sd = {a: v / POP["sd"][a] * k for a, v in sd.items() if POP["sd"].get(a)}
-            sg = {a: v / POP["sg"][a] * k for a, v in sg.items() if POP["sg"].get(a)}
-        if not sd and not sg:
+            sd, sg, _ = split_levels(rs, ind, CANON_CODES)
+            if CANON_KEYS:
+                sg = fill_gaps(ind, rs, sd, sg)
+            raw[p_] = (rs, sg)
+            if "perPop" in ind:
+                pp = POP_BY.get(p_)
+                if not pp:
+                    continue
+                k = ind["perPop"].get("scale", 1)
+                sd = {a: v / pp["sd"][a] * k for a, v in sd.items() if pp["sd"].get(a)}
+                sg = {a: v / pp["sg"][a] * k for a, v in sg.items() if pp["sg"].get(a)}
+            if sd or sg:
+                res[p_] = (sd, sg)
+        if not res:
             report.append(f'EMPTY {ind["id"]}: rows={len(rows)} sample={[r["code"]+":"+r["name"] for r in rows[:3]]}')
             continue
+        latest = max(res)
+        if CANON_KEYS and latest in raw:
+            lrs, lsg = raw[latest]
+            lost = [f"{a}|{b}" for (a, b) in split_levels(lrs, ind, CANON_CODES)[1] if (a, b) not in CANON_KEYS and a in ("광주", "전남", "전남광주")]
+            if lost:
+                report.append(f'  · {ind["id"]} 기준목록 밖 광주·전남 {len(lost)}개: {lost[:6]}')
+        sd_l, sg_l = res[latest]
         gv = {}
-        for (sido, name), v in sg.items():
+        for (sido, name), v in sg_l.items():
             key = f"{sido}|{name}"
             if key not in rindex:
                 rindex[key] = True
                 regions.append({"code": key, "sido": sido, "name": name})
             gv[key] = v
         values[ind["id"]] = gv
-        sido_values[ind["id"]] = sd
-        per = max((r["per"] for r in rows if r.get("per")), default=None)
+        sido_values[ind["id"]] = sd_l
+        pers = sorted(res)
+        sgs, sds = {}, {}
+        for j, p_ in enumerate(pers):
+            sd_p, sg_p = res[p_]
+            for (sido, name), v in sg_p.items():
+                sgs.setdefault(f"{sido}|{name}", [None] * len(pers))[j] = round(v, 4)
+            for s_, v in sd_p.items():
+                sds.setdefault(s_, [None] * len(pers))[j] = round(v, 4)
+        series[ind["id"]] = {"p": pers, "sg": sgs, "sd": sds}
         unit = ind.get("unit") or next((r["unit"] for r in rows if r.get("unit")), "")
         items.append({"id": ind["id"], "name": ind["name"], "unit": unit,
                       "higherIsBetter": ind["higherIsBetter"], "source": ind.get("source", "KOSIS"),
-                      "yearSido": per if sd else None, "yearSigungu": per if sg else None,
-                      "note": ind.get("note", "")})
-        report.append(f'OK {ind["id"]}: 시도 {len(sd)}, 시군구 {len(sg)}, {per}')
+                      "yearSido": latest if sd_l else None, "yearSigungu": latest if sg_l else None,
+                      "from": pers[0], "to": pers[-1], "note": ind.get("note", "")})
+        report.append(f'OK {ind["id"]}: 시도 {len(sd_l)}, 시군구 {len(sg_l)}, 최신 {latest}, 시점 {len(pers)}개 ({pers[0]}~{pers[-1]})')
         time.sleep(0.3)
     if items:
         themes.append({"id": theme["id"], "name": theme["name"], "indicators": items})
 
+# 지역 목록(시군구)에 없는 시계열 키는 뺀다
+for s_ in series.values():
+    s_["sg"] = {k: v for k, v in s_["sg"].items() if k in rindex}
+
 pop_out = {}
 if POP:
-    pop_out = {"year": max((r["per"] for r in _prow if r.get("per")), default=None),
+    pop_out = {"year": max(POP_BY),
                "sido": {k: round(v) for k, v in POP["sd"].items()},
                "sigungu": {f"{a}|{b}": round(v) for (a, b), v in POP["sg"].items()}}
 
@@ -492,15 +535,17 @@ if old_path.exists():
                 by_id.add(iid)
                 values[iid] = old.get("values", {}).get(iid, {})
                 sido_values[iid] = old.get("sidoValues", {}).get(iid, {})
+                if iid in old.get("series", {}):
+                    series[iid] = old["series"][iid]
     except (ValueError, OSError, KeyError):
         report.append("WARN: previous catalogue could not be preserved")
 
-out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat()},
+out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat(), "histN": HIST_N},
        "themes": themes, "sidos": SIDO_ORDER, "regions": regions,
-       "values": values, "sidoValues": sido_values, "population": pop_out}
+       "values": values, "sidoValues": sido_values, "population": pop_out, "series": series}
 (ROOT / "data").mkdir(exist_ok=True)
-(ROOT / "data" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-report += SHARE_LOG + ["", "[빈칸 점검]"] + GAP_LOG
+(ROOT / "data" / "data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+report += [f"FALLBACK 최신 1시점만: {x}" for x in FALLBACK] + SHARE_LOG + ["", "[빈칸 점검]"] + GAP_LOG
 (ROOT / "data" / "fetch_report.txt").write_text("\n".join(report), encoding="utf-8")
 print("\n".join(report))
-print("regions", len(regions), "indicators", len(values))
+print("regions", len(regions), "indicators", len(values), "series", len(series))
