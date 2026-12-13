@@ -1273,6 +1273,31 @@
           },
           "source": "행정안전부 자연재해 피해현황 (KOSIS e-지방지표)",
           "note": "시도 단위만 공표. 피해액(천원) ÷ 주민등록인구 × 1000 → 1인당 원. 총계 행 제외"
+        },
+        {
+          "id": "car_fail_rate",
+          "name": "자동차 정기검사 부적합률",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "426",
+          "tblId": "DT_426002_001",
+          "objL1": "ALL",
+          "objL2": "B01",
+          "objL3": "C01",
+          "objL4": "D01",
+          "ratio": {
+            "num": {
+              "itmId": "T002"
+            },
+            "den": {
+              "itmId": "T001"
+            },
+            "scale": 100
+          },
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "한국교통안전공단 자동차검사현황 (KOSIS)",
+          "note": "부적합대수 ÷ 검사대수 × 100 (전체 용도·규모)"
         }
       ]
     },
