@@ -106,6 +106,11 @@ footer img{height:48px;width:auto;max-width:100%}
   footer img{height:36px}
   #tip{font-size:12px;padding:4px 8px;border-radius:10px}
 }
+.leg span{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.leg span:focus-visible{outline:2px solid #e9c46a;outline-offset:3px;border-radius:4px}
+.leg span.off{opacity:.32}
+.leg span.off i{background:transparent!important;box-shadow:inset 0 0 0 1.5px currentColor}
+.leg span.off{text-decoration:line-through}
 </style></head>
 <body>
 <header class="hd">
@@ -185,6 +190,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 let D = null, years = [], groups = [], pos = 0, sel = 0, raf = null, playing = false, speed = 1;
 let MOB = false, W = 960, H = 600, M = { l: 96, r: 20, t: 16, b: 62 }, pw = 0, ph = 0;
 let X, Y, R, xMax = 1, yMax = 1, hMax = 1, circles = [], labelEls = [], shareEls = [];
+let off = new Set();   // 표시에서 제외한 연령대(인덱스)
 
 fetch("../data/household_age.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -276,24 +282,48 @@ function drawAxes() {
 function buildLegend() {
   const leg = $("leg");
   leg.replaceChildren();
-  groups.forEach((g) => {
+  groups.forEach((g, idx) => {
     const s = document.createElement("span");
     const i = document.createElement("i");
     i.style.background = COL[g.label] || "#ccc";
     s.appendChild(i);
     s.appendChild(document.createTextNode(g.label));
+    s.setAttribute("role", "button");
+    s.setAttribute("tabindex", "0");
+    s.addEventListener("click", () => toggle(idx));
+    s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(idx); } });
     leg.appendChild(s);
   });
+  syncLegend();
+}
+
+// 범례 칩 모양(꺼짐·켜짐)과 aria 상태를 현재 상태에 맞춘다
+function syncLegend() {
+  [...$("leg").children].forEach((s, i) => {
+    s.classList.toggle("off", off.has(i));
+    s.setAttribute("aria-pressed", String(!off.has(i)));
+  });
+}
+
+// 연령대 켜기·끄기: 버블·범례 공통. 마지막 하나는 끌 수 없게 두지 않음
+function toggle(i) {
+  if (off.has(i)) off.delete(i);
+  else if (groups.length - off.size > 1) off.add(i);
+  else return;
+  // 선택(오른쪽 수치)이 꺼진 연령대에 걸리면 켜진 첫 연령대로 옮긴다
+  if (off.has(sel)) sel = groups.findIndex((_, k) => !off.has(k));
+  syncLegend();
+  render();
 }
 
 function buildBubbles() {
   const bg = $("bubbles"), lg = $("labels");
   circles = groups.map((g, i) => {
     const c = el("circle", { r: 0, fill: COL[g.label] || "#ccc", "fill-opacity": ".5", stroke: COL[g.label] || "#ccc", "stroke-opacity": ".9", class: "b" }, bg);
-    c.addEventListener("mouseenter", (e) => showTip(i, e));
+    c.addEventListener("mouseenter", (e) => { if (!off.has(i)) showTip(i, e); });
     c.addEventListener("mousemove", (e) => moveTip(e));
     c.addEventListener("mouseleave", () => ($("tip").style.display = "none"));
-    c.addEventListener("click", (e) => { sel = i; render(); showTip(i, e); });
+    c.addEventListener("click", (e) => { toggle(i); if (!off.has(i)) showTip(i, e); else $("tip").style.display = "none"; });
     return c;
   });
   labelEls = groups.map(() => el("text", { class: "lab", "text-anchor": "middle" }, lg));
@@ -327,6 +357,7 @@ function render() {
   const pts = [];
   groups.forEach((g, i) => {
     const d = valueAt(g, pos), c = circles[i], t = labelEls[i], sz = shareEls[i];
+    if (off.has(i)) { c.setAttribute("r", 0); t.textContent = ""; sz.textContent = ""; return; }
     if (!d) { c.setAttribute("r", 0); t.textContent = ""; sz.textContent = ""; return; }
     const cx = X(d.income), cy = Y(d.asset), r = R(d.share);
     c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", r);
