@@ -232,10 +232,26 @@ def unify_code(c):
     return c
 
 
+def meta_sido(ind, sl):
+    """자료에는 시도 행이 없고 메타에만 있는 표(예: 부동산원 '10:서울'): 메타의 시도 코드 → 시도 약칭"""
+    q = urllib.parse.urlencode({"method": "getMeta", "apiKey": KEY, "format": "json", "jsonVD": "Y",
+                                "type": "ITM", "orgId": ind["orgId"], "tblId": ind["tblId"]})
+    rows = http(META_URL + "?" + q)
+    out = {}
+    if isinstance(rows, list):
+        for r in rows:
+            c = str(r.get("ITM_ID", ""))
+            if r.get("OBJ_ID_SN") in (ind.get("regionDim", 1), str(ind.get("regionDim", 1))) and len(c) == sl:
+                s = short_sido(r.get("ITM_NM", ""))
+                if s:
+                    out[c] = s
+    return out
+
+
 def split_levels(rows, ind, canon_codes=None):
     rows = [{**r, "code": unify_code(str(r.get("code", "")))} for r in rows]
     sl, gl = ind.get("sidoCodeLen", 2), ind.get("sigunguCodeLen", 5)
-    sidomap, sd = {}, {}
+    sidomap, sd = (meta_sido(ind, sl) if ind.get("sidoMeta") else {}), {}
     for r in rows:
         if sl and (len(r["code"]) == sl or len(r["code"]) in ind.get("sidoExtraLens", [])) and r["code"] != "0" * sl:
             s = short_sido(r["name"]) or SIDO_STAT.get(r["code"])
@@ -336,6 +352,11 @@ def fill_gaps(ind, rows, sd, sg):
                 continue
             out[k] = sum(x["n"] for x in ks) / d * ks[0]["scale"]
         GAP_LOG.append(f'  · {ind["id"]} 일반구 {len(ks)}개 합산 → {k[0]}|{k[1]}')
+    # ❹ 광역시 자치구 값이 없고 광역 단위로만 집계되는 지표(상수도 등): 시 값을 구에 쓴다
+    if ind.get("fillFromSido"):
+        for (a, b) in CANON_KEYS:
+            if (a, b) not in out and a in ("서울", "부산", "대구", "인천", "광주", "대전", "울산") and b.endswith("구") and sd.get(a) is not None:
+                out[(a, b)] = sd[a]
     # ❸ 세종
     if ("세종", "세종") in CANON_KEYS and ("세종", "세종") not in out and sd.get("세종") is not None:
         out[("세종", "세종")] = sd["세종"]

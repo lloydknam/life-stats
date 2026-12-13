@@ -428,7 +428,8 @@
             "den": {
               "itmId": "T002"
             },
-            "scale": 1000
+            "scale": 1000,
+            "nullAsZero": true
           },
           "source": "KOSIS e-지방지표(건강보험심사평가원 자료)",
           "note": "의료기관 총병상수 ÷ 주민등록인구 × 1,000"
@@ -949,7 +950,8 @@
           "objL1": "ALL",
           "prdSe": "Q",
           "source": "한국부동산원",
-          "note": "시군구 분기 지수(2017년 4분기=100). 표본 지역만 제공."
+          "note": "시군구 분기 지수(2017년 4분기=100). 표본 지역만 제공.",
+          "sidoMeta": true
         }
       ]
     },
@@ -1062,10 +1064,10 @@
           "objL1": "ALL",
           "objL2": "ALL",
           "meanOf": {
-            "min": 6
+            "min": 5
           },
           "source": "KOSIS e-지방지표(행정안전부 지역안전지수)",
-          "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균"
+          "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균(5개 이상 분야가 있는 지역)"
         }
       ]
     },
@@ -1287,7 +1289,9 @@
           "tblId": "DT_1YL20741",
           "itmId": "T10",
           "objL1": "ALL",
-          "source": "KOSIS e-지방지표(환경부 상수도통계)"
+          "source": "KOSIS e-지방지표(환경부 상수도통계)",
+          "fillFromSido": true,
+          "note": "광역시 자치구는 광역시 값(광역 상수도 단위로만 공표)"
         },
         {
           "id": "sewerage",
@@ -1342,16 +1346,27 @@
         },
         {
           "id": "green_ratio",
-          "name": "녹지율",
+          "name": "도시지역 녹지율",
           "unit": "%",
           "higherIsBetter": true,
           "orgId": "101",
           "tblId": "DT_1YL202105E",
-          "itmId": "T01",
           "objL1": "ALL",
           "sidoCodeLen": 10,
           "sigunguCodeLen": 12,
-          "source": "국가데이터처(국토교통부 도시계획현황)"
+          "source": "국가데이터처(국토교통부 도시계획현황)",
+          "ratio": {
+            "num": {
+              "itmId": "16315T2009_046",
+              "objL2": "15315JYB005"
+            },
+            "den": {
+              "itmId": "16315T2009_046",
+              "objL2": "15315JYB001"
+            },
+            "scale": 100
+          },
+          "note": "녹지지역 면적 ÷ 도시지역 면적 × 100"
         }
       ]
     }
