@@ -1,14 +1,7 @@
 {
-  "generated": "2026-12-13T13:21:23.461679+00:00",
+  "generated": "2026-12-13T15:30:32.197505+00:00",
   "method": "KOSIS integrated search; candidate tables only",
   "indicators": [
-    {
-      "id": "health_insured_share",
-      "name": "건강보험 적용인구 비율",
-      "source": "국민건강보험공단 통계연보",
-      "status": "non-KOSIS source; manual/API integration required",
-      "candidates": []
-    },
     {
       "id": "welfare_workers",
       "name": "인구 1만 명당 사회복지시설 종사자",

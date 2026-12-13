@@ -36,6 +36,7 @@ OK doctors_per_1000: 시도 17, 시군구 229, 최신 2025, 시점 19개 (2007~2
 OK beds_per_1000: 시도 17, 시군구 227, 최신 2025, 시점 23개 (2003~2025)
 EMPTY emergency_facilities: rows=273 sample=['1535413102140007HC3.330103:청주시 청원구', '1535413102140007HC3.330104:청주시 서원구', '1535413102140071HC3.00:전체']
 OK health_cost_pc: 시도 16, 시군구 227, 최신 2024, 시점 2개 (2023~2024)
+OK health_insured_share: 시도 0, 시군구 12, 최신 2025, 시점 3개 (2023~2025)
 OK elder_leisure: 시도 17, 시군구 229, 최신 2025, 시점 23개 (2003~2025)
 OK disabled: 시도 17, 시군구 228, 최신 2025, 시점 3개 (2023~2025)
 OK basic_living_rate: 시도 17, 시군구 1, 최신 2025, 시점 3개 (2023~2025)
@@ -3351,6 +3352,205 @@ FALLBACK 최신 1시점만: disaster_damage_pc
   · health_cost_pc 일반구 5개 합산 → 경남|창원시
   · health_cost_pc 일반구 3개 합산 → 경기|용인시
   · health_cost_pc 빈칸 2: ['세종|세종', '인천|미추홀구'] / 기준 밖 28: ['경기|고양시덕양구', '경기|부천시소사구', '경기|부천시오정구', '경기|부천시원미구', '경기|성남시분당구', '경기|성남시수정구', '경기|성남시중원구', '경기|수원시권선구', '경기|수원시영통구', '경기|수원시장안구', '경기|수원시팔달구', '경기|안산시단원구', '경기|안산시상록구', '경기|안양시동안구', '경기|안양시만안구', '경남|창원시 마산합포구', '경남|창원시 마산회원구', '경남|창원시 성산구', '경남|창원시 의창구', '경남|창원시 진해구']
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 2개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 2개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 2개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 2개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 2개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 2개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 218: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
+  · health_insured_share 일반구 4개 합산 → 경기|수원시
+  · health_insured_share 일반구 3개 합산 → 경기|성남시
+  · health_insured_share 일반구 2개 합산 → 경기|안양시
+  · health_insured_share 일반구 3개 합산 → 경기|부천시
+  · health_insured_share 일반구 2개 합산 → 경기|안산시
+  · health_insured_share 일반구 3개 합산 → 경기|고양시
+  · health_insured_share 일반구 3개 합산 → 경기|용인시
+  · health_insured_share 일반구 4개 합산 → 충북|청주시
+  · health_insured_share 일반구 2개 합산 → 충남|천안시
+  · health_insured_share 일반구 2개 합산 → 전북|전주시
+  · health_insured_share 일반구 2개 합산 → 경북|포항시
+  · health_insured_share 일반구 5개 합산 → 경남|창원시
+  · health_insured_share 빈칸 217: ['강원|강릉시', '강원|고성군', '강원|동해시', '강원|삼척시', '강원|속초시', '강원|양구군', '강원|양양군', '강원|영월군', '강원|원주시', '강원|인제군', '강원|정선군', '강원|철원군', '강원|춘천시', '강원|태백시', '강원|평창군', '강원|홍천군', '강원|화천군', '강원|횡성군', '경기|가평군', '경기|과천시'] / 기준 밖 0: []
   · elder_leisure 빈칸 4: ['세종|세종', '제주|서귀포시', '제주|제주시', '충남|당진시'] / 기준 밖 4: ['경남|마산시', '경남|진해시', '충남|당진군', '충남|연기군']
   · elder_leisure 빈칸 4: ['세종|세종', '제주|서귀포시', '제주|제주시', '충남|당진시'] / 기준 밖 4: ['경남|마산시', '경남|진해시', '충남|당진군', '충남|연기군']
   · elder_leisure 빈칸 2: ['세종|세종', '충남|당진시'] / 기준 밖 4: ['경남|마산시', '경남|진해시', '충남|당진군', '충남|연기군']
