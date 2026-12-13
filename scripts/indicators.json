@@ -499,6 +499,24 @@
           },
           "source": "KOSIS e-지방지표(국민건강보험공단 자료)",
           "note": "건강보험 진료비(의료기관+약국, 거주지 기준) ÷ 주민등록인구"
+        },
+        {
+          "id": "health_insured_share",
+          "name": "건강보험 적용인구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N003",
+          "itmId": "001",
+          "objL1": "ALL",
+          "objL2": "001",
+          "objL3": "002",
+          "objL4": "35006A001",
+          "perPop": {
+            "scale": 100
+          },
+          "source": "국민건강보험공단 시·군·구별 자격별 적용인구 (KOSIS)",
+          "note": "건강보험 자격 적용인구 ÷ 주민등록인구 × 100"
         }
       ]
     },
