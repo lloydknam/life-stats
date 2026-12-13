@@ -105,6 +105,14 @@ async function load() {
     else if (j > i && reg[j] !== reg[i]) (regSido[reg[j]] !== regSido[reg[i]] ? sd : sg).push(...seg);
   }
   coastSeg = Float32Array.from(co); sggSeg = Float32Array.from(sg); sidoSeg = Float32Array.from(sd);
+  // 기후 격자가 닿지 않는 작은 섬(독도 등): 같은 시군구 다른 칸 평균으로 채운다
+  for (const f of ["temp", "prec"]) {
+    const A = D[f]; if (!A) continue;
+    for (let i = 0; i < N; i++) if (A[i] == null) {
+      const o = regHex[reg[i]].map(j => A[j]).filter(v => v != null);
+      if (o.length) A[i] = o.reduce((a, b) => a + b, 0) / o.length;
+    }
+  }
   classifyTerrain();
   buildLabels();
   buildRiverLabels();
@@ -218,7 +226,12 @@ function layerColors(id) {
     leg = {title: "연강수량", sub: "1970–2000 평년, mm", grad: P_PREC, ticks: ["950", "1,300", "1,650", "2,000"]};
   } else {
     const ind = findInd(id); if (!ind) return null;
-    const vals = D.keys.map(k => statValue(id, k));
+    let vals = D.keys.map(k => statValue(id, k)), sidoOnly = false;
+    // 시군구 값이 없고 시도 값만 공표되는 지표: 시군구를 소속 시도 값으로 칠한다
+    if (!vals.some(v => v != null && Number.isFinite(+v))) {
+      const sv = D.keys.map((k, r) => sidoStat(id, regSido[r]));
+      if (sv.filter(v => v != null).length >= 10) { vals = sv.map(v => v == null ? null : +v); sidoOnly = true; }
+    }
     if (!vals.some(v => v != null && Number.isFinite(+v))) {
       col.fill("#46505e");
       const groups = new Map([["#46505e", Array.from({length:N}, (_, i) => i)]]);
@@ -234,7 +247,7 @@ function layerColors(id) {
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: `${ind.unit || ""} · ${ind.yearSigungu || ""} · 시군구`, grad: pal, ticks: [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${ind.yearSigungu || ""} · 시군구`, grad: pal, ticks: [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
@@ -1005,8 +1018,9 @@ function openMore() {
     if (!inds.length) continue;
     h += `<div class="morehd">${t.name}</div><div class="mgrid">${inds.map(i => {
       const count = Object.keys(D.stats.values[i.id] || {}).length;
-      const ready = count > 10;
-      return `<button data-i="${i.id}" class="${i.id === layer ? "on" : ""}">${i.name}<small>${i.unit || ""} · ${ready ? (i.yearSigungu || i.yearSido || "수집됨") : "자료 연계 대기"}</small></button>`;
+      const sido = Object.keys(D.stats.sidoValues?.[i.id] || {}).length >= 10;
+      const tag = count > 10 ? (i.yearSigungu || i.yearSido || "수집됨") : sido ? `${i.yearSido || ""} 시도 단위` : "자료 연계 대기";
+      return `<button data-i="${i.id}" class="${i.id === layer ? "on" : ""}">${i.name}<small>${i.unit || ""} · ${tag}</small></button>`;
     }).join("")}</div>`;
   }
   $("moreBody").innerHTML = h;
