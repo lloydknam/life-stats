@@ -69,6 +69,7 @@ def main() -> int:
         ("debt_ratio", "debt_ratio", val("rate")),
         ("debt_pc", "debt_ratio", val("pfa_amt1", per_capita=True)),
         ("local_tax_pc", "local_tax_collection", val("pfin_stl_amt5", per_capita=True)),
+        ("local_subsidy_share", "local_subsidy", val("lsa_rt")),
     ]
 
     stats = {}
