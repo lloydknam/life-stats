@@ -29,7 +29,7 @@ def call(parent):
     return []
 
 
-found, seen_tbl = [], set(seen_prev)
+found, seen_tbl = [], set()
 # 루트("")가 비어 올 수 있어 최상위 분류 코드 A~Z를 함께 시드로 사용
 queue = [("", "")] + [(c, c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
 # 병렬 실행: SHARD(0~NSHARD-1)가 시드 목록을 나눠 맡는다. 미지정 시 전체를 한 번에 돈다.
@@ -42,6 +42,7 @@ if QUEUE_FILE.exists():   # 이전 실행의 대기 폴더부터 이어서 돈�
     seen_prev = set(tuple(x) for x in _q.get("seen", []))
 else:
     seen_prev = set()
+seen_tbl = set(seen_prev)
 if SHARD is not None:
     queue = [q for i, q in enumerate(queue) if i % NSHARD == int(SHARD)]
 errors = []
