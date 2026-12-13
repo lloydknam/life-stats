@@ -9,6 +9,7 @@ on:
       - "scripts/indicators.json"
       - "scripts/fetch_lofin365.py"
       - "scripts/lofin365.json"
+      - "scripts/sync_lofin365.py"
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 21 * * 0"   # 매주 월요일 06:00 KST
@@ -41,6 +42,8 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/fetch_realestate.py
+      - name: Apply 지방재정365 values
+        run: python scripts/sync_lofin365.py
       - name: Sync Life Map statistics
         run: python scripts/sync_hexmap_stats.py
       - name: Discover pending KOSIS tables
