@@ -14,6 +14,7 @@
   filters / exclude: 응답 행 필터. 값 "re:정규식", "~부분문자열", 그 외는 일치
   ratio: {"num": {...질의 덮어쓰기...}, "den": {...}, "scale": 100}  → 지역별 num/den*scale
   shareOf: {"dim": 3, "numRegex": "...", "totalName": "계", "scale": 100} → 분류 n의 이름이 정규식에 맞는 합 ÷ 총계
+  meanOf: {"min": 6} → 지역별로 받은 행(분류 n개)의 단순 평균 (예: 지역안전등급 6개 분야)
   perPop: {"scale": 1000}  → 지역별 값 ÷ 주민등록인구(DT_1B040M5_1 총계) × scale  (표가 서로 달라도 (시도,지역명)으로 맞춘다)
 """
 import json, os, re, sys, time, datetime, pathlib, urllib.parse, urllib.request
@@ -153,6 +154,19 @@ def prepare(ind):
     rows = query(ind)
     if isinstance(rows, dict):
         return rows
+    if "meanOf" in ind:   # 분류 여러 개(예: 분야별 등급)의 단순 평균
+        agg = {}
+        for r in rows:
+            if not match(r, ind.get("filters")):
+                continue
+            v = num(r.get("DT"))
+            if v is None:
+                continue
+            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "s": 0.0, "k": 0, "per": r.get("PRD_DE")})
+            g["s"] += v; g["k"] += 1
+        need = ind["meanOf"].get("min", 1)
+        return [{"code": c, "name": g["name"], "v": g["s"] / g["k"], "per": g["per"], "unit": ""}
+                for c, g in agg.items() if g["k"] >= need]
     if "shareOf" in ind:
         so = ind["shareOf"]
         d = f"C{so['dim']}_NM"
