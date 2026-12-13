@@ -1,0 +1,31 @@
+name: build-lofin365-exe
+# Windows용 실행 파일(lofin365_update.exe)을 자동으로 빌드한다.
+# 완성본: 이 워크플로 실행 페이지 하단 Artifacts 에서 내려받기.
+on:
+  push:
+    paths:
+      - "scripts/lofin365_app.py"
+      - "scripts/lofin365.json"
+      - ".github/workflows/build-exe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build exe
+        run: pyinstaller --onefile --windowed --name lofin365_update --add-data "scripts/lofin365.json;." scripts/lofin365_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lofin365_update
+          path: dist/lofin365_update.exe
