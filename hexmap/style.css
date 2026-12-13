@@ -166,9 +166,9 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
   table.src td:nth-child(3),table.src td:nth-child(4){font-size:11px}
   table.src th:nth-child(3),table.src th:nth-child(4){font-size:11px}
 }
-/* 모바일: 줌 버튼을 하단 오른쪽(탭 바 위)으로 내려 지역 라벨과 겹치지 않게 */
+/* 모바일: 줌 버튼은 오른쪽 아래에 세로 한 줄, 재생 바 위 (축적 막대와 줄을 나눔) */
 @media (max-width:720px){
-  .zoom{top:auto;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);right:10px;flex-direction:row}
+  .zoom{top:auto;bottom:calc(env(safe-area-inset-bottom) + 100px);right:8px;flex-direction:column}
 }
 /* 모바일: 범례가 줌 버튼을 가리지 않도록 폭 제한 */
 @media (max-width:720px){
