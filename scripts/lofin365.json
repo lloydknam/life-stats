@@ -169,6 +169,28 @@
         "byqt_psv_frsc_amt": "보전재원 합계",
         "itrd_amt": "내부거래 합계"
       }
+    },
+    {
+      "id": "revenue_settlement_by_source",
+      "name": "재원별 회계별 세입결산",
+      "code": "FIACRV",
+      "years": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "fields": {
+        "tott_sum_amt": "총계합계",
+        "prsm_amt": "순계합계",
+        "gen_acnt_prsm_amt": "일반회계순계"
+      }
     }
   ]
 }
