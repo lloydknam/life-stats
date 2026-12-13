@@ -276,6 +276,60 @@ def split_levels(rows, ind, canon_codes=None):
     return sd, sg, cmap
 
 
+# 행정구역 개편으로 옛 이름이 남은 표: (옛 시도, 옛 이름) → 기준 키
+RENAMED = {("경북", "군위군"): ("대구", "군위군"),      # 2023.7.1 대구 편입
+           ("인천", "남구"): ("인천", "미추홀구"),      # 2018.7.1 명칭 변경
+           ("경기", "여주군"): ("경기", "여주시"), ("충북", "청원군"): ("충북", "청주시")}
+GAP_LOG = []
+
+
+def fill_gaps(ind, rows, sd, sg):
+    """기준 목록(229)에 맞추며 빈칸을 메운다.
+    ❶ 옛 이름 → 새 이름  ❷ 시 행 없이 일반구만 있는 표: 구 값을 합산(인구당 지표·비율 지표만)  ❸ 세종: 단층제라 시도 값 = 시군구 값.
+    그래도 남는 빈칸과 기준 목록 밖 지역 이름을 보고서에 남긴다."""
+    out = {k: v for k, v in sg.items() if k in CANON_KEYS}
+    for k, v in sg.items():
+        nk = RENAMED.get(k)
+        if nk and nk in CANON_KEYS and nk not in out:
+            out[nk] = v
+    # ❷ 일반구 합산: 이름이 '수원시 장안구'·'수원시장안구'이거나, 같은 표에 '장안구' 행만 있고 코드 앞자리가 시와 같은 경우
+    summable = "perPop" in ind
+    agg = {}
+    for r in rows:
+        if not summable and "n" not in r:
+            break
+        nm = re.sub(r"\s+", " ", (r.get("name") or "").strip())
+        parts = nm.split(" ")
+        if len(parts) > 1 and short_sido(parts[0]):
+            parts = parts[1:]
+        m = re.match(r"^(\S+시)\s?(\S+구)$", " ".join(parts))
+        if not m:
+            continue
+        sido = short_sido(nm.split(" ")[0]) or SIDO_STAT.get(str(r.get("code", ""))[:2])
+        cand = [k for k in CANON_KEYS if k[1] == m.group(1) and (sido is None or k[0] == sido)]
+        if len(cand) != 1 or cand[0] in out:
+            continue
+        agg.setdefault(cand[0], {})[m.group(2)] = r   # 같은 구가 여러 행이면 split_levels처럼 마지막 행
+    for k, kids in agg.items():
+        ks = list(kids.values())
+        if summable:
+            out[k] = sum(x["v"] for x in ks)
+        else:
+            d = sum(x["d"] for x in ks)
+            if not d:
+                continue
+            out[k] = sum(x["n"] for x in ks) / d * ks[0]["scale"]
+        GAP_LOG.append(f'  · {ind["id"]} 일반구 {len(ks)}개 합산 → {k[0]}|{k[1]}')
+    # ❸ 세종
+    if ("세종", "세종") in CANON_KEYS and ("세종", "세종") not in out and sd.get("세종") is not None:
+        out[("세종", "세종")] = sd["세종"]
+    miss = sorted(f"{a}|{b}" for (a, b) in CANON_KEYS if (a, b) not in out)
+    if out and miss:
+        extra = sorted(f"{a}|{b}" for (a, b) in sg if (a, b) not in CANON_KEYS and RENAMED.get((a, b)) not in out)
+        GAP_LOG.append(f'  · {ind["id"]} 빈칸 {len(miss)}: {miss[:20]} / 기준 밖 {len(extra)}: {extra[:20]}')
+    return out
+
+
 # 기준 시·군·구 목록(229): 합계출산율 표에서 가져온다. 다른 표는 이 목록에 있는 지역만 사용.
 _bi = next(i for t in CFG["themes"] for i in t["indicators"] if i["id"] == "birth")
 _rows = prepare(_bi)
@@ -320,7 +374,7 @@ for theme in CFG["themes"]:
                 p12 = sorted({r["code"] + ":" + r["name"] for r in rows if r["code"].startswith(("12", "24", "36", "46"))})[:30]
                 report.append(f'    코드 길이 {lens} / 12·24·36·46으로 시작: {p12}')
                 report.append(f'    앞 25행: {[r["code"] + ":" + r["name"] for r in rows[:25]]}')
-            sg = {k: v for k, v in sg.items() if k in CANON_KEYS}
+            sg = fill_gaps(ind, rows, sd, sg)
         if "perPop" in ind:
             if not POP:
                 report.append(f'SKIP {ind["id"]}: 인구 분모 없음')
@@ -392,7 +446,7 @@ out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat()}
        "values": values, "sidoValues": sido_values, "population": pop_out}
 (ROOT / "data").mkdir(exist_ok=True)
 (ROOT / "data" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-report += SHARE_LOG
+report += SHARE_LOG + ["", "[빈칸 점검]"] + GAP_LOG
 (ROOT / "data" / "fetch_report.txt").write_text("\n".join(report), encoding="utf-8")
 print("\n".join(report))
 print("regions", len(regions), "indicators", len(values))
