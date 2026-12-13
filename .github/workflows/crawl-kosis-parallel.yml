@@ -1,0 +1,68 @@
+name: crawl-kosis-parallel
+# KOSIS 통계목록을 10개 워커로 나눠 동시에 크롤하고, 결과를 하나로 합친다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Crawl shard
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          SHARD: ${{ matrix.shard }}
+          NSHARD: "10"
+        run: python scripts/crawl_kosis_list.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kosis-shard-${{ matrix.shard }}
+          path: data/kosis_shard_${{ matrix.shard }}.json
+
+  merge:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kosis-shard-*
+          path: shards
+          merge-multiple: true
+      - name: Merge shards
+        run: |
+          python - <<'PY'
+          import json, glob, pathlib
+          tables, errors, calls, remaining, seen = [], [], 0, 0, set()
+          for f in sorted(glob.glob("shards/kosis_shard_*.json")):
+              d = json.load(open(f, encoding="utf-8"))
+              calls += d.get("calls", 0); remaining += d.get("remaining_folders", 0)
+              errors += d.get("errors", [])
+              for t in d.get("tables", []):
+                  k = (t.get("ORG_ID"), t.get("TBL_ID"))
+                  if k not in seen:
+                      seen.add(k); tables.append(t)
+          out = {"calls": calls, "remaining_folders": remaining, "errors": errors[:20], "tables": tables}
+          pathlib.Path("data/kosis_sigungu_tables.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("shards", len(glob.glob("shards/*.json")), "tables", len(tables), "calls", calls)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/kosis_sigungu_tables.json
+          git diff --staged --quiet || git commit -m "data: KOSIS 시군구 통계표 크롤 결과"
+          git pull --rebase -q origin main
+          git push

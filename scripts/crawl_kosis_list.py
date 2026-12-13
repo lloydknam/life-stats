@@ -7,7 +7,7 @@ import json, os, sys, time, pathlib, urllib.parse, urllib.request
 
 KEY = os.environ.get("KOSIS_API_KEY") or sys.exit("KOSIS_API_KEY 필요")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAX_CALLS = int(os.environ.get("MAX_CALLS", "6000"))
+MAX_CALLS = int(os.environ.get("MAX_CALLS", "1500"))
 PATTERNS = ("시군구", "시·군·구", "시/군/구", "시도/시/군/구", "시군", "읍면동")
 
 calls = 0
@@ -32,6 +32,11 @@ def call(parent):
 found, seen_tbl = [], set()
 # 루트("")가 비어 올 수 있어 최상위 분류 코드 A~Z를 함께 시드로 사용
 queue = [("", "")] + [(c, c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+# 병렬 실행: SHARD(0~NSHARD-1)가 시드 목록을 나눠 맡는다. 미지정 시 전체를 한 번에 돈다.
+SHARD = os.environ.get("SHARD")
+NSHARD = int(os.environ.get("NSHARD", "10"))
+if SHARD is not None:
+    queue = [q for i, q in enumerate(queue) if i % NSHARD == int(SHARD)]
 errors = []
 while queue and calls < MAX_CALLS:
     parent, path = queue.pop(0)
@@ -56,7 +61,8 @@ while queue and calls < MAX_CALLS:
     time.sleep(0.1)
 
 (ROOT / "data").mkdir(exist_ok=True)
-(ROOT / "data" / "kosis_sigungu_tables.json").write_text(
+out_name = f"kosis_shard_{SHARD}.json" if SHARD is not None else "kosis_sigungu_tables.json"
+(ROOT / "data" / out_name).write_text(
     json.dumps({"calls": calls, "remaining_folders": len(queue), "errors": errors, "tables": found},
                ensure_ascii=False, indent=1), encoding="utf-8")
 print("calls", calls, "tables", len(found), "remaining", len(queue))
