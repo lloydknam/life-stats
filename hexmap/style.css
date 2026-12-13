@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ttl{display:flex;flex-direction:column;line-height:1.1;margin-right:4px;flex:none}
 .ttl b{font-size:14px;letter-spacing:-.2px;color:#fff}
 .ttl b .g{color:#3e7a3f}
-.ttl span{font-size:10.5px;color:var(--soft)}
+.ttl>span{font-size:10.5px;color:var(--soft)}
 .chip{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--soft);padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:#ffffff08;white-space:nowrap}
 .chip b{color:var(--ink);font-weight:700}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
@@ -234,4 +234,10 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
   .top .chip:not(.hide-s){padding-left:8px;padding-right:8px}
   .top .pill{padding-left:9px;padding-right:9px}
   .top .pill.round{width:32px}
+}
+
+/* PC: 제목 2배 크게, 부제(대한민국 헥스 지도) 숨김 */
+@media (min-width:721px){
+  .ttl b{font-size:28px;line-height:1.1}
+  .ttl>span{display:none}
 }
