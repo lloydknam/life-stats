@@ -1100,7 +1100,8 @@ function renderLegend() {
   const lg = $("legend");
   lg.innerHTML = h;
   // 지표가 바뀔 때마다 범례를 왼쪽에서 오른쪽으로 닦아내며 보여준다
-  lg.classList.remove("wipe"); void lg.offsetWidth; lg.classList.add("wipe");
+  // 재생 중에는 매 시점마다 범례가 움직이지 않게 닦아내기를 건너뛴다
+  if (!PLAY) { lg.classList.remove("wipe"); void lg.offsetWidth; lg.classList.add("wipe"); } else lg.classList.remove("wipe");
 }
 $("legend").onclick = () => $("legend").classList.toggle("mini");
 /* ── 연감 ── */
