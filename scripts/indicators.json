@@ -278,6 +278,26 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "독거노인가구 비율. 통계표 정의 및 기준연도 적용."
+        },
+        {
+          "id": "registered_foreigners",
+          "name": "등록외국인 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL21271",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(법무부 자료)",
+          "note": "등록외국인 ÷ 주민등록인구 × 100"
         }
       ]
     },
@@ -412,6 +432,67 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "인구 천 명당 의료기관 종사 의사 수."
+        },
+        {
+          "id": "beds_per_1000",
+          "name": "인구 천 명당 병상 수",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20971",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000,
+            "nullAsZero": true
+          },
+          "source": "KOSIS e-지방지표(건강보험심사평가원 자료)",
+          "note": "의료기관 총병상수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "emergency_facilities",
+          "name": "인구 10만 명당 응급의학과 전문의",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4S",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "filters": {
+            "C2_NM": "응급의학과"
+          },
+          "sidoCodeLen": 22,
+          "sigunguCodeLen": 26,
+          "perPop": {
+            "scale": 100000
+          },
+          "prdSe": "Q",
+          "source": "건강보험심사평가원",
+          "note": "응급의료 접근성 대리지표: 응급의학과 전문의 수 ÷ 주민등록인구 × 100,000"
+        },
+        {
+          "id": "health_cost_pc",
+          "name": "1인당 건강보험 진료비",
+          "unit": "천원",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL202115E",
+          "itmId": "16350AAA4",
+          "objL1": "ALL",
+          "objL2": "15350AG100",
+          "sidoCodeLen": 10,
+          "sigunguCodeLen": 12,
+          "fuzzyNames": true,
+          "perPop": {
+            "scale": 1
+          },
+          "source": "KOSIS e-지방지표(국민건강보험공단 자료)",
+          "note": "건강보험 진료비(의료기관+약국, 거주지 기준) ÷ 주민등록인구"
         }
       ]
     },
@@ -459,6 +540,26 @@
           },
           "source": "국가데이터처(보건복지부 자료)",
           "note": "시도 단위만 공표. 수급자 수 ÷ 주민등록인구"
+        },
+        {
+          "id": "welfare_facilities",
+          "name": "인구 10만 명당 사회복지시설",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20941",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 100000
+          },
+          "source": "KOSIS e-지방지표(보건복지부 자료)",
+          "note": "사회복지시설 수 ÷ 주민등록인구 × 100,000"
         }
       ]
     },
@@ -697,6 +798,85 @@
           },
           "source": "국가데이터처 기업생멸행정통계",
           "note": "신생 기업 종사자 ÷ 활동 기업 종사자"
+        },
+        {
+          "id": "business_count",
+          "name": "인구 천 명당 사업체 수",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20832",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
+          "note": "인구 천 명당 사업체 수(사업체 수 ÷ 주민등록인구 × 1,000)"
+        },
+        {
+          "id": "employee_count",
+          "name": "인구 천 명당 종사자 수",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20852",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
+          "note": "종사자수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "manufacturing_share",
+          "name": "제조업 종사자 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL5802",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "tblId": "DT_1YL5802",
+              "itmId": "T10"
+            },
+            "den": {
+              "tblId": "DT_1YL15014",
+              "itmId": "T001"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(전국사업체조사 등록기반)",
+          "note": "제조업 종사자수 ÷ 전체 종사자수 × 100"
+        },
+        {
+          "id": "service_share",
+          "name": "서비스업 종사자 비율",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "118",
+          "tblId": "DT_118N_MONA59",
+          "itmId": "16118z1",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "prdSe": "M",
+          "sidoCodeLen": 0,
+          "sigunguCodeLen": 15,
+          "shareOf": {
+            "dim": 2,
+            "numRegex": "GI|EL~S|DHJK",
+            "totalName": "전산업",
+            "scale": 100
+          },
+          "source": "고용노동부 사업체노동력조사",
+          "note": "도소매·음식숙박, 전기·운수·통신·금융, 사업·개인·공공서비스업 종사자 ÷ 전산업 종사자 × 100 (표본조사 추정치)"
         }
       ]
     },
@@ -867,6 +1047,64 @@
           "source": "KOSIS e-지방지표",
           "note": "시도 단위 주택보급률.",
           "nameOnlyRegion": true
+        },
+        {
+          "id": "housing_stock",
+          "name": "인구 천 명당 주택 수",
+          "unit": "호",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JU1501",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국가데이터처 인구주택총조사",
+          "note": "주택 수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "apt_sale_index",
+          "name": "아파트 매매 실거래가격지수",
+          "unit": "2017.4Q=100",
+          "higherIsBetter": null,
+          "orgId": "408",
+          "tblId": "DT_KAB_11672_S5",
+          "itmId": "T1",
+          "objL1": "ALL",
+          "prdSe": "Q",
+          "source": "한국부동산원",
+          "note": "시군구 분기 지수(2017년 4분기=100). 표본 지역만 제공.",
+          "sidoMeta": true
+        },
+        {
+          "id": "unsold_homes",
+          "name": "미분양 주택",
+          "unit": "호",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL202004E",
+          "itmId": "13103871087T1",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "regionDim": 2,
+          "sidoDim": 1,
+          "prdSe": "M",
+          "source": "KOSIS e-지방지표(국토교통부 미분양주택현황)",
+          "note": "최근 월말 미분양 주택 수"
+        },
+        {
+          "id": "land_price_change",
+          "name": "지가변동률(최근 월)",
+          "unit": "%",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL20881E",
+          "itmId": "13103890822T1",
+          "objL1": "ALL",
+          "prdSe": "M",
+          "source": "KOSIS e-지방지표(국토교통부·한국부동산원)",
+          "note": "전월 대비 지가변동률"
         }
       ]
     },
@@ -897,6 +1135,18 @@
           "objL1": "ALL",
           "source": "국가데이터처(행정안전부 자료)",
           "note": "높을수록 복지·보건에 쓰는 비중이 큼(재정 구조 특성이며 우열 평가는 아님)"
+        },
+        {
+          "id": "fiscal_autonomy",
+          "name": "재정자주도",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20891",
+          "itmId": "T20",
+          "objL1": "ALL",
+          "source": "KOSIS e-지방지표(행정안전부 자료)",
+          "note": "세입과목 개편 후 기준"
         }
       ]
     },
@@ -935,6 +1185,42 @@
           "sigunguCodeLen": 0,
           "source": "KOSIS e-지방지표",
           "note": "시도 단위 재난재해관리기금 현황."
+        },
+        {
+          "id": "fire_rate",
+          "name": "인구 1만 명당 화재 발생",
+          "unit": "건",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL21081",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 10000
+          },
+          "source": "KOSIS e-지방지표(소방청 자료)",
+          "note": "화재발생건수 ÷ 주민등록인구 × 10,000"
+        },
+        {
+          "id": "safety_grade",
+          "name": "지역안전등급(6개 분야 평균)",
+          "unit": "등급",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL20341",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "objL2": "ALL",
+          "meanOf": {
+            "min": 5
+          },
+          "source": "KOSIS e-지방지표(행정안전부 지역안전지수)",
+          "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균(5개 이상 분야가 있는 지역)"
         }
       ]
     },
@@ -961,22 +1247,24 @@
           "note": "도시·군계획시설로 결정된 공원 면적 ÷ 주민등록인구"
         },
         {
-          "orgId": "460",
+          "orgId": "101",
           "objL1": "ALL",
-          "sidoCodeLen": 11,
-          "sigunguCodeLen": 14,
-          "source": "국토교통부 도시·군계획시설 결정현황(한국국토정보공사 지적통계)",
+          "source": "KOSIS e-지방지표(문화체육관광부 문화기반시설)",
           "id": "culture_fac",
           "name": "인구 10만 명당 문화시설",
           "unit": "개",
           "higherIsBetter": true,
-          "tblId": "TX_315_2009_H1054",
-          "itmId": "16315T2009_013",
-          "objL2": "15315SSB000",
-          "perPop": {
+          "tblId": "DT_1YL20931",
+          "note": "문화기반시설(도서관·박물관·미술관·공연장 등) ÷ 주민등록인구 × 100,000",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
             "scale": 100000
-          },
-          "note": "공연장·박물관·미술관 등 도시·군계획시설 문화시설 수 ÷ 인구"
+          }
         },
         {
           "orgId": "460",
@@ -1009,6 +1297,231 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "사설학원수 ÷ 주민등록인구 × 1000 (표 제공값). 방향성(높을수록 좋음)은 임의 설정."
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "교육",
+      "indicators": [
+        {
+          "id": "childcare_per_1000",
+          "name": "영유아 천 명당 어린이집",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20951",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(보건복지부 보육통계)",
+          "note": "보육시설 ÷ 0~5세 주민등록인구 × 1,000"
+        },
+        {
+          "id": "students_per_teacher",
+          "name": "교원 1인당 학생 수",
+          "unit": "명",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL21171",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1
+          },
+          "source": "KOSIS e-지방지표(교육부 자료)",
+          "note": "재적학생수 ÷ 교원수"
+        },
+        {
+          "id": "class_size",
+          "name": "학급당 학생 수",
+          "unit": "명",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL15001",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "source": "KOSIS e-지방지표(교육부 자료)",
+          "note": "유치원~고등학교 전체"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "교통",
+      "indicators": [
+        {
+          "id": "road_paved",
+          "name": "도로 포장률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20721",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(국토교통부 도로현황)",
+          "note": "포장도로 ÷ 전체 개통도로 × 100"
+        },
+        {
+          "id": "vehicles_per_1000",
+          "name": "인구 천 명당 자동차 등록대수",
+          "unit": "대",
+          "higherIsBetter": null,
+          "orgId": "101",
+          "tblId": "DT_1YL20731",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(국토교통부 자료)",
+          "note": "자동차등록대수 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "traffic_accidents",
+          "name": "인구 1만 명당 교통사고",
+          "unit": "건",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL21051",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 10000
+          },
+          "source": "KOSIS e-지방지표(도로교통공단 자료)",
+          "note": "교통사고 발생건수 ÷ 주민등록인구 × 10,000"
+        },
+        {
+          "id": "traffic_culture",
+          "name": "교통문화지수",
+          "unit": "점",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20331",
+          "itmId": "T01",
+          "objL1": "ALL",
+          "objL2": "00",
+          "source": "KOSIS e-지방지표(한국교통안전공단 자료)"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "name": "환경·에너지",
+      "indicators": [
+        {
+          "id": "water_supply",
+          "name": "상수도 보급률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20741",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "source": "KOSIS e-지방지표(환경부 상수도통계)",
+          "fillFromSido": true,
+          "note": "광역시 자치구는 광역시 값(광역 상수도 단위로만 공표)"
+        },
+        {
+          "id": "sewerage",
+          "name": "하수도 보급률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL20751",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "source": "KOSIS e-지방지표(환경부 하수도통계)"
+        },
+        {
+          "id": "waste_recycling",
+          "name": "생활폐기물 재활용률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL21311",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 100
+          },
+          "source": "KOSIS e-지방지표(환경부 자료)",
+          "note": "총재활용량 ÷ 생활계폐기물 총발생량 × 100"
+        },
+        {
+          "id": "waste_pc",
+          "name": "1인당 생활폐기물 발생량",
+          "unit": "kg/일",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1YL21321",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T001"
+            },
+            "den": {
+              "itmId": "T002"
+            },
+            "scale": 1000
+          },
+          "source": "KOSIS e-지방지표(환경부 자료)",
+          "note": "생활계폐기물 발생량(톤/일) ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "green_ratio",
+          "name": "도시지역 녹지율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1YL202105E",
+          "objL1": "ALL",
+          "sidoCodeLen": 10,
+          "sigunguCodeLen": 12,
+          "source": "국가데이터처(국토교통부 도시계획현황)",
+          "ratio": {
+            "num": {
+              "itmId": "16315T2009_046",
+              "objL2": "15315JYB005"
+            },
+            "den": {
+              "itmId": "16315T2009_046",
+              "objL2": "15315JYB001"
+            },
+            "scale": 100
+          },
+          "note": "녹지지역 면적 ÷ 도시지역 면적 × 100"
         }
       ]
     }

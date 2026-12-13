@@ -14,6 +14,8 @@
   filters / exclude: 응답 행 필터. 값 "re:정규식", "~부분문자열", 그 외는 일치
   ratio: {"num": {...질의 덮어쓰기...}, "den": {...}, "scale": 100}  → 지역별 num/den*scale
   shareOf: {"dim": 3, "numRegex": "...", "totalName": "계", "scale": 100} → 분류 n의 이름이 정규식에 맞는 합 ÷ 총계
+  sidoDim: 1 (+ regionDim: 2) → 시도가 별도 분류인 표. 시군구 분류의 '계'(totalName) 행이 시도 값
+  meanOf: {"min": 6} → 지역별로 받은 행(분류 n개)의 단순 평균 (예: 지역안전등급 6개 분야)
   perPop: {"scale": 1000}  → 지역별 값 ÷ 주민등록인구(DT_1B040M5_1 총계) × scale  (표가 서로 달라도 (시도,지역명)으로 맞춘다)
 """
 import json, os, re, sys, time, datetime, pathlib, urllib.parse, urllib.request
@@ -153,6 +155,19 @@ def prepare(ind):
     rows = query(ind)
     if isinstance(rows, dict):
         return rows
+    if "meanOf" in ind:   # 분류 여러 개(예: 분야별 등급)의 단순 평균
+        agg = {}
+        for r in rows:
+            if not match(r, ind.get("filters")):
+                continue
+            v = num(r.get("DT"))
+            if v is None:
+                continue
+            g = agg.setdefault(r[cf], {"name": r.get(nf, ""), "s": 0.0, "k": 0, "per": r.get("PRD_DE")})
+            g["s"] += v; g["k"] += 1
+        need = ind["meanOf"].get("min", 1)
+        return [{"code": c, "name": g["name"], "v": g["s"] / g["k"], "per": g["per"], "unit": ""}
+                for c, g in agg.items() if g["k"] >= need]
     if "shareOf" in ind:
         so = ind["shareOf"]
         d = f"C{so['dim']}_NM"
@@ -196,17 +211,29 @@ def prepare(ind):
             if bands[nm][1] >= 999:
                 break
             cur = bands[nm][1] + 1
-        SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: band(x)[0])} (제외 {sorted(labs - set(chosen))})')
+        if not bands:   # 연령 구간이 아닌 분류(산업 등)는 정규식에 맞는 항목을 모두 더한다
+            chosen = sorted(labs)
+        SHARE_LOG.append(f'  · {ind["id"]} 분자 구간 {sorted(chosen, key=lambda x: (band(x) or (0,))[0])} (제외 {sorted(labs - set(chosen))})')
         return [{"code": c, "name": g["name"], "v": sum(g["lab"].get(nm, 0) for nm in chosen) / g["t"] * so.get("scale", 100),
                  "per": g["per"], "unit": "%"} for c, g in agg.items() if g["t"]]
     out = []
+    sdim = ind.get("sidoDim")   # 시도와 시군구가 서로 다른 분류에 있는 표(예: 미분양): 2자리 시도 + 3자리 순번 코드로 바꾼다
+    sido_ix, gu_ix = {}, {}
     for r in rows:
         if not match(r, ind.get("filters")) or match(r, ind.get("exclude")) and ind.get("exclude"):
             continue
         v = num(r.get("DT"))
         if v is None:
             continue
-        out.append({"code": r.get(cf, ""), "name": r.get(nf, ""), "v": v,
+        code, name = r.get(cf, ""), r.get(nf, "")
+        if sdim:
+            sc = r.get(f"C{sdim}")
+            si = sido_ix.setdefault(sc, f"{len(sido_ix) + 1:02d}")
+            if (name or "").strip() == ind.get("totalName", "계"):
+                code, name = si, r.get(f"C{sdim}_NM", "")
+            else:
+                code = si + gu_ix.setdefault((sc, code), f"{len(gu_ix) + 1:03d}")
+        out.append({"code": code, "name": name, "v": v,
                     "per": r.get("PRD_DE"), "unit": r.get("UNIT_NM") or ""})
     return out
 
@@ -218,10 +245,26 @@ def unify_code(c):
     return c
 
 
+def meta_sido(ind, sl):
+    """자료에는 시도 행이 없고 메타에만 있는 표(예: 부동산원 '10:서울'): 메타의 시도 코드 → 시도 약칭"""
+    q = urllib.parse.urlencode({"method": "getMeta", "apiKey": KEY, "format": "json", "jsonVD": "Y",
+                                "type": "ITM", "orgId": ind["orgId"], "tblId": ind["tblId"]})
+    rows = http(META_URL + "?" + q)
+    out = {}
+    if isinstance(rows, list):
+        for r in rows:
+            c = str(r.get("ITM_ID", ""))
+            if r.get("OBJ_ID_SN") in (ind.get("regionDim", 1), str(ind.get("regionDim", 1))) and len(c) == sl:
+                s = short_sido(r.get("ITM_NM", ""))
+                if s:
+                    out[c] = s
+    return out
+
+
 def split_levels(rows, ind, canon_codes=None):
     rows = [{**r, "code": unify_code(str(r.get("code", "")))} for r in rows]
     sl, gl = ind.get("sidoCodeLen", 2), ind.get("sigunguCodeLen", 5)
-    sidomap, sd = {}, {}
+    sidomap, sd = (meta_sido(ind, sl) if ind.get("sidoMeta") else {}), {}
     for r in rows:
         if sl and (len(r["code"]) == sl or len(r["code"]) in ind.get("sidoExtraLens", [])) and r["code"] != "0" * sl:
             s = short_sido(r["name"]) or SIDO_STAT.get(r["code"])
@@ -279,7 +322,9 @@ def split_levels(rows, ind, canon_codes=None):
 # 행정구역 개편으로 옛 이름이 남은 표: (옛 시도, 옛 이름) → 기준 키
 RENAMED = {("경북", "군위군"): ("대구", "군위군"),      # 2023.7.1 대구 편입
            ("인천", "남구"): ("인천", "미추홀구"),      # 2018.7.1 명칭 변경
-           ("경기", "여주군"): ("경기", "여주시"), ("충북", "청원군"): ("충북", "청주시")}
+           ("경기", "여주군"): ("경기", "여주시"), ("충북", "청원군"): ("충북", "청주시"),
+           ("경남", "통합창원시"): ("경남", "창원시"), ("인천", "미추홀구(남구)"): ("인천", "미추홀구"),
+           ("부산", "진구"): ("부산", "부산진구")}            # 심평원 표는 부산진구를 '진구'로 적는다
 GAP_LOG = []
 
 
@@ -290,6 +335,10 @@ def fill_gaps(ind, rows, sd, sg):
     out = {k: v for k, v in sg.items() if k in CANON_KEYS}
     for k, v in sg.items():
         nk = RENAMED.get(k)
+        if not nk and k not in CANON_KEYS and ind.get("fuzzyNames"):
+            # 줄임 이름 표(심평원 '동대문'·'수원장안' 등): 접미사 시·군·구를 붙여 기준 목록에 하나만 맞으면 쓴다
+            hit = [(k[0], k[1] + x) for x in ("구", "시", "군") if (k[0], k[1] + x) in CANON_KEYS]
+            nk = hit[0] if len(hit) == 1 else None
         if nk and nk in CANON_KEYS and nk not in out:
             out[nk] = v
     # ❷ 일반구 합산: 이름이 '수원시 장안구'·'수원시장안구'이거나, 같은 표에 '장안구' 행만 있고 코드 앞자리가 시와 같은 경우
@@ -302,14 +351,14 @@ def fill_gaps(ind, rows, sd, sg):
         parts = nm.split(" ")
         if len(parts) > 1 and short_sido(parts[0]):
             parts = parts[1:]
-        m = re.match(r"^(\S+시)\s?(\S+구)$", " ".join(parts))
+        m = re.match(r"^(\S+?시)\s?(\S.*구)$", " ".join(parts))   # '고양시 일산 동구'처럼 구 이름에 띄어쓰기
         if not m:
             continue
         sido = short_sido(nm.split(" ")[0]) or SIDO_STAT.get(str(r.get("code", ""))[:2])
         cand = [k for k in CANON_KEYS if k[1] == m.group(1) and (sido is None or k[0] == sido)]
         if len(cand) != 1 or cand[0] in out:
             continue
-        agg.setdefault(cand[0], {})[m.group(2)] = r   # 같은 구가 여러 행이면 split_levels처럼 마지막 행
+        agg.setdefault(cand[0], {})[m.group(2).replace(" ", "")] = r   # 같은 구가 여러 행이면 split_levels처럼 마지막 행
     for k, kids in agg.items():
         ks = list(kids.values())
         if summable:
@@ -320,6 +369,11 @@ def fill_gaps(ind, rows, sd, sg):
                 continue
             out[k] = sum(x["n"] for x in ks) / d * ks[0]["scale"]
         GAP_LOG.append(f'  · {ind["id"]} 일반구 {len(ks)}개 합산 → {k[0]}|{k[1]}')
+    # ❹ 광역시 자치구 값이 없고 광역 단위로만 집계되는 지표(상수도 등): 시 값을 구에 쓴다
+    if ind.get("fillFromSido"):
+        for (a, b) in CANON_KEYS:
+            if (a, b) not in out and a in ("서울", "부산", "대구", "인천", "광주", "대전", "울산") and b.endswith("구") and sd.get(a) is not None:
+                out[(a, b)] = sd[a]
     # ❸ 세종
     if ("세종", "세종") in CANON_KEYS and ("세종", "세종") not in out and sd.get("세종") is not None:
         out[("세종", "세종")] = sd["세종"]
