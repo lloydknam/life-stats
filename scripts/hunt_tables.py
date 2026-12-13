@@ -65,6 +65,36 @@ KW = {
     "waste_pc": ["1인당 생활폐기물 발생량 시도/시/군/구", "생활폐기물 발생량 시군구"],
     "green_ratio": ["1인당 도시공원 조성면적 시도/시/군/구", "도시공원 면적 시군구", "녹지 면적 시군구"],
 }
+KW2 = {
+    "employee_total": ["종사자수(등록기반)(시도/시/군/구)", "전체 종사자수 시도/시/군/구", "산업별 종사자수(등록기반)"],
+    "service_emp": ["서비스업 종사자수(등록기반)(시도/시/군/구)", "서비스업 종사자수 시도/시/군/구"],
+    "libraries_per_100k": ["도서관 시도/시/군/구", "공공도서관 수 시도/시/군/구", "인구 십만명당 도서관", "1인당 장서수"],
+    "culture_misc": ["문화기반시설 시도/시/군/구", "인구 십만명당 문화기반시설"],
+    "tourism_per_10k": ["관광숙박 시도/시/군/구", "관광사업체 현황 시군구", "숙박업 사업체 시도/시/군/구"],
+    "heritage_per_100k": ["국가지정문화유산 시도/시/군/구", "지정문화재 시도/시/군/구", "국가유산 현황 시군구"],
+    "city_gas": ["도시가스 보급률(시도/시/군/구)", "도시가스 공급 시군구", "도시가스 수요가 시군구"],
+    "electricity_pc": ["전력사용량 시도/시/군/구", "1인당 전력사용량", "가정용 전력 시군구", "전력 판매 시군구별"],
+    "energy_pc": ["에너지 사용량 시군구", "온실가스 배출량 시군구", "1인당 온실가스 시도/시/군/구"],
+    "local_tax_pc": ["주민1인당 지방세(시도/시/군/구)", "지방세 징수액 시도/시/군/구", "지방세 부과 징수 시군구", "1인당 지방세부담액"],
+    "debt_pc": ["주민1인당 채무 시도/시/군/구", "지방채무 잔액 시도/시/군/구", "채무 시도/시/군/구"],
+    "fiscal_misc": ["지방재정 시도/시/군/구", "세입 시도/시/군/구", "세출 시도/시/군/구", "통합재정수지(시도/시/군/구)", "사회복지예산 비중 시도/시/군/구"],
+    "unsold_homes": ["미분양주택현황 시군구", "공사완료후 미분양 시군구", "미분양 시도/시/군/구"],
+    "apt_rent_index": ["전세가격지수 시군구", "아파트 전세 실거래가격지수", "전세가격 시군구"],
+    "land_price_change": ["지가변동률(시도/시/군/구)", "지가 변동률 시군구 연간"],
+    "disaster_damage_pc": ["자연재해 피해액 시도/시/군/구", "재해 피해 시군구", "풍수해 피해 시군구"],
+    "emergency_facilities": ["응급의료기관 시도/시/군/구", "응급의료 시설 시군구", "응급실 시군구"],
+    "employment_insured": ["고용보험 피보험자 시군구", "고용보험 가입 시도/시/군/구", "피보험자 지역별"],
+    "monthly_wage": ["월평균임금 시도/시/군/구", "임금 시도/시/군/구", "근로자 1인당 임금 시군구"],
+    "social_workers": ["사회복지 공무원 시도/시/군/구", "공무원 1인당 주민수 시도/시/군/구", "공무원 수 시도/시/군/구"],
+    "welfare_workers": ["사회복지시설 종사자 시도/시/군/구", "복지시설 종사자수 시군구"],
+    "export_per_capita": ["수출 시도/시/군/구", "시군구 수출입", "지역별 수출 시군구"],
+    "deposit_per_capita": ["예금 시도/시/군/구", "금융기관 수신 시군구", "예금은행 시군구"],
+    "health_cost_pc": ["1인당 진료비 시도/시/군/구", "1인당 의료비 시군구"],
+    "car_fail_rate": ["자동차 검사 부적합 시도/시/군/구"],
+    "registered_foreigners": ["등록외국인 시도/시/군/구", "외국인 주민 비율 시도/시/군/구"],
+}
+if os.environ.get("ROUND") == "2":
+    KW = KW2
 MARK = ("시군구", "시·군·구", "시/군/구", "시도/시/군/구", "시,군,구", "시군별", "시·군별")
 OLD = 2019   # 이보다 오래 끝난 표는 제외
 
@@ -112,7 +142,7 @@ def sample(org, tbl, objs, rsn):
 
 
 out = {}
-prev = ROOT / "data" / "hunt.json"
+prev = ROOT / "data" / ("hunt2.json" if os.environ.get("ROUND") == "2" else "hunt.json")
 if prev.exists():
     out = json.loads(prev.read_text(encoding="utf-8"))
 done_tbl = {}
@@ -134,7 +164,7 @@ for ind, kws in KW.items():
                               "stat": x.get("STAT_NM"), "end": x.get("END_PRD_DE"), "kw": kw}
             time.sleep(0.15)
     tables = []
-    for t in list(found.values())[:6]:
+    for t in list(found.values())[:8]:
         if time.time() - T0 > 40 * 60:
             break
         if t["tbl"] in done_tbl:
@@ -172,7 +202,7 @@ for ind, kws in KW.items():
         tables.append(t)
         time.sleep(0.2)
     out[ind] = {"tables": tables, "nFound": len(found)}
-    (ROOT / "data" / "hunt.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    prev.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(ind, len(found), [t["tbl"] for t in tables])
 
-(ROOT / "data" / "hunt.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+prev.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
