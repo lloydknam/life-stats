@@ -1259,7 +1259,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
   try { await load(); } catch (e) { $("loading").querySelector("p").textContent = "데이터를 불러오지 못했습니다: " + e.message; return; }
   const totPop = Object.entries(D.stats?.population?.sido || {}).filter(([k]) => k !== UNI).reduce((a, [, b]) => a + b, 0) || D.pop.reduce((a, b) => a + b, 0);
   $("chipPop").querySelector("b").textContent = man(totPop);
-  $("chipHex").querySelector("b").textContent = N.toLocaleString("ko-KR") + "헥스";
+  $("chipHex").querySelector("b").textContent = indGroups().flatMap(g => g.items).filter(i => i.ok).length + "개";
   resize(); fitAll(); readHash(); renderTabs(); renderLegend(); buildSearch();
   window.addEventListener("resize", () => { const c = {...view}; resize(); Object.assign(view, c); redraw(); });
   $("loading").style.opacity = 0; setTimeout(() => $("loading").remove(), 400);
