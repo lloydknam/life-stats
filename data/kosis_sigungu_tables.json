@@ -1,5 +1,5 @@
 {
- "calls": 2644,
+ "calls": 2322,
  "remaining_folders": 0,
  "errors": [
   {
@@ -60,13 +60,6 @@
   },
   {
    "parent": "D_004_001",
-   "resp": {
-    "err": "30",
-    "errMsg": "데이터가 존재하지 않습니다."
-   }
-  },
-  {
-   "parent": "Y",
    "resp": {
     "err": "30",
     "errMsg": "데이터가 존재하지 않습니다."
