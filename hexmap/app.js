@@ -157,7 +157,8 @@ const P_SEQ = [[0, "#2b1d5c"], [.35, "#7b3294"], [.65, "#e0607e"], [1, "#fbd38d"
 const P_DEN = [[0, "#163a2f"], [.25, "#3a7a4a"], [.5, "#c9b458"], [.75, "#e7783f"], [1, "#ffe4e1"]];
 const P_ELEV = [[0, "#3f7d3a"], [.08, "#7fa653"], [.2, "#c9c27a"], [.4, "#c89a5a"], [.65, "#8d5f3e"], [.85, "#7b6f69"], [1, "#f1f1ef"]];
 const P_TEMP = [[0, "#3b5bbd"], [.3, "#7fb2d8"], [.55, "#f2e3a0"], [.8, "#f08a4b"], [1, "#c0392b"]];
-const P_FCST = [[0, "#2e9e5b"], [.5, "#f2e3a0"], [1, "#c0392b"]];   // 예보 기온: 0°C 초록 → 15°C 노랑 → 30°C 붉은색
+// 예보 기온: 범위 -10°C ~ +40°C. 0°C 초록, 15°C 노랑, 30°C 붉은색
+const P_FCST = [[0, "#3b5bbd"], [.2, "#2e9e5b"], [.5, "#f2e3a0"], [.8, "#c0392b"], [1, "#7a1409"]];
 const P_PREC = [[0, "#f1e7c4"], [.35, "#9fd0c8"], [.7, "#3f8fc0"], [1, "#1c3f8f"]];
 
 function statLayer(id, name) {
@@ -268,14 +269,14 @@ function layerColors(id) {
     const rv = (!div && seriesAll(id)) || vals;
     let lo = quant(rv, .04), hi = quant(rv, .96);
     if (div) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; }
-    if (id === "fcst_temp") { lo = 0; hi = 30; }   // 고정 눈금: 0°C → 30°C
+    if (id === "fcst_temp") { lo = -10; hi = 40; }   // 고정 눈금: -10°C ~ +40°C
     const pal = id === "fcst_temp" ? P_FCST : div ? (ind.higherIsBetter === false ? P_DIV : P_DIV.map(s => [1 - s[0], s[1]]).reverse())
       : ind.higherIsBetter === true ? P_GOOD : ind.higherIsBetter === false ? P_GOOD.map(s => [1 - s[0], s[1]]).reverse() : P_SEQ;
     const rc = vals.map(v => v == null ? "#46505e" : rgb(ramp(pal, (v - lo) / (hi - lo || 1))));
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: id === "fcst_temp" ? "°C · 오늘 평균 예보 · 시군구" : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: id === "fcst_temp" ? ["0", "15", "30"] : [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: id === "fcst_temp" ? "°C · 오늘 평균 예보 · 시군구 · -10~40" : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: id === "fcst_temp" ? ["-10", "0", "15", "30", "40"] : [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
