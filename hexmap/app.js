@@ -1039,6 +1039,7 @@ function indGroups() {
 const PC = matchMedia("(min-width:721px)");
 function renderTabs() {
   $("indCur").textContent = layerName(layer);
+  syncZplay();
   if (!$("indMenu").hidden || PC.matches) openIndMenu(true);
 }
 // 드롭다운 한 줄: [초록 점][▶ 재생(시계열 있을 때)][이름 · 단위]
@@ -1115,6 +1116,9 @@ function playStart(id) {
   setLayer(id);
   playPause();
 }
+// 지도 우측 버튼 ▶: 현재 지표가 시계열이면 보이고, 지표 목록의 ▶와 같은 동작(과거부터 재생)
+function syncZplay() { const s = D.stats?.series?.[layer]; $("zplay").hidden = !(s && s.p.length > 1); }
+$("zplay").onclick = () => playStart(layer);
 $("pTog").onclick = () => playPause();
 $("pRange").oninput = e => { if (!PLAY) return; if (PLAY.timer) playPause(); playAt(+e.target.value); };
 $("pX").onclick = () => { endPlay(); renderLegend(); redraw(); };
