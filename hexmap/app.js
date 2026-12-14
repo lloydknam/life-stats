@@ -1089,8 +1089,9 @@ function openIndMenu(open) {
   open = PC.matches ? !indClosedPC : open;
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   if (!open) { TIP.hidden = true; return; }
-  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>Play</span><button class="ind-x" aria-label="지표 목록 닫기">✕</button></div>`
-    + indGroups().map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
+  const groups = indGroups(), all = groups.flatMap(g => g.items), linked = all.filter(i => i.ok).length;
+  m.innerHTML = `<div class="indkey"><span><i class="dot ok"></i>데이터 있음</span><span><i class="dot no"></i>자료 연계 대기</span><span><b class="pkey">▶</b>Play</span><span class="tot">총지표수 ${all.length}개 · 데이터 연계 ${linked}개</span><button class="ind-x" aria-label="지표 목록 닫기">✕</button></div>`
+    + groups.map(g => `<h6>${g.name}</h6>` + g.items.map(i =>
       indItem(i)).join("")).join("");
   m.querySelector(".ind-x").onclick = e => { e.stopPropagation(); indClosedPC = true; openIndMenu(false); };
   m.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { if (!PC.matches) openIndMenu(false); setLayer(b.dataset.l); });
