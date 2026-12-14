@@ -382,7 +382,7 @@
         },
         {
           "id": "pop_net_migration",
-          "name": "순이동률",
+          "name": "순이동률(시군구 기준)",
           "unit": "%",
           "higherIsBetter": true,
           "tblId": "DT_1B26006",
@@ -677,8 +677,8 @@
         },
         {
           "id": "pop_death_rate",
-          "name": "사망률 (전체, 십만 명당)",
-          "unit": "명",
+          "name": "사망률(시군구, 연령 미표준화)",
+          "unit": "십만 명당",
           "higherIsBetter": false,
           "tblId": "DT_1B80A18",
           "itmId": "T4",
@@ -1074,7 +1074,7 @@
         },
         {
           "id": "pop_disabled",
-          "name": "장애인 인구 비율",
+          "name": "장애인 인구 비율(시군구)",
           "unit": "%",
           "higherIsBetter": false,
           "tblId": "DT_1DP2040",
