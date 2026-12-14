@@ -73,9 +73,17 @@ const CORN = [...Array(6)].map((_, i) => [Math.cos((60 * i + 30) * Math.PI / 180
 
 /* ── 데이터 준비 ── */
 async function load() {
-  const [dj, vj] = await Promise.all([fetch("data/map.json", {cache: "no-cache"}).then(r => r.json()),
-    fetch("data/boundaries.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  const [dj, vj, fj] = await Promise.all([fetch("data/map.json", {cache: "no-cache"}).then(r => r.json()),
+    fetch("data/boundaries.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null),
+    // 예보 값은 별도 파일(일일 갱신)을 직접 읽는다. map.json 동기화 작업과 충돌하지 않도록 분리.
+    fetch("../data/forecast_temp.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
   D = dj;
+  if (fj) {
+    D.stats = D.stats || {}; D.stats.values = D.stats.values || {};
+    for (const [k, id] of [["values", "fcst_temp"], ["fcst_prec", "fcst_prec"], ["fcst_cloud", "fcst_cloud"], ["fcst_rainp", "fcst_rainp"], ["fcst_wind", "fcst_wind"], ["fcst_uv", "fcst_uv"], ["fcst_pm25", "fcst_pm25"]])
+      if (fj[k]) D.stats.values[id] = fj[k];
+    D.fcstUpdated = fj.updated || null;
+  }
   N = D.q.length; R = D.meta.R;
   cx = new Float64Array(N); cy = new Float64Array(N); reg = Int32Array.from(D.reg);
   keyIdx = new Map();
@@ -158,13 +166,13 @@ const P_DEN = [[0, "#163a2f"], [.25, "#3a7a4a"], [.5, "#c9b458"], [.75, "#e7783f
 const P_ELEV = [[0, "#3f7d3a"], [.08, "#7fa653"], [.2, "#c9c27a"], [.4, "#c89a5a"], [.65, "#8d5f3e"], [.85, "#7b6f69"], [1, "#f1f1ef"]];
 const P_TEMP = [[0, "#3b5bbd"], [.3, "#7fb2d8"], [.55, "#f2e3a0"], [.8, "#f08a4b"], [1, "#c0392b"]];
 // 예보 기온: 범위 -10°C ~ +40°C. 0°C 초록, 15°C 노랑, 30°C 붉은색
-const P_FPREC = [[0, "#f1e7c4"], [.33, "#9fd0c8"], [.66, "#3f8fc0"], [1, "#1c3f8f"]];   // 예보 강수량: 0~30mm
-const P_FCLOUD = [[0, "#f4f6f8"], [1, "#5b6b7d"]];   // 예보 구름량: 0~100%
-const P_FRAINP = [[0, "#f4f6f8"], [.5, "#7fb2d8"], [1, "#1c3f8f"]];   // 강수확률 0~100%
+const P_FPREC = [[0, "#ffffff"], [.33, "#9fd0c8"], [.66, "#3f8fc0"], [1, "#0b1f5c"]];   // 예보 강수량: 0~30mm
+const P_FCLOUD = [[0, "#f4f6f8"], [1, "#2b3440"]];   // 예보 구름량: 0~100%
+const P_FRAINP = [[0, "#ffffff"], [.5, "#7fb2d8"], [1, "#0b1f5c"]];   // 강수확률 0~100%
 const P_FWIND = [[0, "#eef7ee"], [.5, "#7cc08a"], [1, "#1d6b3a"]];   // 풍속 0~10 m/s
 const P_FUV = [[0, "#fff7d6"], [.4, "#f2b33d"], [.7, "#e05c2a"], [1, "#7a1f8a"]];   // 자외선 0~11
-const P_FPM = [[0, "#2e9e5b"], [.25, "#f2e3a0"], [.5, "#f08a4b"], [1, "#7a1409"]];   // PM2.5 0~100 (좋음·보통·나쁨)
-const P_FCST = [[0, "#3b5bbd"], [.2, "#2e9e5b"], [.5, "#f2e3a0"], [.8, "#c0392b"], [1, "#7a1409"]];
+const P_FPM = [[0, "#ffffff"], [.5, "#e8604c"], [1, "#7a1409"]];   // PM2.5 0 흰색 → 100 붉은색 계열   // PM2.5 0~100 (좋음·보통·나쁨)
+const P_FCST = [[0, "#eef6ff"], [.2, "#2e9e5b"], [.5, "#f2e3a0"], [.8, "#c0392b"], [1, "#7a1409"]];
 const P_PREC = [[0, "#f1e7c4"], [.35, "#9fd0c8"], [.7, "#3f8fc0"], [1, "#1c3f8f"]];
 
 function statLayer(id, name) {
@@ -295,7 +303,7 @@ function layerColors(id) {
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : id === "fcst_uv" ? "최대" : "평균"} 예보 · 시군구`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : id === "fcst_uv" ? "최대" : "평균"} 예보 · 시군구${D.fcstUpdated ? " · " + D.fcstUpdated.slice(0, 16).replace("T", " ") + " 기준" : ""}`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
