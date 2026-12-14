@@ -73,9 +73,16 @@ const CORN = [...Array(6)].map((_, i) => [Math.cos((60 * i + 30) * Math.PI / 180
 
 /* ── 데이터 준비 ── */
 async function load() {
-  const [dj, vj] = await Promise.all([fetch("data/map.json", {cache: "no-cache"}).then(r => r.json()),
-    fetch("data/boundaries.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  const [dj, vj, fj] = await Promise.all([fetch("data/map.json", {cache: "no-cache"}).then(r => r.json()),
+    fetch("data/boundaries.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null),
+    // 예보 값은 별도 파일(일일 갱신)을 직접 읽는다. map.json 동기화 작업과 충돌하지 않도록 분리.
+    fetch("../data/forecast_temp.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
   D = dj;
+  if (fj) {
+    D.stats = D.stats || {}; D.stats.values = D.stats.values || {};
+    for (const [k, id] of [["values", "fcst_temp"], ["fcst_prec", "fcst_prec"], ["fcst_cloud", "fcst_cloud"], ["fcst_rainp", "fcst_rainp"], ["fcst_wind", "fcst_wind"], ["fcst_uv", "fcst_uv"], ["fcst_pm25", "fcst_pm25"]])
+      if (fj[k]) D.stats.values[id] = fj[k];
+  }
   N = D.q.length; R = D.meta.R;
   cx = new Float64Array(N); cy = new Float64Array(N); reg = Int32Array.from(D.reg);
   keyIdx = new Map();
