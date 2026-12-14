@@ -62,7 +62,7 @@ FIXED = [
     ("101", "DT_1B81A28"), ("101", "DT_1B80A18"), ("101", "DT_1B83A09"),
 ]
 
-MAX_TABLES = int(os.environ.get("MAX_TABLES", str(len(FIXED))))
+MAX_TABLES = int(os.environ.get("MAX_TABLES", "100000"))  # 카탈로그 전체 대상 (시간 예산은 아래 20분으로 제한)
 
 
 def get(url):
