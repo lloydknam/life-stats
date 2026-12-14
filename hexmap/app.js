@@ -1038,7 +1038,8 @@ function indGroups() {
     }
     if (items.length) groups.push({name, items});
   };
-  add("지형·기후", ["terrain", "elev", "lc", "temp", "prec", "fcst_temp", "fcst_prec", "fcst_cloud"]);
+  add("지형·기후", ["terrain", "elev", "lc", "temp", "prec"]);
+  add("일기예보", ["fcst_temp", "fcst_prec", "fcst_cloud"]);
   add("인구", ["density", "popchg"]);
   for (const t of (D.stats?.themes || [])) {
     const unit = id => t.indicators.find(i => i.id === id)?.unit || "";
