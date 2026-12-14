@@ -26,6 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Crawl shard
         env:
+          MAX_SECONDS: "6000"
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           SHARD: ${{ matrix.shard }}
           NSHARD: "10"
