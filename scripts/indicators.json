@@ -1964,6 +1964,7 @@
           "itmId": "T10",
           "objL1": "ALL",
           "ratio": {
+            "num": {},
             "den": {
               "tblId": "DT_1JC1521",
               "itmId": "T10",
@@ -2011,6 +2012,7 @@
           "itmId": "T10",
           "objL1": "ALL",
           "ratio": {
+            "num": {},
             "den": {
               "tblId": "DT_1JC1521",
               "itmId": "T10",
@@ -2032,6 +2034,7 @@
           "objL2": "0",
           "objL3": "10",
           "ratio": {
+            "num": {},
             "den": {
               "objL3": "00"
             },
