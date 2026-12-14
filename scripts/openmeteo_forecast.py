@@ -28,7 +28,7 @@ KST = timezone(timedelta(hours=9))
 def fetch_batch(lats, lons):
     qs = (f"latitude={','.join(f'{v:.4f}' for v in lats)}"
           f"&longitude={','.join(f'{v:.4f}' for v in lons)}"
-          "&hourly=temperature_2m,precipitation,cloud_cover,precipitation_probability,wind_speed_10m,uv_index&timezone=Asia%2FSeoul&forecast_days=2")
+          "&hourly=temperature_2m,precipitation,cloud_cover,precipitation_probability,wind_speed_10m,uv_index&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=2")
     req = urllib.request.Request(f"{ENDPOINT}?{qs}", headers={"User-Agent": "life-stats/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = json.loads(r.read().decode("utf-8"))
