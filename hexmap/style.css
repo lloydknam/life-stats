@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map.drag{cursor:grabbing}
 
 /* 상단 바 */
-.top{position:absolute;left:0;right:0;top:0;z-index:20;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;
+.top{position:absolute;left:0;right:0;top:0;z-index:20;height:var(--top);padding:0 10px;
   display:flex;align-items:center;gap:8px;background:linear-gradient(#0c1727f2,#0c1727d9);border-bottom:1px solid #e9c46a33;backdrop-filter:blur(6px)}
 .logo{width:34px;height:34px;flex:none;border:0;background:none;padding:0}
 .logo svg{width:100%;height:100%}
@@ -38,11 +38,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .scale{position:absolute;left:12px;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);z-index:5;font-size:11px;color:#dfe7f1;text-shadow:0 1px 2px #000;pointer-events:none}
 .scale i{display:block;height:5px;border:1.5px solid #dfe7f1;border-top:0;margin-bottom:2px;box-shadow:0 1px 2px #0008}
-.zoom{position:absolute;right:10px;top:calc(var(--top) + env(safe-area-inset-top) + 10px);z-index:6;display:flex;flex-direction:column;gap:6px}
+.zoom{position:absolute;right:10px;top:calc(var(--top) + 10px);z-index:6;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0e1a2bd9;font-size:17px;line-height:1}
 
 /* 범례·탭 */
-.legend{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + env(safe-area-inset-top) + 10px);z-index:6;zoom:.8;background:#0e1a2b33;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11.5px;color:var(--soft);min-width:354px;max-width:min(832px,calc(100vw - 20px));cursor:pointer}
+.legend{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 10px);z-index:6;zoom:.8;background:#0e1a2b33;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11.5px;color:var(--soft);min-width:354px;max-width:min(832px,calc(100vw - 20px));cursor:pointer}
 .legend.mini{min-width:0}.legend.mini .bar,.legend.mini .ticks,.legend.mini .sw{display:none}.legend.mini h4{margin:0}.legend.mini h4::after{content:"▴";color:var(--dim)}
 .legend h4{margin:0 0 6px;font-size:12.5px;color:var(--ink);font-weight:700;display:flex;gap:6px;align-items:baseline}
 .legend h4 small{font-weight:500;color:var(--dim);font-size:11px}
@@ -202,12 +202,12 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .ind-menu button.on .dot.no{border-color:#1d1a10}
 @media (max-width:720px){
   .ind-btn{height:30px;padding:0 9px;font-size:12px}
-  .ind-menu{position:fixed;top:calc(var(--top) + env(safe-area-inset-top) + 8px);left:10px;right:10px;width:auto;max-height:70vh}
+  .ind-menu{position:fixed;top:calc(var(--top) + 8px);left:10px;right:10px;width:auto;max-height:70vh}
 }
 
 /* PC: 지표 선택창을 왼쪽 로고 아래에 둔다 (모바일은 헤더 안 그대로) */
 @media (min-width:721px){
-  .ind-dd{position:absolute;left:12px;top:calc(var(--top) + env(safe-area-inset-top) + 10px);z-index:25}
+  .ind-dd{position:absolute;left:12px;top:calc(var(--top) + 10px);z-index:25}
   .ind-menu{left:0;top:calc(100% + 6px);max-height:min(91vh,728px);width:340px}
 }
 
@@ -249,7 +249,7 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 
 /* 모바일: 범례가 헤더 아래에 오도록 확대 축소 없이 배치 */
 @media (max-width:720px){
-  .legend{zoom:1;top:calc(var(--top) + env(safe-area-inset-top) + 8px)}
+  .legend{zoom:1;top:calc(var(--top) + 8px)}
 }
 
 /* 헤더: 인구·국토는 글자만(누를 수 없는 표시), 연감·?·지표는 누르는 버튼으로 컴팩트하게 */
