@@ -171,7 +171,7 @@ const TABS = [
 function findInd(id) {
   if (!D.stats) return null;
   if (id === "fcst_temp") return {id, name: "예보 기온", unit: "°C", higherIsBetter: true, yearSigungu: null,
-    source: "기상청 단기예보(시군구 대표지점)", note: "단기예보 기온 예보값. 발표 시점에 따라 달라짐"};
+    source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "시간별 2m 기온 예보의 오늘 평균. 갱신 시점에 따라 달라짐"};
   if (id === "popchg") return {id, name: "인구 증감률(자연증가+순이동)", unit: "‰", higherIsBetter: true, yearSigungu: "2025",
     source: "국가데이터처 인구동향조사·국내인구이동통계", note: "천 명당 (출생−사망) + (전입−전출)"};
   for (const t of D.stats.themes) for (const i of t.indicators) if (i.id === id) return {...i, theme: t.name};
