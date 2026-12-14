@@ -160,6 +160,10 @@ const P_TEMP = [[0, "#3b5bbd"], [.3, "#7fb2d8"], [.55, "#f2e3a0"], [.8, "#f08a4b
 // 예보 기온: 범위 -10°C ~ +40°C. 0°C 초록, 15°C 노랑, 30°C 붉은색
 const P_FPREC = [[0, "#f1e7c4"], [.33, "#9fd0c8"], [.66, "#3f8fc0"], [1, "#1c3f8f"]];   // 예보 강수량: 0~30mm
 const P_FCLOUD = [[0, "#f4f6f8"], [1, "#5b6b7d"]];   // 예보 구름량: 0~100%
+const P_FRAINP = [[0, "#f4f6f8"], [.5, "#7fb2d8"], [1, "#1c3f8f"]];   // 강수확률 0~100%
+const P_FWIND = [[0, "#eef7ee"], [.5, "#7cc08a"], [1, "#1d6b3a"]];   // 풍속 0~10 m/s
+const P_FUV = [[0, "#fff7d6"], [.4, "#f2b33d"], [.7, "#e05c2a"], [1, "#7a1f8a"]];   // 자외선 0~11
+const P_FPM = [[0, "#2e9e5b"], [.25, "#f2e3a0"], [.5, "#f08a4b"], [1, "#7a1409"]];   // PM2.5 0~100 (좋음·보통·나쁨)
 const P_FCST = [[0, "#3b5bbd"], [.2, "#2e9e5b"], [.5, "#f2e3a0"], [.8, "#c0392b"], [1, "#7a1409"]];
 const P_PREC = [[0, "#f1e7c4"], [.35, "#9fd0c8"], [.7, "#3f8fc0"], [1, "#1c3f8f"]];
 
@@ -169,7 +173,7 @@ function statLayer(id, name) {
 }
 const TABS = [
   {id: "terrain", name: "지형"}, {id: "density", name: "인구밀도"}, {id: "elev", name: "고도"}, {id: "lc", name: "토지피복"},
-  {id: "temp", name: "기온"}, {id: "prec", name: "강수량"}, {id: "fcst_temp", name: "예보 기온"}, {id: "fcst_prec", name: "예보 강수량"}, {id: "fcst_cloud", name: "예보 구름량"}, {id: "popchg", name: "인구 증감"}, {id: "aging", name: "고령화"},
+  {id: "temp", name: "기온"}, {id: "prec", name: "강수량"}, {id: "fcst_temp", name: "예보 기온"}, {id: "fcst_prec", name: "예보 강수량"}, {id: "fcst_cloud", name: "예보 구름량"}, {id: "fcst_rainp", name: "예보 강수확률"}, {id: "fcst_wind", name: "예보 풍속"}, {id: "fcst_uv", name: "예보 자외선지수"}, {id: "fcst_pm25", name: "예보 미세먼지"}, {id: "popchg", name: "인구 증감"}, {id: "aging", name: "고령화"},
   {id: "birth", name: "출산율"}, {id: "fiscal_indep", name: "재정자립도"}, {id: "employment", name: "고용률"}, {id: "wage", name: "평균 급여"},
 ];
 function findInd(id) {
@@ -180,6 +184,14 @@ function findInd(id) {
     source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "시간별 강수량 예보의 오늘 합계"};
   if (id === "fcst_cloud") return {id, name: "예보 구름량", unit: "%", higherIsBetter: false, yearSigungu: null,
     source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "시간별 구름량 예보의 오늘 평균"};
+  if (id === "fcst_rainp") return {id, name: "예보 강수확률", unit: "%", higherIsBetter: false, yearSigungu: null,
+    source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "시간별 강수확률 예보의 오늘 평균"};
+  if (id === "fcst_wind") return {id, name: "예보 풍속", unit: "m/s", higherIsBetter: false, yearSigungu: null,
+    source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "10m 높이 시간별 풍속 예보의 오늘 평균"};
+  if (id === "fcst_uv") return {id, name: "예보 자외선지수", unit: "UV", higherIsBetter: false, yearSigungu: null,
+    source: "Open-Meteo (CC BY 4.0, 시군구 대표지점)", note: "시간별 자외선 지수의 오늘 최댓값"};
+  if (id === "fcst_pm25") return {id, name: "예보 미세먼지(PM2.5)", unit: "㎍/㎥", higherIsBetter: false, yearSigungu: null,
+    source: "Open-Meteo 대기질 (CC BY 4.0, 시군구 대표지점)", note: "시간별 PM2.5 예보의 오늘 평균"};
   if (id === "popchg") return {id, name: "인구 증감률(자연증가+순이동)", unit: "‰", higherIsBetter: true, yearSigungu: "2025",
     source: "국가데이터처 인구동향조사·국내인구이동통계", note: "천 명당 (출생−사망) + (전입−전출)"};
   for (const t of D.stats.themes) for (const i of t.indicators) if (i.id === id) return {...i, theme: t.name};
@@ -275,7 +287,7 @@ function layerColors(id) {
     const rv = (!div && seriesAll(id)) || vals;
     let lo = quant(rv, .04), hi = quant(rv, .96);
     if (div) { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; }
-    const FX = {fcst_temp: [-10, 40, P_FCST, ["-10", "0", "15", "30", "40"]], fcst_prec: [0, 30, P_FPREC, ["0", "10", "20", "30mm+"]], fcst_cloud: [0, 100, P_FCLOUD, ["0", "50", "100"]]}[id];
+    const FX = {fcst_temp: [-10, 40, P_FCST, ["-10", "0", "15", "30", "40"]], fcst_prec: [0, 30, P_FPREC, ["0", "10", "20", "30mm+"]], fcst_cloud: [0, 100, P_FCLOUD, ["0", "50", "100"]], fcst_rainp: [0, 100, P_FRAINP, ["0", "50", "100"]], fcst_wind: [0, 10, P_FWIND, ["0", "5", "10"]], fcst_uv: [0, 11, P_FUV, ["0", "5", "11"]], fcst_pm25: [0, 100, P_FPM, ["0", "15", "35", "75", "100"]]}[id];
     if (FX) { lo = FX[0]; hi = FX[1]; }   // 고정 눈금
     const pal = FX ? FX[2] : div ? (ind.higherIsBetter === false ? P_DIV : P_DIV.map(s => [1 - s[0], s[1]]).reverse())
       : ind.higherIsBetter === true ? P_GOOD : ind.higherIsBetter === false ? P_GOOD.map(s => [1 - s[0], s[1]]).reverse() : P_SEQ;
@@ -283,7 +295,7 @@ function layerColors(id) {
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : "평균"} 예보 · 시군구`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : id === "fcst_uv" ? "최대" : "평균"} 예보 · 시군구`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
@@ -1039,7 +1051,7 @@ function indGroups() {
     if (items.length) groups.push({name, items});
   };
   add("지형·기후", ["terrain", "elev", "lc", "temp", "prec"]);
-  add("일기예보", ["fcst_temp", "fcst_prec", "fcst_cloud"]);
+  add("일기예보", ["fcst_temp", "fcst_rainp", "fcst_prec", "fcst_cloud", "fcst_wind", "fcst_uv", "fcst_pm25"]);
   add("인구", ["density", "popchg"]);
   for (const t of (D.stats?.themes || [])) {
     const unit = id => t.indicators.find(i => i.id === id)?.unit || "";
