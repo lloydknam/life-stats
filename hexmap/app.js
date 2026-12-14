@@ -1117,7 +1117,7 @@ function playStart(id) {
   playPause();
 }
 // 지도 우측 버튼 ▶: 현재 지표가 시계열이면 보이고, 지표 목록의 ▶와 같은 동작(과거부터 재생)
-function syncZplay() { const s = D.stats?.series?.[layer]; $("zplay").hidden = !(s && s.p.length > 1); }
+function syncZplay() { const s = D.stats?.series?.[layer], ok = !!(s && s.p.length > 1), b = $("zplay"); b.classList.toggle("off", !ok); b.title = ok ? "과거부터 재생" : "시계열 자료 없음"; }
 $("zplay").onclick = () => playStart(layer);
 $("pTog").onclick = () => playPause();
 $("pRange").oninput = e => { if (!PLAY) return; if (PLAY.timer) playPause(); playAt(+e.target.value); };

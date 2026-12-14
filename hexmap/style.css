@@ -150,6 +150,7 @@ table.src td:nth-child(3),table.src td:nth-child(4){white-space:nowrap;color:var
 
 .zoom button.on{background:#e9c46a;color:#1d1a10}
 .zoom button.zplay{color:var(--ok);font-size:14px}
+.zoom button.zplay.off{color:#7d8794;opacity:.45}
 /* 모바일: 탭이 더 있다는 신호(오른쪽 페이드) */
 @media (max-width: 720px){
   .tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}
@@ -264,11 +265,11 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 }
 
 /* 시계열 재생 막대 · 드롭다운 항목의 ▶ 버튼 */
-.play{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 42px);z-index:7;display:flex;align-items:center;gap:8px;background:#0e1a2b8c;border:1px solid #e9c46a55;border-radius:12px;padding:6px 8px 6px 6px;width:min(520px,calc(100vw - 20px))}
+.play{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 42px);z-index:7;display:flex;align-items:center;gap:8px;background:#0e1a2b59;border:1px solid #e9c46a55;border-radius:12px;padding:6px 8px 6px 6px;width:min(520px,calc(100vw - 20px))}
 .play[hidden]{display:none}
 .play button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#e9c46a;color:#1d1a10;font-size:13px;line-height:1;padding:0}
 .play button.px2{width:26px;height:26px;background:none;color:var(--soft);border-color:var(--line);font-size:11px}
-.play span{flex:none;min-width:58px;font-size:24px;line-height:1;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.play span{flex:none;min-width:67px;font-size:27.6px;line-height:1;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .play input{flex:1;min-width:0;accent-color:#e9c46a}
 .ind-menu .im{display:flex;align-items:center;gap:6px;border-radius:8px;padding:0 4px 0 8px;color:var(--soft)}
 .ind-menu .im:hover{background:#ffffff0d}
