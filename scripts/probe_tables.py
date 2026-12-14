@@ -98,13 +98,23 @@ if cand.exists():
             seen.add(key)
             tables.append(key)
 
+# 시군구 크롤 카탈로그(data/kosis_sigungu_tables.json) 전체 표도 조사 대상에 추가
+sig = ROOT / "data" / "kosis_sigungu_tables.json"
+if sig.exists():
+    seen = set(tables)
+    for t in json.loads(sig.read_text(encoding="utf-8")).get("tables", []):
+        key = (t.get("ORG_ID"), t.get("TBL_ID"))
+        if key[0] and key[1] and key not in seen:
+            seen.add(key)
+            tables.append(key)
+
 out = {}
 prev = ROOT / "data" / "table_meta.json"
 if prev.exists():
     out = {k: v for k, v in json.loads(prev.read_text(encoding="utf-8")).items() if "objs" in v and v.get("v") == 2}  # 이미 조사한 표는 건너뜀
 T0 = time.time()
 (ROOT / "data").mkdir(exist_ok=True)
-for org, tbl in tables[:MAX_TABLES]:
+for org, tbl in tables[:MAX_TABLES]:  # 이미 조사한 표는 건너뛰므로 여러 번 돌려 이어서 조사
     if tbl in out:
         continue
     if time.time() - T0 > 20 * 60:
