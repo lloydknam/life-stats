@@ -165,11 +165,13 @@ function statLayer(id, name) {
 }
 const TABS = [
   {id: "terrain", name: "지형"}, {id: "density", name: "인구밀도"}, {id: "elev", name: "고도"}, {id: "lc", name: "토지피복"},
-  {id: "temp", name: "기온"}, {id: "prec", name: "강수량"}, {id: "popchg", name: "인구 증감"}, {id: "aging", name: "고령화"},
+  {id: "temp", name: "기온"}, {id: "prec", name: "강수량"}, {id: "fcst_temp", name: "예보 기온"}, {id: "popchg", name: "인구 증감"}, {id: "aging", name: "고령화"},
   {id: "birth", name: "출산율"}, {id: "fiscal_indep", name: "재정자립도"}, {id: "employment", name: "고용률"}, {id: "wage", name: "평균 급여"},
 ];
 function findInd(id) {
   if (!D.stats) return null;
+  if (id === "fcst_temp") return {id, name: "예보 기온", unit: "°C", higherIsBetter: true, yearSigungu: null,
+    source: "기상청 단기예보(시군구 대표지점)", note: "단기예보 기온 예보값. 발표 시점에 따라 달라짐"};
   if (id === "popchg") return {id, name: "인구 증감률(자연증가+순이동)", unit: "‰", higherIsBetter: true, yearSigungu: "2025",
     source: "국가데이터처 인구동향조사·국내인구이동통계", note: "천 명당 (출생−사망) + (전입−전출)"};
   for (const t of D.stats.themes) for (const i of t.indicators) if (i.id === id) return {...i, theme: t.name};
@@ -1026,7 +1028,7 @@ function indGroups() {
     }
     if (items.length) groups.push({name, items});
   };
-  add("지형·기후", ["terrain", "elev", "lc", "temp", "prec"]);
+  add("지형·기후", ["terrain", "elev", "lc", "temp", "prec", "fcst_temp"]);
   add("인구", ["density", "popchg"]);
   for (const t of (D.stats?.themes || [])) {
     const unit = id => t.indicators.find(i => i.id === id)?.unit || "";
