@@ -5,6 +5,9 @@
 """
 import json, os, sys, time, pathlib, urllib.parse, urllib.request
 
+MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "6000"))  # 시간 예산 초과 시 저장 후 종료
+T0 = time.time()
+
 KEY = os.environ.get("KOSIS_API_KEY") or sys.exit("KOSIS_API_KEY 필요")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_CALLS = int(os.environ.get("MAX_CALLS", "1500"))
@@ -46,7 +49,7 @@ seen_tbl = set(seen_prev)
 if SHARD is not None:
     queue = [q for i, q in enumerate(queue) if i % NSHARD == int(SHARD)]
 errors = []
-while queue and calls < MAX_CALLS:
+while queue and calls < MAX_CALLS and time.time() - T0 < MAX_SECONDS:
     parent, path = queue.pop(0)
     rows = call(parent)
     if not isinstance(rows, list):
