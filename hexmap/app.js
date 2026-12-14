@@ -1011,7 +1011,7 @@ function catSecs(key, layer) {
     if (t.id === "qol") continue;
     const rows = t.indicators.filter(i => statValue(i.id, key) != null);
     if (!rows.length) continue;
-    h += `<div class="sec"><h5>${t.id === "pop" ? "인구 구조·가구" : t.name}</h5>` + rows.map(i => row(i.name, i.yearSigungu, fmtStat(i.id, statValue(i.id, key)), rankOf(i.id, key), i.id === layer)).join("") + `</div>`;
+    h += `<div class="sec"><h5>${t.name}</h5>` + rows.map(i => row(i.name, i.yearSigungu, fmtStat(i.id, statValue(i.id, key)), rankOf(i.id, key), i.id === layer)).join("") + `</div>`;
   }
   return h;
 }
@@ -1056,11 +1056,13 @@ function indGroups() {
       if (layerColors(id) === null) continue;
       items.push({id, name: layerName(id), unit: unitOf?.(id) || "", ok: hasData(id)});
     }
-    if (items.length) groups.push({name, items});
+    if (!items.length) return;
+    const g = groups.find(x => x.name === name);   // 같은 주제는 한 그룹으로 합친다
+    if (g) g.items.push(...items); else groups.push({name, items});
   };
   add("지형·기후", ["terrain", "elev", "lc", "temp", "prec"]);
   add("일기예보", ["fcst_temp", "fcst_rainp", "fcst_prec", "fcst_cloud", "fcst_wind", "fcst_uv", "fcst_pm25"]);
-  add("인구", ["density", "popchg"]);
+  add("인구", ["density", "popchg"]);   // 지도 레이어(인구밀도·인구 증감)도 통계 주제 '인구'에 합친다
   for (const t of (D.stats?.themes || [])) {
     const unit = id => t.indicators.find(i => i.id === id)?.unit || "";
     add(t.name, t.indicators.map(i => i.id), unit);

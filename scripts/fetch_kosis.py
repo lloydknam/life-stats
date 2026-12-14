@@ -526,11 +526,15 @@ if old_path.exists():
                     values[iid] = {}
                     sido_values[iid] = {}
                     continue
-                target = theme_by_id.get(old_theme["id"])
+                # 주제 배치는 설정(indicators.json)을 우선한다. 이전 data.json의 옛 주제 id로 되살리지 않는다.
+                cfg_theme = next((th for th in CFG["themes"] for x in th["indicators"] if x.get("id") == iid), None)
+                tid = cfg_theme["id"] if cfg_theme else old_theme["id"]
+                tname = cfg_theme["name"] if cfg_theme else old_theme.get("name", old_theme["id"])
+                target = theme_by_id.get(tid)
                 if target is None:
-                    target = {"id": old_theme["id"], "name": old_theme.get("name", old_theme["id"]), "indicators": []}
+                    target = {"id": tid, "name": tname, "indicators": []}
                     themes.append(target)
-                    theme_by_id[old_theme["id"]] = target
+                    theme_by_id[tid] = target
                 target["indicators"].append(ind)
                 by_id.add(iid)
                 values[iid] = old.get("values", {}).get(iid, {})
@@ -539,6 +543,10 @@ if old_path.exists():
                     series[iid] = old["series"][iid]
     except (ValueError, OSError, KeyError):
         report.append("WARN: previous catalogue could not be preserved")
+
+# 주제 순서는 설정 순서를 따른다 (이전 실행에서 남은 주제는 뒤로)
+_order = {t["id"]: i for i, t in enumerate(CFG["themes"])}
+themes.sort(key=lambda t: _order.get(t["id"], len(_order)))
 
 out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat(), "histN": HIST_N},
        "themes": themes, "sidos": SIDO_ORDER, "regions": regions,

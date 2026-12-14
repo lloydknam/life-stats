@@ -302,6 +302,163 @@
           },
           "source": "KOSIS e-지방지표(법무부 자료)",
           "note": "등록외국인 ÷ 주민등록인구 × 100"
+        },
+        {
+          "id": "pop_multicultural_hh",
+          "name": "다문화가구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1JD1501",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {},
+            "den": {
+              "tblId": "DT_1JC1521",
+              "itmId": "T10",
+              "objL2": "00"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "다문화가구 ÷ 일반가구. 다양성 관점"
+        },
+        {
+          "id": "pop_migration_bg",
+          "name": "이주배경인구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1MB2080",
+          "itmId": "T1",
+          "objL2": "0",
+          "perPop": {
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "이주배경인구 ÷ 주민등록연앙인구"
+        },
+        {
+          "id": "pop_minor_children_hh",
+          "name": "미성년 자녀가 있는 가구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1BC1601",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {},
+            "den": {
+              "tblId": "DT_1JC1521",
+              "itmId": "T10",
+              "objL2": "00"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "미성년 자녀 가구 ÷ 일반가구"
+        },
+        {
+          "id": "pop_elderly_1gen",
+          "name": "60세 이상 중 1세대 가구 거주 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_1IN2010",
+          "itmId": "T061",
+          "objL2": "0",
+          "objL3": "10",
+          "ratio": {
+            "num": {},
+            "den": {
+              "objL3": "00"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "60세 이상 1세대가구원 ÷ 60세 이상 전체"
+        },
+        {
+          "id": "pop_net_migration",
+          "name": "순이동률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1B26006",
+          "itmId": "T30",
+          "objL2": "0",
+          "objL3": "000",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "시군구별 순이동률"
+        },
+        {
+          "id": "pop_inflow",
+          "name": "총전입률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1B26006",
+          "itmId": "T10",
+          "objL2": "0",
+          "objL3": "000",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "시군구 전입자 비율"
+        },
+        {
+          "id": "pop_inflow_job",
+          "name": "직업 사유 전입 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1B26B21",
+          "itmId": "T10",
+          "objL2": "00",
+          "ratio": {
+            "num": {
+              "objL2": "15"
+            },
+            "den": {
+              "objL2": "00"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "총전입자 중 직업 사유 비율"
+        },
+        {
+          "id": "pop_birth_age",
+          "name": "모의 평균 출산연령",
+          "unit": "세",
+          "higherIsBetter": false,
+          "tblId": "DT_1B81A28",
+          "itmId": "T0",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "출생아 모의 평균 출산 연령"
+        },
+        {
+          "id": "pop_marriage_age_m",
+          "name": "평균 초혼연령 (남편)",
+          "unit": "세",
+          "higherIsBetter": false,
+          "tblId": "DT_1B83A09",
+          "itmId": "T10",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "시군구별 평균 초혼 연령"
+        },
+        {
+          "id": "pop_marriage_age_f",
+          "name": "평균 초혼연령 (아내)",
+          "unit": "세",
+          "higherIsBetter": false,
+          "tblId": "DT_1B83A09",
+          "itmId": "T20",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "시군구별 평균 초혼 연령"
         }
       ]
     },
@@ -517,6 +674,317 @@
           },
           "source": "국민건강보험공단 시·군·구별 자격별 적용인구 (KOSIS)",
           "note": "건강보험 자격 적용인구 ÷ 주민등록인구 × 100"
+        },
+        {
+          "id": "pop_death_rate",
+          "name": "사망률 (전체, 십만 명당)",
+          "unit": "명",
+          "higherIsBetter": false,
+          "tblId": "DT_1B80A18",
+          "itmId": "T4",
+          "objL1": "0",
+          "objL2": "000",
+          "objL3": "ALL",
+          "regionDim": 3,
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "연령 표준화 전 조사망률"
+        }
+      ]
+    },
+    {
+      "id": "health_behavior",
+      "name": "건강 행태·검진",
+      "indicators": [
+        {
+          "id": "chs_smoke",
+          "name": "현재흡연율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_H_SM",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율, 현재 흡연자 비율"
+        },
+        {
+          "id": "chs_heavy_drink",
+          "name": "고위험음주율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_117075_H_DR_HIGH_WH",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_obesity",
+          "name": "비만유병률",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_117075_MEA_OBE",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_walk",
+          "name": "걷기 실천율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_H_EX_WALK",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_exercise",
+          "name": "중강도 이상 신체활동 실천율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_H_EX_PHY",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_healthy_life",
+          "name": "건강생활실천율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_117075_H_HEALTHY",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율 (금연·절주·운동·영양 등 종합)"
+        },
+        {
+          "id": "chs_stress",
+          "name": "스트레스 인지율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_H_MENTAL_STRESS",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_depress",
+          "name": "우울감 경험률",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_H_MENTAL_DEPRESS",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_health_recog",
+          "name": "주관적 건강인지율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_HEALTH_RECOG",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_eq5d",
+          "name": "삶의 질 지수 (EQ-5D)",
+          "unit": "점",
+          "higherIsBetter": true,
+          "tblId": "DT_117075_HEALTH_EQ_5D",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화 점수"
+        },
+        {
+          "id": "chs_hypertension",
+          "name": "고혈압 진단 경험률 (30세 이상)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_HYPER_DOCTOR",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "질병 부담 관점. 진단율은 의료 접근성과 함께 움직일 수 있음"
+        },
+        {
+          "id": "chs_diabetes",
+          "name": "당뇨 진단 경험률 (30세 이상)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_DIA_DOCTOR",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "질병 부담 관점. 진단율은 의료 접근성과 함께 움직일 수 있음"
+        },
+        {
+          "id": "chs_unmet_care",
+          "name": "미충족의료율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_117075_NECE_NTR02",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "연간 필요했으나 받지 못한 의료 비율"
+        },
+        {
+          "id": "chs_seatbelt",
+          "name": "운전자 안전벨트 착용률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_H_BELT",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_breakfast",
+          "name": "아침식사 실천율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_117075_DIE_BF02",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "chs_flu_vacc",
+          "name": "인플루엔자 예방접종률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_INFLUENZA",
+          "orgId": "177",
+          "objL1": "ALL",
+          "itmId": "SR",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사 (KOSIS)",
+          "note": "시군구 표준화율"
+        },
+        {
+          "id": "scr_general_rate",
+          "name": "일반건강검진 수검률 (1차)",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_35007_N001",
+          "itmId": "002",
+          "objL2": "001",
+          "objL3": "001",
+          "ratio": {
+            "num": {
+              "itmId": "002"
+            },
+            "den": {
+              "itmId": "001"
+            },
+            "scale": 100
+          },
+          "orgId": "350",
+          "objL1": "ALL",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
+          "note": "수검인원 ÷ 대상인원"
+        },
+        {
+          "id": "scr_cancer_rate",
+          "name": "암검진 수검률 (계)",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_35007_N009",
+          "itmId": "002",
+          "objL2": "001",
+          "objL3": "001_1",
+          "ratio": {
+            "num": {
+              "itmId": "002"
+            },
+            "den": {
+              "itmId": "001"
+            },
+            "scale": 100
+          },
+          "orgId": "350",
+          "objL1": "ALL",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
+          "note": "암검진 수검인원 ÷ 대상인원"
+        },
+        {
+          "id": "scr_metabolic",
+          "name": "대사증후군 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_35007_N135",
+          "itmId": "F01",
+          "objL2": "B001",
+          "objL3": "C003",
+          "orgId": "350",
+          "objL1": "ALL",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
+          "note": "검진 수검자 중 대사증후군(3~5개 위험요인) 비율"
         }
       ]
     },
@@ -603,12 +1071,27 @@
           },
           "source": "KOSIS e-지방지표 (사회복지전담 공무원 현원)",
           "note": "시도 단위만 공표. 사회복지전담 공무원 현원 ÷ 주민등록인구 × 1만"
+        },
+        {
+          "id": "pop_disabled",
+          "name": "장애인 인구 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_1DP2040",
+          "itmId": "T1",
+          "objL2": "000",
+          "perPop": {
+            "scale": 100
+          },
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "장애인 인구 ÷ 주민등록연앙인구"
         }
       ]
     },
     {
       "id": "labor",
-      "name": "노동",
+      "name": "노동·고용",
       "indicators": [
         {
           "id": "employment",
@@ -747,6 +1230,66 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "보건업 및 사회복지 서비스업 종사자 ÷ 전체 산업 종사자 × 100 (표 제공값)."
+        },
+        {
+          "id": "labor_commute_out",
+          "name": "타지역 통근 취업자 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "tblId": "DT_1ES3A11S",
+          "itmId": "T30",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T30"
+            },
+            "den": {
+              "itmId": "T10"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "sidoCodeLen": 0,
+          "sigunguCodeLen": 4,
+          "source": "국가데이터처 지역별고용조사 (KOSIS)",
+          "note": "타지역 통근 취업자 ÷ 취업자. 지역 내 일자리 자족성 관점"
+        },
+        {
+          "id": "labor_wage_share",
+          "name": "임금근로자 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1ES3A07S",
+          "itmId": "T3",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "objL2": "10"
+            },
+            "den": {
+              "objL2": "00"
+            },
+            "scale": 100
+          },
+          "orgId": "101",
+          "sidoCodeLen": 0,
+          "sigunguCodeLen": 4,
+          "source": "국가데이터처 지역별고용조사 (KOSIS)",
+          "note": "취업자 중 임금근로자 비율"
+        },
+        {
+          "id": "labor_active_pop",
+          "name": "지역활동인구 비중",
+          "unit": "%",
+          "higherIsBetter": true,
+          "tblId": "DT_1ES3C08S",
+          "itmId": "T00",
+          "objL1": "ALL",
+          "orgId": "101",
+          "sidoCodeLen": 0,
+          "sigunguCodeLen": 4,
+          "source": "국가데이터처 지역별고용조사 (KOSIS)",
+          "note": "낮 시간대 지역 활동인구 비중"
         }
       ]
     },
@@ -794,7 +1337,7 @@
     },
     {
       "id": "economy",
-      "name": "경제일반·경기",
+      "name": "경제·산업",
       "indicators": [
         {
           "id": "grdp",
@@ -1155,6 +1698,18 @@
           "prdSe": "M",
           "source": "KOSIS e-지방지표(국토교통부·한국부동산원)",
           "note": "전월 대비 지가변동률"
+        },
+        {
+          "id": "pop_dwelling_area",
+          "name": "1인당 주거면적",
+          "unit": "㎡",
+          "higherIsBetter": true,
+          "tblId": "DT_1JC1521",
+          "itmId": "T40",
+          "objL2": "00",
+          "orgId": "101",
+          "source": "국가데이터처 (KOSIS)",
+          "note": "국세 기준 1인당 주거면적"
         }
       ]
     },
@@ -1273,31 +1828,6 @@
           "note": "교통사고·화재·범죄·생활안전·자살·감염병 등급(1등급이 가장 안전)의 평균(5개 이상 분야가 있는 지역)"
         },
         {
-          "id": "car_fail_rate",
-          "name": "자동차 정기검사 부적합률",
-          "unit": "%",
-          "higherIsBetter": false,
-          "orgId": "426",
-          "tblId": "DT_426002_001",
-          "objL1": "ALL",
-          "objL2": "B01",
-          "objL3": "C01",
-          "objL4": "D01",
-          "ratio": {
-            "num": {
-              "itmId": "T002"
-            },
-            "den": {
-              "itmId": "T001"
-            },
-            "scale": 100
-          },
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "한국교통안전공단 자동차검사현황 (KOSIS)",
-          "note": "부적합대수 ÷ 검사대수 × 100 (전체 용도·규모)"
-        },
-        {
           "id": "disaster_damage_pc",
           "name": "주민 1인당 자연재해 피해액",
           "unit": "원",
@@ -1379,7 +1909,13 @@
             "scale": 100000
           },
           "note": "운동장·공공체육시설 등 도시·군계획시설 체육시설 수 ÷ 인구"
-        },
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "교육",
+      "indicators": [
         {
           "id": "academy_per_10k",
           "name": "인구 천 명당 사설학원 수",
@@ -1393,13 +1929,7 @@
           "sigunguCodeLen": 5,
           "source": "KOSIS e-지방지표",
           "note": "사설학원수 ÷ 주민등록인구 × 1000 (표 제공값). 방향성(높을수록 좋음)은 임의 설정."
-        }
-      ]
-    },
-    {
-      "id": "education",
-      "name": "교육",
-      "indicators": [
+        },
         {
           "id": "childcare_per_1000",
           "name": "영유아 천 명당 어린이집",
@@ -1458,6 +1988,31 @@
       "id": "transport",
       "name": "교통",
       "indicators": [
+        {
+          "id": "car_fail_rate",
+          "name": "자동차 정기검사 부적합률",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "426",
+          "tblId": "DT_426002_001",
+          "objL1": "ALL",
+          "objL2": "B01",
+          "objL3": "C01",
+          "objL4": "D01",
+          "ratio": {
+            "num": {
+              "itmId": "T002"
+            },
+            "den": {
+              "itmId": "T001"
+            },
+            "scale": 100
+          },
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "한국교통안전공단 자동차검사현황 (KOSIS)",
+          "note": "부적합대수 ÷ 검사대수 × 100 (전체 용도·규모)"
+        },
         {
           "id": "road_paved",
           "name": "도로 포장률",
@@ -1637,573 +2192,6 @@
           "sigunguCodeLen": 0,
           "source": "KOSIS e-지방지표 (도시가스 보급률)",
           "note": "시도 단위만 공표. 전국 행 제외"
-        }
-      ]
-    },
-    {
-      "id": "local_health",
-      "name": "시군구 건강 행태",
-      "indicators": [
-        {
-          "id": "chs_smoke",
-          "name": "현재흡연율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_H_SM",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율, 현재 흡연자 비율"
-        },
-        {
-          "id": "chs_heavy_drink",
-          "name": "고위험음주율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_117075_H_DR_HIGH_WH",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_obesity",
-          "name": "비만유병률",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_117075_MEA_OBE",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_walk",
-          "name": "걷기 실천율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_H_EX_WALK",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_exercise",
-          "name": "중강도 이상 신체활동 실천율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_H_EX_PHY",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_healthy_life",
-          "name": "건강생활실천율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_117075_H_HEALTHY",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율 (금연·절주·운동·영양 등 종합)"
-        },
-        {
-          "id": "chs_stress",
-          "name": "스트레스 인지율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_H_MENTAL_STRESS",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_depress",
-          "name": "우울감 경험률",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_H_MENTAL_DEPRESS",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_health_recog",
-          "name": "주관적 건강인지율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_HEALTH_RECOG",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_eq5d",
-          "name": "삶의 질 지수 (EQ-5D)",
-          "unit": "점",
-          "higherIsBetter": true,
-          "tblId": "DT_117075_HEALTH_EQ_5D",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화 점수"
-        },
-        {
-          "id": "chs_hypertension",
-          "name": "고혈압 진단 경험률 (30세 이상)",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_HYPER_DOCTOR",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "질병 부담 관점. 진단율은 의료 접근성과 함께 움직일 수 있음"
-        },
-        {
-          "id": "chs_diabetes",
-          "name": "당뇨 진단 경험률 (30세 이상)",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_DIA_DOCTOR",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "질병 부담 관점. 진단율은 의료 접근성과 함께 움직일 수 있음"
-        },
-        {
-          "id": "chs_unmet_care",
-          "name": "미충족의료율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_117075_NECE_NTR02",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "연간 필요했으나 받지 못한 의료 비율"
-        },
-        {
-          "id": "chs_seatbelt",
-          "name": "운전자 안전벨트 착용률",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_H_BELT",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_breakfast",
-          "name": "아침식사 실천율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_117075_DIE_BF02",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "chs_flu_vacc",
-          "name": "인플루엔자 예방접종률",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_INFLUENZA",
-          "orgId": "177",
-          "objL1": "ALL",
-          "itmId": "SR",
-          "sidoCodeLen": 3,
-          "sigunguCodeLen": 5,
-          "source": "질병관리청 지역사회건강조사 (KOSIS)",
-          "note": "시군구 표준화율"
-        },
-        {
-          "id": "scr_general_rate",
-          "name": "일반건강검진 수검률 (1차)",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_35007_N001",
-          "itmId": "002",
-          "objL2": "001",
-          "objL3": "001",
-          "ratio": {
-            "num": {
-              "itmId": "002"
-            },
-            "den": {
-              "itmId": "001"
-            },
-            "scale": 100
-          },
-          "orgId": "350",
-          "objL1": "ALL",
-          "sidoCodeLen": 12,
-          "sigunguCodeLen": 14,
-          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
-          "note": "수검인원 ÷ 대상인원"
-        },
-        {
-          "id": "scr_cancer_rate",
-          "name": "암검진 수검률 (계)",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_35007_N009",
-          "itmId": "002",
-          "objL2": "001",
-          "objL3": "001_1",
-          "ratio": {
-            "num": {
-              "itmId": "002"
-            },
-            "den": {
-              "itmId": "001"
-            },
-            "scale": 100
-          },
-          "orgId": "350",
-          "objL1": "ALL",
-          "sidoCodeLen": 12,
-          "sigunguCodeLen": 14,
-          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
-          "note": "암검진 수검인원 ÷ 대상인원"
-        },
-        {
-          "id": "scr_metabolic",
-          "name": "대사증후군 비율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_35007_N135",
-          "itmId": "F01",
-          "objL2": "B001",
-          "objL3": "C003",
-          "orgId": "350",
-          "objL1": "ALL",
-          "sidoCodeLen": 12,
-          "sigunguCodeLen": 14,
-          "source": "국민건강보험공단 건강검진통계 (KOSIS)",
-          "note": "검진 수검자 중 대사증후군(3~5개 위험요인) 비율"
-        }
-      ]
-    },
-    {
-      "id": "local_pop",
-      "name": "시군구 인구·가구·이동",
-      "indicators": [
-        {
-          "id": "pop_disabled",
-          "name": "장애인 인구 비율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_1DP2040",
-          "itmId": "T1",
-          "objL2": "000",
-          "perPop": {
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "장애인 인구 ÷ 주민등록연앙인구"
-        },
-        {
-          "id": "pop_multicultural_hh",
-          "name": "다문화가구 비율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1JD1501",
-          "itmId": "T10",
-          "objL1": "ALL",
-          "ratio": {
-            "num": {},
-            "den": {
-              "tblId": "DT_1JC1521",
-              "itmId": "T10",
-              "objL2": "00"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "다문화가구 ÷ 일반가구. 다양성 관점"
-        },
-        {
-          "id": "pop_migration_bg",
-          "name": "이주배경인구 비율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1MB2080",
-          "itmId": "T1",
-          "objL2": "0",
-          "perPop": {
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "이주배경인구 ÷ 주민등록연앙인구"
-        },
-        {
-          "id": "pop_dwelling_area",
-          "name": "1인당 주거면적",
-          "unit": "㎡",
-          "higherIsBetter": true,
-          "tblId": "DT_1JC1521",
-          "itmId": "T40",
-          "objL2": "00",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "국세 기준 1인당 주거면적"
-        },
-        {
-          "id": "pop_minor_children_hh",
-          "name": "미성년 자녀가 있는 가구 비율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1BC1601",
-          "itmId": "T10",
-          "objL1": "ALL",
-          "ratio": {
-            "num": {},
-            "den": {
-              "tblId": "DT_1JC1521",
-              "itmId": "T10",
-              "objL2": "00"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "미성년 자녀 가구 ÷ 일반가구"
-        },
-        {
-          "id": "pop_elderly_1gen",
-          "name": "60세 이상 중 1세대 가구 거주 비율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_1IN2010",
-          "itmId": "T061",
-          "objL2": "0",
-          "objL3": "10",
-          "ratio": {
-            "num": {},
-            "den": {
-              "objL3": "00"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "60세 이상 1세대가구원 ÷ 60세 이상 전체"
-        },
-        {
-          "id": "pop_net_migration",
-          "name": "순이동률",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1B26006",
-          "itmId": "T30",
-          "objL2": "0",
-          "objL3": "000",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "시군구별 순이동률"
-        },
-        {
-          "id": "pop_inflow",
-          "name": "총전입률",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1B26006",
-          "itmId": "T10",
-          "objL2": "0",
-          "objL3": "000",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "시군구 전입자 비율"
-        },
-        {
-          "id": "pop_inflow_job",
-          "name": "직업 사유 전입 비율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1B26B21",
-          "itmId": "T10",
-          "objL2": "00",
-          "ratio": {
-            "num": {
-              "objL2": "15"
-            },
-            "den": {
-              "objL2": "00"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "총전입자 중 직업 사유 비율"
-        },
-        {
-          "id": "pop_birth_age",
-          "name": "모의 평균 출산연령",
-          "unit": "세",
-          "higherIsBetter": false,
-          "tblId": "DT_1B81A28",
-          "itmId": "T0",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "출생아 모의 평균 출산 연령"
-        },
-        {
-          "id": "pop_death_rate",
-          "name": "사망률 (전체, 십만 명당)",
-          "unit": "명",
-          "higherIsBetter": false,
-          "tblId": "DT_1B80A18",
-          "itmId": "T4",
-          "objL1": "0",
-          "objL2": "000",
-          "objL3": "ALL",
-          "regionDim": 3,
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "연령 표준화 전 조사망률"
-        },
-        {
-          "id": "pop_marriage_age_m",
-          "name": "평균 초혼연령 (남편)",
-          "unit": "세",
-          "higherIsBetter": false,
-          "tblId": "DT_1B83A09",
-          "itmId": "T10",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "시군구별 평균 초혼 연령"
-        },
-        {
-          "id": "pop_marriage_age_f",
-          "name": "평균 초혼연령 (아내)",
-          "unit": "세",
-          "higherIsBetter": false,
-          "tblId": "DT_1B83A09",
-          "itmId": "T20",
-          "orgId": "101",
-          "source": "국가데이터처 (KOSIS)",
-          "note": "시군구별 평균 초혼 연령"
-        }
-      ]
-    },
-    {
-      "id": "local_labor",
-      "name": "시군구 고용·활동",
-      "indicators": [
-        {
-          "id": "labor_commute_out",
-          "name": "타지역 통근 취업자 비율",
-          "unit": "%",
-          "higherIsBetter": false,
-          "tblId": "DT_1ES3A11S",
-          "itmId": "T30",
-          "objL1": "ALL",
-          "ratio": {
-            "num": {
-              "itmId": "T30"
-            },
-            "den": {
-              "itmId": "T10"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "sidoCodeLen": 0,
-          "sigunguCodeLen": 4,
-          "source": "국가데이터처 지역별고용조사 (KOSIS)",
-          "note": "타지역 통근 취업자 ÷ 취업자. 지역 내 일자리 자족성 관점"
-        },
-        {
-          "id": "labor_wage_share",
-          "name": "임금근로자 비율",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1ES3A07S",
-          "itmId": "T3",
-          "objL1": "ALL",
-          "ratio": {
-            "num": {
-              "objL2": "10"
-            },
-            "den": {
-              "objL2": "00"
-            },
-            "scale": 100
-          },
-          "orgId": "101",
-          "sidoCodeLen": 0,
-          "sigunguCodeLen": 4,
-          "source": "국가데이터처 지역별고용조사 (KOSIS)",
-          "note": "취업자 중 임금근로자 비율"
-        },
-        {
-          "id": "labor_active_pop",
-          "name": "지역활동인구 비중",
-          "unit": "%",
-          "higherIsBetter": true,
-          "tblId": "DT_1ES3C08S",
-          "itmId": "T00",
-          "objL1": "ALL",
-          "orgId": "101",
-          "sidoCodeLen": 0,
-          "sigunguCodeLen": 4,
-          "source": "국가데이터처 지역별고용조사 (KOSIS)",
-          "note": "낮 시간대 지역 활동인구 비중"
         }
       ]
     }
