@@ -71,16 +71,21 @@ def main() -> int:
     for k, (x, y) in m["label"].items():
         lat, lon = tm_inverse((x + 700) * 1000, (y + 1400) * 1000)
         region_grid[k] = kma_grid(lat, lon)
-    cache, values, failed = {}, {}, 0
+    cache, values, failed, streak = {}, {}, 0, 0
     for k, g in region_grid.items():
         if g not in cache:
             try:
                 cache[g] = today_temp_mean(fetch_grid(key, g[0], g[1], base_date, base_time), today)
+                streak = 0
             except Exception as e:  # 한 격자 실패가 전체를 막지 않게
                 failed += 1
+                streak += 1
                 cache[g] = None
                 if failed <= 3:
                     print(f"격자 {g} 실패: {e}", file=sys.stderr)
+                if streak >= 10:  # 키·권한 문제로 연속 실패하면 즉시 중단
+                    print("연속 10회 실패 → 중단 (인증키 활성화·활용 상태 확인 필요)", file=sys.stderr)
+                    break
             time.sleep(0.1)
         if cache[g] is not None:
             values[k] = round(cache[g], 1)
