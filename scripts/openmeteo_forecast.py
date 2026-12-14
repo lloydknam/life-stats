@@ -3,7 +3,7 @@
 사용:  python scripts/openmeteo_forecast.py   (API 키 불필요)
 - 시군구 대표점: hexmap/data/map.json 의 label(EPSG:5179, km, 원점 +700/+1400) → 위경도
 - Open-Meteo 여러 좌표 동시 조회(쉼표 구분): 오늘(KST) 시간별 기온 평균, 강수량 합계, 구름량 평균
-- 결과: data/forecast_temp.json 저장 + hexmap/data/map.json 의 stats.values.fcst_temp 갱신
+- 결과: data/forecast_temp.json 저장 (앱이 직접 읽음; map.json은 건드리지 않음)
 - 데이터 출처: Open-Meteo (CC BY 4.0). 비상업 무료 한도 일 10,000회.
 """
 import json
@@ -110,10 +110,6 @@ def main() -> int:
                                "fcst_prec": prec, "fcst_cloud": cloud,
                                "fcst_rainp": rain_p, "fcst_wind": wind, "fcst_uv": uv, "fcst_pm25": pm25,
                                "failed_batches": failed}, ensure_ascii=False, indent=1), encoding="utf-8")
-    vs = m.setdefault("stats", {}).setdefault("values", {})
-    vs["fcst_temp"] = values; vs["fcst_prec"] = prec; vs["fcst_cloud"] = cloud
-    vs["fcst_rainp"] = rain_p; vs["fcst_wind"] = wind; vs["fcst_uv"] = uv; vs["fcst_pm25"] = pm25
-    MAP.write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"시군구 {len(values)}개 저장 (실패 배치 {failed})")
     return 0
 
