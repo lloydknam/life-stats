@@ -82,6 +82,7 @@ async function load() {
     D.stats = D.stats || {}; D.stats.values = D.stats.values || {};
     for (const [k, id] of [["values", "fcst_temp"], ["fcst_prec", "fcst_prec"], ["fcst_cloud", "fcst_cloud"], ["fcst_rainp", "fcst_rainp"], ["fcst_wind", "fcst_wind"], ["fcst_uv", "fcst_uv"], ["fcst_pm25", "fcst_pm25"]])
       if (fj[k]) D.stats.values[id] = fj[k];
+    D.fcstUpdated = fj.updated || null;
   }
   N = D.q.length; R = D.meta.R;
   cx = new Float64Array(N); cy = new Float64Array(N); reg = Int32Array.from(D.reg);
@@ -302,7 +303,7 @@ function layerColors(id) {
     for (let i = 0; i < N; i++) col[i] = rc[reg[i]];
     regCol = rc;
     const f = v => Math.abs(hi - lo) < 5 ? v.toFixed(2) : Math.abs(hi - lo) < 50 ? v.toFixed(1) : fmtInt(v);
-    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : id === "fcst_uv" ? "최대" : "평균"} 예보 · 시군구`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
+    leg = {title: ind.name, sub: FX ? `${ind.unit} · 오늘 ${id === "fcst_prec" ? "합계" : id === "fcst_uv" ? "최대" : "평균"} 예보 · 시군구${D.fcstUpdated ? " · " + D.fcstUpdated.slice(0, 16).replace("T", " ") + " 기준" : ""}`  : sidoOnly ? `${ind.unit || ""} · ${ind.yearSido || ""} · 시도 단위만 공표` : `${ind.unit || ""} · ${PLAY && PLAY.id === id ? fmtPer(D.stats.series[id].p[PLAY.i]) : (ind.yearSigungu || "")} · 시군구`, grad: pal, ticks: FX ? FX[3] : [f(lo), f((lo + hi) / 2), f(hi)],
       na: vals.some(v => v == null)};
   }
   // 색별로 묶어 그리기
