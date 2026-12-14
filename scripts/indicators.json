@@ -459,6 +459,26 @@
           "orgId": "101",
           "source": "국가데이터처 (KOSIS)",
           "note": "시군구별 평균 초혼 연령"
+        },
+        {
+          "id": "avg_household_size",
+          "name": "가구당 평균 가구원수",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JC1515",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T1020"
+            },
+            "den": {
+              "itmId": "T1010"
+            },
+            "scale": 1
+          },
+          "source": "국가데이터처 인구주택총조사",
+          "note": "일반가구원 수 ÷ 일반가구 수 (집단가구 제외)"
         }
       ]
     },
@@ -1511,6 +1531,23 @@
           "sigunguCodeLen": 5,
           "source": "질병관리청 지역사회건강조사 (KOSIS)",
           "note": "시군구 표준화율"
+        },
+        {
+          "id": "diag_equipment_per_100k",
+          "name": "인구 10만 명당 진단방사선·특수의료장비",
+          "unit": "대",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4Q",
+          "objL1": "ALL",
+          "objL2": "1",
+          "sidoCodeLen": 22,
+          "sigunguCodeLen": 26,
+          "perPop": {
+            "scale": 100000
+          },
+          "source": "건강보험심사평가원 요양기관 현황",
+          "note": "진단방사선·특수의료장비 수(계) ÷ 주민등록인구 × 10만"
         }
       ]
     },
@@ -1612,6 +1649,25 @@
           "orgId": "101",
           "source": "국가데이터처 (KOSIS)",
           "note": "장애인 인구 ÷ 주민등록연앙인구"
+        },
+        {
+          "id": "care_worker_per_10k",
+          "name": "인구 1만 명당 요양보호사",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N022",
+          "itmId": "001",
+          "objL1": "ALL",
+          "objL2": "00107",
+          "objL3": "350060A01",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "perPop": {
+            "scale": 10000
+          },
+          "source": "국민건강보험공단 장기요양기관 현황",
+          "note": "장기요양기관 요양보호사 수(급여 계) ÷ 주민등록인구 × 1만"
         }
       ]
     },
@@ -2435,6 +2491,33 @@
             "scale": 100000
           },
           "note": "운동장·공공체육시설 등 도시·군계획시설 체육시설 수 ÷ 인구"
+        },
+        {
+          "id": "theater_seats_per_1k",
+          "name": "인구 1천 명당 공연장 객석수",
+          "unit": "석",
+          "higherIsBetter": true,
+          "orgId": "113",
+          "tblId": "DT_113_STBL_1011886",
+          "objL1": "ALL",
+          "objL2": "004",
+          "filters": {
+            "C1": "re:(^|\\.)002\\d{3}$"
+          },
+          "source": "문화체육관광부 공연시설 현황 (KOSIS)",
+          "note": "지역1(시도) 기준 인구 1천 명당 객석수 (표 제공값). 시군구 값 없음"
+        },
+        {
+          "id": "performing_budget_per_1k",
+          "name": "인구 1천 명당 공연예술예산",
+          "unit": "",
+          "higherIsBetter": true,
+          "orgId": "113",
+          "tblId": "DT_113_STBL_1024578",
+          "objL1": "ALL",
+          "objL2": "003001",
+          "source": "문화체육관광부 공공지원 공연예술예산 (KOSIS)",
+          "note": "시도 단위 표 제공값. 단위는 KOSIS 메타 확인 필요. 시군구 값 없음"
         }
       ]
     },
