@@ -673,6 +673,22 @@
           },
           "source": "국세청 근로·자녀장려금 지급 현황 (KOSIS)",
           "note": "근로장려금 지급 가구 수(합계) ÷ 주민등록인구 × 1,000. 저소득 가구 규모의 대리 지표"
+        },
+        {
+          "id": "nps_premium_pc",
+          "name": "1인당 국민연금 보험료 징수액",
+          "unit": "만원",
+          "higherIsBetter": true,
+          "orgId": "322",
+          "tblId": "DT_32202_B041",
+          "itmId": "H001",
+          "objL1": "ALL",
+          "objL2": "B003",
+          "perPop": {
+            "scale": 100
+          },
+          "source": "국민연금공단 시군구별 징수 현황 (KOSIS)",
+          "note": "징수 금액(백만원) ÷ 주민등록인구 × 100 → 만원/인. 소득 활동 규모의 대리 지표"
         }
       ]
     },
@@ -1127,6 +1143,42 @@
           },
           "source": "국세청 업태별 신고 법인 수 (KOSIS)",
           "note": "신고 법인 수(업태 합계) ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "mfg_workers_per_1k",
+          "name": "인구 천 명당 광업·제조업 종사자",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1FS1101",
+          "itmId": "T02",
+          "objL1": "ALL",
+          "objL2": "0",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국가데이터처 광업제조업조사 (KOSIS)",
+          "note": "시도 단위만 공표. 광업·제조업 종사자 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "mfg_shipment_pc",
+          "name": "1인당 광업·제조업 출하액",
+          "unit": "만원",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1FS1101",
+          "itmId": "T04",
+          "objL1": "ALL",
+          "objL2": "0",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "perPop": {
+            "scale": 100
+          },
+          "source": "국가데이터처 광업제조업조사 (KOSIS)",
+          "note": "시도 단위만 공표. 출하액(백만원) ÷ 주민등록인구 × 100 → 만원/인"
         }
       ]
     },
