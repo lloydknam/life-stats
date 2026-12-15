@@ -1,0 +1,3348 @@
+{
+ "generated": "2026-12-15T00:26:26.387589+00:00",
+ "method": "KOSIS 통계검색(시도 단위 표기, 시군구 표기 제외). 검증 전 후보",
+ "count": 274,
+ "unlinked": 266,
+ "tables": [
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL12501E",
+   "TBL_NM": "노령화지수(시도)",
+   "STRT_PRD_DE": "1970",
+   "END_PRD_DE": "2052",
+   "keywords": [
+    "시도별 고령인구 비율",
+    "시도별 외국인 인구",
+    "시도별 기초연금",
+    "시도별 재정력지수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA9009S",
+   "TBL_NM": "행정구역(시도)별 계절조정",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 인구",
+    "시도별 고용률",
+    "시도별 실업률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1DA7014S_03",
+   "TBL_NM": "고용률(시도)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1SSSA010R",
+   "TBL_NM": "사회안전에 대한 인식(시도)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 교통사고",
+    "시도별 범죄 발생",
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7004S",
+   "TBL_NM": "행정구역(시도)별 경제활동인구",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "433",
+   "ORG_NM": "한국문화예술위원회",
+   "TBL_ID": "DT_433001N_1017",
+   "TBL_NM": "17개 시도별 공연과 전시가 가장 많이 이루어진 문화시설",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 화재",
+    "시도별 도서관 문화시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1C96_02",
+   "TBL_NM": "1인당 GRDP(시도)",
+   "STRT_PRD_DE": "1985",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산",
+    "시도별 재정자립도"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_2KI2029",
+   "TBL_NM": "[광업,제조업]시·도별/품목별 사업체수, 생산액, 출하 및 연말 재고액(10인 이상)",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2020",
+   "keywords": [
+    "시도별 화재",
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1KI1530",
+   "TBL_NM": "[광업,제조업]시·도별/품목별 사업체수, 생산액, 출하 및 연말 재고액(10인 이상)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2015",
+   "keywords": [
+    "시도별 화재",
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "DT_110031_109",
+   "TBL_NM": "광역자치단체별 자전거 교통사고 현황",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사망자수 사망률",
+    "시도별 교통사고"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_24",
+   "TBL_NM": "광주광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_22",
+   "TBL_NM": "대구광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_25",
+   "TBL_NM": "대전광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200076",
+   "TBL_NM": "미세먼지(PM10) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염",
+    "시도별 미세먼지"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200176",
+   "TBL_NM": "미세먼지(PM2.5) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염",
+    "시도별 미세먼지"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_21",
+   "TBL_NM": "부산광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A021",
+   "TBL_NM": "성별, 시도별, 요양기관 유형별 요양기관 근무의사 이직률",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상",
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_02",
+   "TBL_NM": "시도별 공공의료기관 기능별 병상 수",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의료기관 병상",
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "132",
+   "ORG_NM": "경찰청",
+   "TBL_ID": "DT_V_MOTA_016",
+   "TBL_NM": "시도별 교통사고",
+   "STRT_PRD_DE": "2005",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사망자수 사망률",
+    "시도별 교통사고"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1ES4J010J",
+   "TBL_NM": "시도별 자녀 동거 취업자",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1ES4J010S",
+   "TBL_NM": "시도별 자녀 동거 취업자",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A032",
+   "TBL_NM": "시도별, 근무업종별 비요양기관 근무의사 연평균 임금",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력",
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A006",
+   "TBL_NM": "시도별, 요양기관 유형별 근무의사 성별, 연령별 분포",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상",
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A008",
+   "TBL_NM": "시도별, 요양기관 유형별 근무의사 인력현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상",
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A017",
+   "TBL_NM": "시도별, 요양기관 유형별 요양기관 근무의사(일반의/전문의) 연평균 임금",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상",
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1DA7104S",
+   "TBL_NM": "실업률(시도)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35001_A059",
+   "TBL_NM": "요양기관시도별 신규 중증(암)등록환자의 암유형별 진료인원 현황",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사망자수 사망률",
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_26",
+   "TBL_NM": "울산광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL21281",
+   "TBL_NM": "인구 천명당 도시공원조성면적(시도)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 주민등록인구",
+    "시도별 공원 면적"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_DT_1K52F01_23",
+   "TBL_NM": "인천광역시·산업·사업체구분별 사업체수, 종사자수",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "383",
+   "ORG_NM": "한국장애인고용공단",
+   "TBL_ID": "DT_38304_2020_N030",
+   "TBL_NM": "장애인 경제활동상태 - 지역별(서울, 경기도, 광역시도, 기타 시도)",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "383",
+   "ORG_NM": "한국장애인고용공단",
+   "TBL_ID": "DT_38304_2013_N005",
+   "TBL_NM": "장애인 경제활동상태 - 지역별(수도권, 광역시권, 기타 시도)",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2019",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "334",
+   "ORG_NM": "한국교육개발원",
+   "TBL_ID": "DT_920024_3N_002",
+   "TBL_NM": "직업계고 시도별 졸업현황",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1DA7015S",
+   "TBL_NM": "청년고용률(시도)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1BPB001E",
+   "TBL_NM": "추계인구(시도)",
+   "STRT_PRD_DE": "1970",
+   "END_PRD_DE": "2052",
+   "keywords": [
+    "시도별 사망자수 사망률",
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7032S",
+   "TBL_NM": "행정구역(시도)/교육정도별 취업자",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자",
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7E33S_NEW",
+   "TBL_NM": "행정구역(시도)/산업별 취업자",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자",
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7014S",
+   "TBL_NM": "행정구역(시도)/성별 경제활동인구",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1D07014S",
+   "TBL_NM": "행정구역(시도)/성별 경제활동인구 (구직기간 1주 기준)",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7014",
+   "TBL_NM": "행정구역(시도)/성별 경제활동인구(시계열 보정 前 자료)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7015S",
+   "TBL_NM": "행정구역(시도)/연령별 경제활동인구",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 인구",
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1D07015S",
+   "TBL_NM": "행정구역(시도)/연령별 경제활동인구 (구직기간 1주 기준)",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1D07004S",
+   "TBL_NM": "행정구역(시도)별 경제활동인구 총괄 (구직기간 1주 기준)",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7004",
+   "TBL_NM": "행정구역(시도)별 경제활동인구(시계열 보정 前 자료)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 고용률",
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "TX_11007_A779",
+   "TBL_NM": "1-3. 지방교육세 부과액(시·도별)",
+   "STRT_PRD_DE": "1997",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "DT_11007_A638",
+   "TBL_NM": "7-5. 시도별 주민세 과세현황",
+   "STRT_PRD_DE": "2007",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1C91",
+   "TBL_NM": "GRDP(시도)",
+   "STRT_PRD_DE": "1985",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_2KI2029_S",
+   "TBL_NM": "[광업,제조업]시·도별/품목별 사업체수, 생산액, 출하 및 연말 재고액(10인 이상)",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2020",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1HD_AAA01_02",
+   "TBL_NM": "가구 자산 및 부채(지역별): 2017년 이후(시도)",
+   "STRT_PRD_DE": "2017",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1HD_AAA01_01",
+   "TBL_NM": "가구소득(지역별): 2017년 이후(시도)",
+   "STRT_PRD_DE": "2017",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "154",
+   "ORG_NM": "성평등가족부",
+   "TBL_ID": "DT_MOGE_1001300152",
+   "TBL_NM": "결혼이민자의 시도별 한국인 배우자의 취업",
+   "STRT_PRD_DE": "2009",
+   "END_PRD_DE": "2009",
+   "keywords": [
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20571",
+   "TBL_NM": "경제성장률(시도)",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1DA7014S_01",
+   "TBL_NM": "경제활동인구(시도)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 인구"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "651",
+   "ORG_NM": "강원특별자치도 춘천시",
+   "TBL_ID": "DT_651002_055",
+   "TBL_NM": "고등학생 자녀를 타 시도 대학에 진학시킬 의향(가구주)",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 대학 진학"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20561",
+   "TBL_NM": "고용보험 신규취득자수(시도)",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117094N_604N",
+   "TBL_NM": "과거 자살(자해) 시도 경험",
+   "STRT_PRD_DE": "2023",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11714_N004",
+   "TBL_NM": "국민기초생활보장수급자가구-시도별,특성별",
+   "STRT_PRD_DE": "2001",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 기초생활수급자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11714_N001",
+   "TBL_NM": "국민기초생활수급자총괄(일반,시설)-시도별",
+   "STRT_PRD_DE": "2001",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 기초생활수급자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL0301E",
+   "TBL_NM": "기대여명(시도)",
+   "STRT_PRD_DE": "2005",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 기대수명"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A018",
+   "TBL_NM": "기타(시도)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A014",
+   "TBL_NM": "기타(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "177",
+   "ORG_NM": "질병관리청",
+   "TBL_ID": "DT_117105_2020_021",
+   "TBL_NM": "다수사상 발생, 사고요인별, 시도별",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "177",
+   "ORG_NM": "질병관리청",
+   "TBL_ID": "DT_117105_2019_021",
+   "TBL_NM": "다수사상 발생, 사고요인별, 시도별",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2019",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "177",
+   "ORG_NM": "질병관리청",
+   "TBL_ID": "DT_117105_B003",
+   "TBL_NM": "다수사상, 사고요인별, 시도별",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1K52D01_25",
+   "TBL_NM": "대전광역시·산업·사업체구분별 사업체수, 종사자수(＇20~ )",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 사업체수 종사자수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1SSEN053R",
+   "TBL_NM": "미세먼지 인식도(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 미세먼지"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A010",
+   "TBL_NM": "버섯(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11719N_001",
+   "TBL_NM": "보건소 인력현황-시도별",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117N_A000003",
+   "TBL_NM": "보건소 인력현황-시도별",
+   "STRT_PRD_DE": "1994",
+   "END_PRD_DE": "2011",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11719N_002",
+   "TBL_NM": "보건지소 및 보건진료소 인력현황-시도별",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117N_A003002",
+   "TBL_NM": "보건지소 및 보건진료소 인력현황-시도별",
+   "STRT_PRD_DE": "2001",
+   "END_PRD_DE": "2011",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "202",
+   "ORG_NM": "부산광역시",
+   "TBL_ID": "DT_F10107",
+   "TBL_NM": "부산광역시 경제활동별 지역내총생산",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "177",
+   "ORG_NM": "질병관리청",
+   "TBL_ID": "DT_117105_2019_013",
+   "TBL_NM": "비외상성 중증손상 발생, 발생장소별, 시도별",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2019",
+   "keywords": [
+    "시도별 교통사고"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1B34E09",
+   "TBL_NM": "사망원인(104항목)/성/시도별 사망자수",
+   "STRT_PRD_DE": "1983",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사망자수 사망률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A005",
+   "TBL_NM": "산나물(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_F005",
+   "TBL_NM": "성별, 시도별, 요양기관 유형별 간호조무사 수",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E013",
+   "TBL_NM": "성별, 시도별, 요양기관 유형별 근무 간호사 이직률",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_F007",
+   "TBL_NM": "성별, 시도별, 요양기관 유형별 요양기관 근무 간호조무사 연평균 임금",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_F008",
+   "TBL_NM": "성별, 시도별, 요양기관 유형별 요양기관 근무 간호조무사 이직률",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL3401",
+   "TBL_NM": "소년 천명당 소년범죄검거건수(시도)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 범죄 발생"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1SSIC050R",
+   "TBL_NM": "소득만족도(시도)",
+   "STRT_PRD_DE": "2009",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20581",
+   "TBL_NM": "소비자물가 등락률(시도/시)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 재정력지수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1J22003",
+   "TBL_NM": "소비자물가지수(시도)",
+   "STRT_PRD_DE": "1965",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 재정력지수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A004",
+   "TBL_NM": "수실(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A013",
+   "TBL_NM": "수액(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A003",
+   "TBL_NM": "순임목(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DE7045S",
+   "TBL_NM": "시도 비정규직 근로자 규모",
+   "STRT_PRD_DE": "2003",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 임금 근로자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1ES4I007S",
+   "TBL_NM": "시도별 1인 취업가구",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1ES4I007",
+   "TBL_NM": "시도별 1인 취업가구 비중",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2016",
+   "keywords": [
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_6195",
+   "TBL_NM": "시도별 가로주택정비사업 현황 누계",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 미분양"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "422",
+   "ORG_NM": "한국전기안전공사",
+   "TBL_ID": "DT_422001_006",
+   "TBL_NM": "시도별 감전사고 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사망자수 사망률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_7061",
+   "TBL_NM": "시도별 건축준공현황",
+   "STRT_PRD_DE": "2024",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_2202",
+   "TBL_NM": "시도별 건축착공현황",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_2200",
+   "TBL_NM": "시도별 건축허가현황",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1C92",
+   "TBL_NM": "시도별 경제활동별 지역내총부가가치 및 요소소득",
+   "STRT_PRD_DE": "1985",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1C91",
+   "TBL_NM": "시도별 경제활동별 지역내총생산",
+   "STRT_PRD_DE": "1985",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_08_2022",
+   "TBL_NM": "시도별 공공의료기관 병상 현황",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_08",
+   "TBL_NM": "시도별 공공의료기관 병상 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2021",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_03",
+   "TBL_NM": "시도별 공공의료기관 비중",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_07",
+   "TBL_NM": "시도별 공공의료기관 인력 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_06",
+   "TBL_NM": "시도별 공공의료기관 전문의 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_05",
+   "TBL_NM": "시도별 공공의료기관 진료과목 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "411",
+   "ORG_NM": "국립중앙의료원",
+   "TBL_ID": "DT_411002_04",
+   "TBL_NM": "시도별 공공의료기관 취약계층 진료 비중",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1NW3005",
+   "TBL_NM": "시도별 교육정도별 재혼 신혼부부 수",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1NW2005",
+   "TBL_NM": "시도별 교육정도별 초혼 신혼부부 수",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "156",
+   "ORG_NM": "소방청",
+   "TBL_ID": "TX_15602_A008_1",
+   "TBL_NM": "시도별 구조건수 및 구조인원(2008~)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2010",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_6196",
+   "TBL_NM": "시도별 대중교통 접근수단",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5720",
+   "TBL_NM": "시도별 대중교통 접근수단",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5602",
+   "TBL_NM": "시도별 대중교통 접근수단",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5721",
+   "TBL_NM": "시도별 대중교통 접근시간",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5603",
+   "TBL_NM": "시도별 대중교통 접근시간",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_7149",
+   "TBL_NM": "시도별 대중교통이용횟수_1주",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5719",
+   "TBL_NM": "시도별 대중교통이용횟수_1주",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5601",
+   "TBL_NM": "시도별 대중교통이용횟수_1주",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5728",
+   "TBL_NM": "시도별 대중교통통행목적",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5613",
+   "TBL_NM": "시도별 대중교통통행목적",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1107",
+   "TBL_NM": "시도별 산업대분류별 10% 이상 고성장기업 및 가젤기업",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1108",
+   "TBL_NM": "시도별 산업대분류별 20% 이상 고성장기업 및 가젤기업",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1131",
+   "TBL_NM": "시도별 산업대분류별 매출액규모별 기업 수(활동/신생/소멸)",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1134",
+   "TBL_NM": "시도별 산업대분류별 매출액규모별 종사자 수(활동/신생/소멸)",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1130",
+   "TBL_NM": "시도별 산업대분류별 종사자규모별 기업 수(활동/신생/소멸)",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1133",
+   "TBL_NM": "시도별 산업대분류별 종사자규모별 종사자 수(활동/신생/소멸)",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_6BD1101",
+   "TBL_NM": "시도별 산업중분류별 기업 수(활동/신생/소멸)",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "366",
+   "ORG_NM": "대한전문건설협회",
+   "TBL_ID": "TX_36601_A073",
+   "TBL_NM": "시도별 세분공종별 계약실적(하도급)",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35001_A089",
+   "TBL_NM": "시도별 신규 중증(암)등록환자의 암유형별 등록인원 현황",
+   "STRT_PRD_DE": "2009",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35001_A058",
+   "TBL_NM": "시도별 신규 중증(암)등록환자의 암유형별 진료인원 현황",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1PEN_042",
+   "TBL_NM": "시도별 연금종류별 연금수급자",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 기초연금"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35001_A012",
+   "TBL_NM": "시도별 외국인 및 재외국민 적용인구 현황",
+   "STRT_PRD_DE": "2004",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 외국인 인구"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "TX_11025_A000_A",
+   "TBL_NM": "시도별 외국인주민 현황",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 외국인 인구"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E008",
+   "TBL_NM": "시도별 요양기관 유형별 간호사(일반간호사/전문간호사) 인력현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35003_A002",
+   "TBL_NM": "시도별 요양기관 현황",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5725",
+   "TBL_NM": "시도별 월평균 대중교통비용",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5608",
+   "TBL_NM": "시도별 월평균 대중교통비용",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "473",
+   "ORG_NM": "한국섬진흥원",
+   "TBL_ID": "DT_473001_ISLAND01",
+   "TBL_NM": "시도별 유인섬 현황",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 주민등록인구"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A003",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(계)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35004_A023",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(백내장수술[외래], 편도선절제술[외래])",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A006",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(병원)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A009",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(보건기관)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35004_A025",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(복강경 수술)",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A004",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(상급종합병원)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A007",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(의원)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A005",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(종합병원)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A008",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(치과병원)",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A00901",
+   "TBL_NM": "시도별 의료기관종별 수술 현황(한방병원)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35004_A027",
+   "TBL_NM": "시도별 의료기관종별 수술유형별 현황",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35003_A003",
+   "TBL_NM": "시도별 의료인력 현황",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "204",
+   "ORG_NM": "인천광역시",
+   "TBL_ID": "DT_204013_2020_008",
+   "TBL_NM": "시도별 인구 동향",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2020",
+   "keywords": [
+    "시도별 출생아수 합계출산율"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "204",
+   "ORG_NM": "인천광역시",
+   "TBL_ID": "DT_204013_2022_B001",
+   "TBL_NM": "시도별 인구동향",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 출생아수 합계출산율"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "TX_110_2009_H1055",
+   "TBL_NM": "시도별 인사교류",
+   "STRT_PRD_DE": "2004",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1ES4J010",
+   "TBL_NM": "시도별 자녀 동거 취업여성",
+   "STRT_PRD_DE": "2016",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "204",
+   "ORG_NM": "인천광역시",
+   "TBL_ID": "DT_204011_2020_067",
+   "TBL_NM": "시도별 장애인 경제활동실태조사 결과",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_6190",
+   "TBL_NM": "시도별 재개발사업 현황 누계",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 미분양"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_6192",
+   "TBL_NM": "시도별 재건축사업 현황 누계",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 미분양"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35001_A090",
+   "TBL_NM": "시도별 전체 중증(암)등록환자의 암유형별 등록인원 현황",
+   "STRT_PRD_DE": "2009",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "DT_35003_A4",
+   "TBL_NM": "시도별 주요시설 현황",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1C93",
+   "TBL_NM": "시도별 지역내총생산에 대한 지출",
+   "STRT_PRD_DE": "1995",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35003_A004",
+   "TBL_NM": "시도별 진료현황-전체",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "156",
+   "ORG_NM": "소방청",
+   "TBL_ID": "TX_15601_A004",
+   "TBL_NM": "시도별 화재발생 현황(총괄)",
+   "STRT_PRD_DE": "1997",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 화재"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5722",
+   "TBL_NM": "시도별 환승소요시간",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5606",
+   "TBL_NM": "시도별 환승소요시간",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5724",
+   "TBL_NM": "시도별 환승유형",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5614",
+   "TBL_NM": "시도별 환승유형",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5723",
+   "TBL_NM": "시도별 환승횟수",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5615",
+   "TBL_NM": "시도별 환승횟수",
+   "STRT_PRD_DE": "2012",
+   "END_PRD_DE": "2013",
+   "keywords": [
+    "시도별 대중교통 이용"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_IMEMIAA002",
+   "TBL_NM": "시도별(광역권별)/성별 소득분위 이동분포",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_IMEMIBA002",
+   "TBL_NM": "시도별(광역권별)/성별/소득분위별 소득분위 이동비율",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A023",
+   "TBL_NM": "시도별, 공공의료기관 유형별 근무의사 인력 현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_B019",
+   "TBL_NM": "시도별, 공공의료기관 유형별 근무치과의사 인력 현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_C019",
+   "TBL_NM": "시도별, 공공의료기관 유형별 근무한의사 인력 현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A030",
+   "TBL_NM": "시도별, 근무업종별 비요양기관 근무의사 성별, 연령별 분포",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A031",
+   "TBL_NM": "시도별, 근무업종별 비요양기관 근무의사 평균 연령",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_118N_SAUPM72",
+   "TBL_NM": "시도별, 산업별, 규모별, 사업체수 및 종사자수(성별)",
+   "STRT_PRD_DE": "2024",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사업체수 종사자수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E010",
+   "TBL_NM": "시도별, 요양기관 유형별 간호관리료 차등제적용 일반병동 및 중환자실 간호사 수",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E012",
+   "TBL_NM": "시도별, 요양기관 유형별 간호사(일반/전문간호사) 연평균 임금",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E006",
+   "TBL_NM": "시도별, 요양기관 유형별 근무 간호사 성별, 연령별 분포",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_E007",
+   "TBL_NM": "시도별, 요양기관 유형별 근무 간호사 평균 연령",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_A007",
+   "TBL_NM": "시도별, 요양기관 유형별 근무의사의 평균 연령",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_B008",
+   "TBL_NM": "시도별, 요양기관 유형별 근무치과의사 인력현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_C008",
+   "TBL_NM": "시도별, 요양기관 유형별 근무한의사 인력현황",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_B015",
+   "TBL_NM": "시도별, 요양기관 유형별 요양기관 근무치과의사(일반의/전문의) 연평균 임금",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117110_C015",
+   "TBL_NM": "시도별, 요양기관 유형별 요양기관 근무한의사(일반의/전문의) 연평균 임금",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11761_N005",
+   "TBL_NM": "시도별,장애유형별,성별 등록장애인수",
+   "STRT_PRD_DE": "2007",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 장애인 등록"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_11761_N008",
+   "TBL_NM": "시도별,장애유형별,장애정도별,성별 등록장애인수",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 장애인 등록"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1I202001",
+   "TBL_NM": "시도별/산업별 총괄",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 자동차 등록"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_IMEMIBA004",
+   "TBL_NM": "시도별/성별/소득분위별 소득분위 이동비율(집단 내 소득분위)",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_IMEMICA002",
+   "TBL_NM": "시도별/성별/소득분위별 절대적 소득이동성",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 개인소득"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200071",
+   "TBL_NM": "아황산가스 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A016",
+   "TBL_NM": "약용식물(시도)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A006",
+   "TBL_NM": "약용식물(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A008",
+   "TBL_NM": "양묘(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A017",
+   "TBL_NM": "연료(시도)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A009",
+   "TBL_NM": "연료(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2014",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200074",
+   "TBL_NM": "오존 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A002",
+   "TBL_NM": "용재(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "207",
+   "ORG_NM": "울산광역시",
+   "TBL_ID": "DT_GRDP_2020_02",
+   "TBL_NM": "울산광역시 경제활동별 지역내총부가가치 및 요소소득",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "218",
+   "ORG_NM": "제주특별자치도",
+   "TBL_ID": "TX_218020124",
+   "TBL_NM": "의료기관(시도별)",
+   "STRT_PRD_DE": "1994",
+   "END_PRD_DE": "2006",
+   "keywords": [
+    "시도별 의료기관 병상"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "350",
+   "ORG_NM": "국민건강보험공단",
+   "TBL_ID": "TX_35004_A013",
+   "TBL_NM": "의료기관시도별 수술 현황",
+   "STRT_PRD_DE": "2006",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 건강보험 진료"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200073",
+   "TBL_NM": "이산화질소 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL2401",
+   "TBL_NM": "인구 십만명당 체육시설수(시도)",
+   "STRT_PRD_DE": "2003",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 체육시설"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL2201",
+   "TBL_NM": "인구 천명당 지방자치단체 공무원현원(시도)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 주민등록인구"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "311",
+   "ORG_NM": "한국농어촌공사",
+   "TBL_ID": "TX_31101_A096",
+   "TBL_NM": "일반회계-시도별",
+   "STRT_PRD_DE": "1990",
+   "END_PRD_DE": "1999",
+   "keywords": [
+    "시도별 재정자립도"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "106",
+   "ORG_NM": "기후에너지환경부",
+   "TBL_ID": "DT_106N_03_0200075",
+   "TBL_NM": "일산화탄소 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 대기오염"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "651",
+   "ORG_NM": "강원특별자치도 춘천시",
+   "TBL_ID": "DT_651002_2024F023",
+   "TBL_NM": "자녀교육 - 타시도 대학진학 의향",
+   "STRT_PRD_DE": "2024",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 대학 진학"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "651",
+   "ORG_NM": "강원특별자치도 춘천시",
+   "TBL_ID": "DT_651002_2022G027",
+   "TBL_NM": "자녀교육 - 타시도 대학진학 의향",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2022",
+   "keywords": [
+    "시도별 대학 진학"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "651",
+   "ORG_NM": "강원특별자치도 춘천시",
+   "TBL_ID": "DT_651002_2024F024",
+   "TBL_NM": "자녀교육 - 타시도 대학진학 의향 이유",
+   "STRT_PRD_DE": "2024",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 대학 진학"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "651",
+   "ORG_NM": "강원특별자치도 춘천시",
+   "TBL_ID": "DT_651002_2022G028",
+   "TBL_NM": "자녀교육 - 타시도 대학진학 의향 이유",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2022",
+   "keywords": [
+    "시도별 대학 진학"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "116",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_MLTM_5498",
+   "TBL_NM": "자동차등록대수현황 시도별",
+   "STRT_PRD_DE": "2011",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 자동차 등록"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "438",
+   "ORG_NM": "한국장애인개발원",
+   "TBL_ID": "DT_438001_CB011",
+   "TBL_NM": "자살 생각, 이유, 충동 행동 시도 경험",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "438",
+   "ORG_NM": "한국장애인개발원",
+   "TBL_ID": "DT_438001_AC006",
+   "TBL_NM": "자살 생각, 이유, 충동 행동 시도 경험 및 횟수",
+   "STRT_PRD_DE": "2018",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "154",
+   "ORG_NM": "성평등가족부",
+   "TBL_ID": "DT_154022_22AA216400",
+   "TBL_NM": "자살 시도 사실을 SNS에 공유한 적 있는지 여부",
+   "STRT_PRD_DE": "2021",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117094N_607N",
+   "TBL_NM": "자살시도 당시 음주여부",
+   "STRT_PRD_DE": "2023",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117094N_605N",
+   "TBL_NM": "자살시도 동기(복수응답)",
+   "STRT_PRD_DE": "2023",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "117",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_117094N_606N",
+   "TBL_NM": "자살시도 방법(복수응답)",
+   "STRT_PRD_DE": "2023",
+   "END_PRD_DE": "2023",
+   "keywords": [
+    "시도별 자살"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A015",
+   "TBL_NM": "전체(시도)",
+   "STRT_PRD_DE": "2015",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1B26003",
+   "TBL_NM": "전출지/전입지(시도)/성/연령(5세, 청년층 포함)별 이동자수",
+   "STRT_PRD_DE": "1970",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 이동자수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1B26B22",
+   "TBL_NM": "전출지/전입지(시도)/전입사유별 이동자수",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 이동자수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1B26003_A01",
+   "TBL_NM": "전출지/전입지(시도)별 이동자수",
+   "STRT_PRD_DE": "1970",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 이동자수"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A012",
+   "TBL_NM": "조경재(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A007",
+   "TBL_NM": "조림(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20321",
+   "TBL_NM": "중요범죄 발생 및 검거 현황(시도)",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 범죄 발생"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "177",
+   "ORG_NM": "질병관리청",
+   "TBL_ID": "DT_117105_2019_006",
+   "TBL_NM": "중증외상 발생, 발생장소별, 시도별",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2019",
+   "keywords": [
+    "시도별 교통사고"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "334",
+   "ORG_NM": "한국교육개발원",
+   "TBL_ID": "DT_920024_3N_014",
+   "TBL_NM": "직업계고 학교소재지역(시도)별 유지취업 현황",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_DEN0014",
+   "TBL_NM": "직종별·규모별(16개시도별)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2008",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_DEN0018",
+   "TBL_NM": "직종별·규모별·직능수준별(16개시도별)",
+   "STRT_PRD_DE": "2008",
+   "END_PRD_DE": "2008",
+   "keywords": [
+    "시도별 의사수 의료인력"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1DA7030S",
+   "TBL_NM": "취업자수(시도)",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20541",
+   "TBL_NM": "취업자증감(시도)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "136",
+   "ORG_NM": "산림청",
+   "TBL_ID": "DT_13648_A011",
+   "TBL_NM": "토석(시도)",
+   "STRT_PRD_DE": "2014",
+   "END_PRD_DE": "2018",
+   "keywords": [
+    "시도별 산림"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1PE107",
+   "TBL_NM": "학교급 및 시도별 사교육 참여율",
+   "STRT_PRD_DE": "2009",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1PE107_3",
+   "TBL_NM": "학년 및 시도별 사교육 참여율(고등학교)",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1PE107_2",
+   "TBL_NM": "학년 및 시도별 사교육 참여율(중학교)",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1PE107_1",
+   "TBL_NM": "학년 및 시도별 사교육 참여율(초등학교)",
+   "STRT_PRD_DE": "2019",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_118N_MON063",
+   "TBL_NM": "행정구역(시도)/ 산업/규모별 임금 및 근로시간(상용근로자, 상용근로자 1인이상 사업체)",
+   "STRT_PRD_DE": "2026",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 임금 근로자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_118N_MON061",
+   "TBL_NM": "행정구역(시도)/ 산업/규모별 임금 및 근로시간(상용근로자, 상용근로자 1인이상 사업체, 2020년~2025년)",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 임금 근로자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_118N_MON060",
+   "TBL_NM": "행정구역(시도)/ 산업/규모별 임금 및 근로시간(상용근로자, 상용근로자 1인이상 사업체, 2023년~2025년)",
+   "STRT_PRD_DE": "2023",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 임금 근로자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_118N_MON059",
+   "TBL_NM": "행정구역(시도)/ 산업/규모별 임금 및 근로시간(상용근로자, 상용근로자 5인이상 사업체, 2020년~2022년)",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2022",
+   "keywords": [
+    "시도별 임금 근로자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1125",
+   "TBL_NM": "행정구역(시도)/가구원수별 가구당 가계수지(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1127",
+   "TBL_NM": "행정구역(시도)/가구주 교육정도별 가구당 가계수지(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1126",
+   "TBL_NM": "행정구역(시도)/가구주 연령별 가구당 가계수지(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_11827_A001",
+   "TBL_NM": "행정구역(시도)/고용허가제 구분별 사업장 수",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7016S",
+   "TBL_NM": "행정구역(시도)/교육정도별 경제활동인구",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 사교육"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7E33S",
+   "TBL_NM": "행정구역(시도)/산업별 취업자",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7050S",
+   "TBL_NM": "행정구역(시도)/성/연령별 취업자",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7104S",
+   "TBL_NM": "행정구역(시도)/성별 실업률",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7104",
+   "TBL_NM": "행정구역(시도)/성별 실업률(시계열 보정 前 자료)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7030S",
+   "TBL_NM": "행정구역(시도)/성별 취업자",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "118",
+   "ORG_NM": "고용노동부",
+   "TBL_ID": "DT_11827_A004",
+   "TBL_NM": "행정구역(시도)/업종별 특례고용허가제(H-2) 외국인 근로자 수",
+   "STRT_PRD_DE": "2022",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7015",
+   "TBL_NM": "행정구역(시도)/연령별 경제활동인구(시계열 보정 前 자료)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2017",
+   "keywords": [
+    "시도별 고용률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7107S",
+   "TBL_NM": "행정구역(시도)/연령별 실업률",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 실업률"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7031S",
+   "TBL_NM": "행정구역(시도)/연령별 취업자",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7035S",
+   "TBL_NM": "행정구역(시도)/종사상지위별 취업자",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7E34S_NEW",
+   "TBL_NM": "행정구역(시도)/직업별 취업자",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7E34S",
+   "TBL_NM": "행정구역(시도)/직업별 취업자",
+   "STRT_PRD_DE": "2013",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1DA7036S",
+   "TBL_NM": "행정구역(시도)/취업시간별 취업자",
+   "STRT_PRD_DE": "1989",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 취업자"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LB3138",
+   "TBL_NM": "행정구역(시도)별 1000가구당 가구내구재 보유수량",
+   "STRT_PRD_DE": "1996",
+   "END_PRD_DE": "1996",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA2307",
+   "TBL_NM": "행정구역(시도)별 1000가구당 가구내구재 보유수량(1인가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1313",
+   "TBL_NM": "행정구역(시도)별 1000가구당 가구내구재 보유수량(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA2407",
+   "TBL_NM": "행정구역(시도)별 가구내구재 보유가구비율(1인가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1413",
+   "TBL_NM": "행정구역(시도)별 가구내구재 보유가구비율(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA2111",
+   "TBL_NM": "행정구역(시도)별 가구당 가계수지(1인가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1122",
+   "TBL_NM": "행정구역(시도)별 가구당 가계수지(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LB3109",
+   "TBL_NM": "행정구역(시도)별 가구당 월평균 가계수지",
+   "STRT_PRD_DE": "1996",
+   "END_PRD_DE": "1996",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LB123",
+   "TBL_NM": "행정구역(시도)별 가구주 교육정도별 가구당 월평균 가계수지",
+   "STRT_PRD_DE": "1996",
+   "END_PRD_DE": "1996",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LB122",
+   "TBL_NM": "행정구역(시도)별 가구주 연령계층별 가구당 월평균 가계수지",
+   "STRT_PRD_DE": "1996",
+   "END_PRD_DE": "1996",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LB124",
+   "TBL_NM": "행정구역(시도)별 입주형태별 가구당 월평균 가계수지",
+   "STRT_PRD_DE": "1996",
+   "END_PRD_DE": "1996",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA2207",
+   "TBL_NM": "행정구역(시도)별 저축액 및 부채액(1인가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1LA1215",
+   "TBL_NM": "행정구역(시도)별 저축액 및 부채액(2인이상 가구)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2000",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": false
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL3001",
+   "TBL_NM": "인구 천명당 범죄발생건수(시도)",
+   "STRT_PRD_DE": "2004",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 주민등록인구",
+    "시도별 범죄 발생"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "INH_1C96_04",
+   "TBL_NM": "1인당 가계총처분가능소득(시도)",
+   "STRT_PRD_DE": "2000",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 가계소득 지출"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "보건복지부",
+   "TBL_ID": "DT_1YL13801E",
+   "TBL_NM": "국민기초생활보장 수급자수(시도)",
+   "STRT_PRD_DE": "2001",
+   "END_PRD_DE": "2025",
+   "keywords": [
+    "시도별 기초생활수급자"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20061",
+   "TBL_NM": "도시가스 보급률(시도)",
+   "STRT_PRD_DE": "2010",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 주택 보급률"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1C96",
+   "TBL_NM": "시도별 1인당 지역내총생산, 지역총소득, 가계총처분가능소득",
+   "STRT_PRD_DE": "1985",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 지역내총생산"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "110",
+   "ORG_NM": "행정안전부",
+   "TBL_ID": "DT_156003_013",
+   "TBL_NM": "자연재난 시도별 피해",
+   "STRT_PRD_DE": "2020",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 사망자수 사망률"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국토교통부",
+   "TBL_ID": "DT_1YL13401E",
+   "TBL_NM": "주택보급률(시도)",
+   "STRT_PRD_DE": "2005",
+   "END_PRD_DE": "2024",
+   "keywords": [
+    "시도별 주택 보급률"
+   ],
+   "linked": true
+  },
+  {
+   "ORG_ID": "101",
+   "ORG_NM": "국가데이터처",
+   "TBL_ID": "DT_1YL20531E",
+   "TBL_NM": "청년실업률(시도)",
+   "STRT_PRD_DE": "1999",
+   "END_PRD_DE": "2026",
+   "keywords": [
+    "시도별 실업률"
+   ],
+   "linked": true
+  }
+ ]
+}
