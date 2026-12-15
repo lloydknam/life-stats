@@ -618,6 +618,61 @@
           },
           "source": "국민건강보험공단 장기요양기관 현황",
           "note": "장기요양기관 요양보호사 수(급여 계) ÷ 주민등록인구 × 1만"
+        },
+        {
+          "id": "nps_subscribers_per_1k",
+          "name": "인구 천 명당 국민연금 가입자",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "322",
+          "tblId": "DT_32202_B007",
+          "itmId": "H001",
+          "objL1": "ALL",
+          "objL2": "B001",
+          "objL3": "C001",
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국민연금공단 시군구별 가입자 현황 (KOSIS)",
+          "note": "총가입자수 ÷ 주민등록인구 × 1,000. 사업장·지역가입자 포함"
+        },
+        {
+          "id": "ltc_recognized_per_1k",
+          "name": "인구 천 명당 장기요양 인정자",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N007",
+          "itmId": "001",
+          "objL1": "ALL",
+          "objL2": "001",
+          "objL3": "001",
+          "objL4": "000",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국민건강보험공단 장기요양 등급 판정 현황 (KOSIS)",
+          "note": "등급 판정(계) ÷ 주민등록인구 × 1,000. 돌봄 필요 수요의 대리 지표"
+        },
+        {
+          "id": "earned_child_credit_per_1k",
+          "name": "인구 천 명당 근로장려금 수급 가구",
+          "unit": "가구",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133001N_14340",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "objL2": "10",
+          "sidoCodeLen": 4,
+          "sigunguCodeLen": 6,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국세청 근로·자녀장려금 지급 현황 (KOSIS)",
+          "note": "근로장려금 지급 가구 수(합계) ÷ 주민등록인구 × 1,000. 저소득 가구 규모의 대리 지표"
         }
       ]
     },
@@ -3013,6 +3068,38 @@
           "sigunguCodeLen": 5,
           "source": "질병관리청 지역사회건강조사(KOSIS)",
           "note": "연간 인플루엔자 예방접종 조율(%). 시군구 표본 기준"
+        },
+        {
+          "id": "metabolic_abdominal_obesity",
+          "name": "복부비만 비율 (수검자 중)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "350",
+          "tblId": "DT_35007_N138",
+          "itmId": "F01",
+          "objL1": "ALL",
+          "objL2": "B001",
+          "objL3": "C0011",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "source": "국민건강보험공단 일반건강검진 대사증후군 위험요인 (KOSIS)",
+          "note": "복부비만 해당자 ÷ 수검자 (대사증후군 위험요인)"
+        },
+        {
+          "id": "metabolic_high_bp",
+          "name": "높은 혈압 비율 (수검자 중)",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "350",
+          "tblId": "DT_35007_N138",
+          "itmId": "F01",
+          "objL1": "ALL",
+          "objL2": "B001",
+          "objL3": "C002",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "source": "국민건강보험공단 일반건강검진 대사증후군 위험요인 (KOSIS)",
+          "note": "높은 혈압 해당자 ÷ 수검자 (대사증후군 위험요인)"
         }
       ]
     }
