@@ -1036,6 +1036,42 @@
           },
           "source": "국세청 종합소득세 주요항목 신고 현황 (KOSIS)",
           "note": "종합소득금액(백만원) ÷ 주민등록인구 × 100 → 만원/인. 신고 인원이 아닌 주민등록인구 기준"
+        },
+        {
+          "id": "new_biz_per_pop",
+          "name": "인구 천 명당 신규사업자",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "133",
+          "tblId": "DT_133001N_9822",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "objL2": "B00",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국세청 부가가치세 신규사업자 현황 (KOSIS)",
+          "note": "신규사업자 수(총계) ÷ 주민등록인구 × 1,000. 창업 활력 지표"
+        },
+        {
+          "id": "corp_per_pop",
+          "name": "인구 천 명당 법인 수",
+          "unit": "개",
+          "higherIsBetter": true,
+          "orgId": "133",
+          "tblId": "DT_133001N_8652",
+          "itmId": "16133AAD1",
+          "objL1": "ALL",
+          "objL2": "10",
+          "sidoCodeLen": 4,
+          "sigunguCodeLen": 6,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국세청 업태별 신고 법인 수 (KOSIS)",
+          "note": "신고 법인 수(업태 합계) ÷ 주민등록인구 × 1,000"
         }
       ]
     },
