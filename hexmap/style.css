@@ -302,3 +302,39 @@ table.src th:nth-child(4),table.src td:nth-child(4){width:14%}
 .indtip dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
 .indtip dt{color:var(--dim);white-space:nowrap}
 .indtip dd{margin:0;color:var(--ink);word-break:keep-all}
+
+/* ── PC(900px 이상) 가독성: 글자·버튼·메뉴를 키운다 ── */
+@media (min-width:900px){
+  .ind-menu{width:380px}
+  .ind-menu h6{font-size:15px;margin:8px 8px 4px}
+  .ind-menu .im .nm{font-size:15px;line-height:1.35;padding:4px 6px}
+  .ind-menu .im .nm small{font-size:13px}
+  .ind-menu .im{min-height:32px}
+  .ind-menu .im .dot{width:11px;height:11px}
+  .ind-menu .im .pl{width:22px;height:20px;font-size:15px}
+  .ind-menu button{font-size:15px;padding:9px 10px}
+  .ind-menu button small{font-size:13px}
+  .indkey{font-size:13px;padding:4px 8px 6px}
+  .indkey .pkey{font-size:13px}
+  .indkey .ind-x{font-size:18px}
+  .ind-btn{height:36px;font-size:15px;padding:0 14px}
+  .ind-btn em{font-size:13px}
+  .top .chip{font-size:15px}
+  .top .chip b{font-size:16px}
+  .top .pill{height:36px;font-size:15px;padding:0 14px;border-radius:18px}
+  .top .pill.round{width:36px;height:36px}
+  .top .chip:not(.hide-s),.top .pill{height:36px}
+  .search input{height:36px;font-size:15px;padding:0 14px}
+  .search li{font-size:15px;padding:9px 12px}
+  .search li span{font-size:13px}
+  .zoom button{width:44px;height:44px;font-size:20px;border-radius:12px}
+  .zoom button.zplay{font-size:18px}
+  .play button{width:40px;height:40px;font-size:16px}
+  .play button.px2{width:34px;height:34px;font-size:14px}
+  .play span{font-size:34px}
+  .scale{font-size:13px;text-shadow:0 1px 3px #000}
+  .toast{font-size:15px;padding:10px 16px}
+  .legend{font-size:14px;padding:10px 14px}
+  .legend h4{font-size:16px}.legend h4 small{font-size:13.5px}
+  .legend .ticks{font-size:13.5px}.legend .sw{font-size:13.5px}
+}

@@ -703,7 +703,8 @@ function drawLabels(hp) {
   placed = [];
   const boxes = [];
   ctx.textBaseline = "middle";
-  const fs = hp < 4 ? 11.5 : 12.5;
+  const PCK = window.innerWidth >= 900 ? 1.25 : 1;   // PC 모니터: 지도 라벨 글자 키움
+  const fs = (hp < 4 ? 11.5 : 12.5) * PCK;
   for (const l of drawOrder()) {
     if (hp < minHpFor(l)) continue;
     if (l.kind === "metro" && hp > 30 && l.name !== "세종") continue;
