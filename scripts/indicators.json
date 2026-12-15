@@ -1262,6 +1262,46 @@
           },
           "source": "국가데이터처 주택 주차 실태(KOSIS)",
           "note": "단일 주차 장소 가구 ÷ 일반가구 × 100"
+        },
+        {
+          "id": "no_car_household",
+          "name": "자동차 미보유 가구 비율",
+          "unit": "%",
+          "higherIsBetter": false,
+          "orgId": "101",
+          "tblId": "DT_1PH2508",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T10"
+            },
+            "den": {
+              "itmId": "T00"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 주택 주차 실태(KOSIS)",
+          "note": "자동차 미보유 가구 ÷ 일반가구 × 100"
+        },
+        {
+          "id": "parking_any",
+          "name": "주차 장소 보유 가구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1PH2508",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T20"
+            },
+            "den": {
+              "itmId": "T00"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 주택 주차 실태(KOSIS)",
+          "note": "주차 장소 보유 가구 ÷ 일반가구 × 100"
         }
       ]
     },
