@@ -2912,6 +2912,20 @@
           "sigunguCodeLen": 5,
           "source": "국가데이터처 지역별 암 발생 통계",
           "note": "2014~2018년 누적 기준 모든 암 연령표준화 발생률. 5년 구간 값이라 시계열이 아닌 단일 시점"
+        },
+        {
+          "id": "flu_vaccine",
+          "name": "독감(인플루엔자) 예방접종률",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "177",
+          "tblId": "DT_INFLUENZA",
+          "itmId": "CR",
+          "objL1": "ALL",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "source": "질병관리청 지역사회건강조사(KOSIS)",
+          "note": "연간 인플루엔자 예방접종 조율(%). 시군구 표본 기준"
         }
       ]
     }
