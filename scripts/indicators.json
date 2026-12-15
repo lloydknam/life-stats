@@ -620,23 +620,6 @@
           "note": "장기요양기관 요양보호사 수(급여 계) ÷ 주민등록인구 × 1만"
         },
         {
-          "id": "nps_subscribers_per_1k",
-          "name": "인구 천 명당 국민연금 가입자",
-          "unit": "명",
-          "higherIsBetter": true,
-          "orgId": "322",
-          "tblId": "DT_32202_B007",
-          "itmId": "H001",
-          "objL1": "ALL",
-          "objL2": "B001",
-          "objL3": "C001",
-          "perPop": {
-            "scale": 1000
-          },
-          "source": "국민연금공단 시군구별 가입자 현황 (KOSIS)",
-          "note": "총가입자수 ÷ 주민등록인구 × 1,000. 사업장·지역가입자 포함"
-        },
-        {
           "id": "ltc_recognized_per_1k",
           "name": "인구 천 명당 장기요양 인정자",
           "unit": "명",
@@ -673,22 +656,6 @@
           },
           "source": "국세청 근로·자녀장려금 지급 현황 (KOSIS)",
           "note": "근로장려금 지급 가구 수(합계) ÷ 주민등록인구 × 1,000. 저소득 가구 규모의 대리 지표"
-        },
-        {
-          "id": "nps_premium_pc",
-          "name": "1인당 국민연금 보험료 징수액",
-          "unit": "만원",
-          "higherIsBetter": true,
-          "orgId": "322",
-          "tblId": "DT_32202_B041",
-          "itmId": "H001",
-          "objL1": "ALL",
-          "objL2": "B003",
-          "perPop": {
-            "scale": 100
-          },
-          "source": "국민연금공단 시군구별 징수 현황 (KOSIS)",
-          "note": "징수 금액(백만원) ÷ 주민등록인구 × 100 → 만원/인. 소득 활동 규모의 대리 지표"
         }
       ]
     },
