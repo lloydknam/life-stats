@@ -1242,6 +1242,26 @@
           "orgId": "101",
           "source": "국가데이터처 (KOSIS)",
           "note": "국세 기준 1인당 주거면적"
+        },
+        {
+          "id": "parking_single",
+          "name": "단일 주차장 보유 가구 비율",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1PH2508",
+          "objL1": "ALL",
+          "ratio": {
+            "num": {
+              "itmId": "T30"
+            },
+            "den": {
+              "itmId": "T00"
+            },
+            "scale": 100
+          },
+          "source": "국가데이터처 주택 주차 실태(KOSIS)",
+          "note": "단일 주차 장소 가구 ÷ 일반가구 × 100"
         }
       ]
     },
