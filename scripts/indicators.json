@@ -1000,6 +1000,42 @@
           },
           "source": "고용노동부 사업체노동력조사",
           "note": "도소매·음식숙박, 전기·운수·통신·금융, 사업·개인·공공서비스업 종사자 ÷ 전산업 종사자 × 100 (표본조사 추정치)"
+        },
+        {
+          "id": "property_tax_pc",
+          "name": "1인당 종합부동산세 결정세액",
+          "unit": "만원",
+          "higherIsBetter": true,
+          "orgId": "133",
+          "tblId": "DT_133N_A7112",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "objL2": "15133GJK00",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "perPop": {
+            "scale": 100
+          },
+          "source": "국세청 종합부동산세 결정 현황 (KOSIS)",
+          "note": "종부세 결정세액(백만원) ÷ 주민등록인구 × 100 → 만원/인. 자산 보유 규모를 보는 경제력 지표"
+        },
+        {
+          "id": "income_tax_base_pc",
+          "name": "1인당 종합소득금액",
+          "unit": "만원",
+          "higherIsBetter": true,
+          "orgId": "133",
+          "tblId": "DT_133N_A3212",
+          "itmId": "T001",
+          "objL1": "ALL",
+          "objL2": "15133SGH0F",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "perPop": {
+            "scale": 100
+          },
+          "source": "국세청 종합소득세 주요항목 신고 현황 (KOSIS)",
+          "note": "종합소득금액(백만원) ÷ 주민등록인구 × 100 → 만원/인. 신고 인원이 아닌 주민등록인구 기준"
         }
       ]
     },
