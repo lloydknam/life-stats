@@ -479,6 +479,25 @@
           },
           "source": "국가데이터처 인구주택총조사",
           "note": "일반가구원 수 ÷ 일반가구 수 (집단가구 제외)"
+        },
+        {
+          "id": "pop_projection",
+          "name": "추계인구 (시도)",
+          "unit": "명",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1BPB001E",
+          "itmId": "T10",
+          "objL1": "ALL",
+          "objL2": "0",
+          "regionDim": 1,
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 0,
+          "filters": {
+            "PRD_DE": "re:^(19[7-9]\\d|20[0-2]\\d|2030)$"
+          },
+          "source": "국가데이터처 장래인구추계(시도)",
+          "note": "시도 단위만 공표. 2025년 이후는 추계치 (2030년까지 표시)"
         }
       ]
     },
@@ -2815,6 +2834,24 @@
           },
           "source": "건강보험심사평가원 요양기관 현황",
           "note": "진단방사선·특수의료장비 수(계) ÷ 주민등록인구 × 10만"
+        },
+        {
+          "id": "cancer_rate",
+          "name": "암 발생률 (연령표준화, 2014~2018)",
+          "unit": "명/10만명",
+          "higherIsBetter": false,
+          "orgId": "117",
+          "tblId": "DT_117N_A11109",
+          "itmId": "16117ac000106",
+          "objL1": "11101SSB20",
+          "objL2": "ALL",
+          "objL3": "15117AC000101",
+          "objL4": "04",
+          "regionDim": 2,
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "국가데이터처 지역별 암 발생 통계",
+          "note": "2014~2018년 누적 기준 모든 암 연령표준화 발생률. 5년 구간 값이라 시계열이 아닌 단일 시점"
         }
       ]
     }
