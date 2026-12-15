@@ -1374,6 +1374,21 @@
           },
           "source": "국가데이터처 주택 주차 실태(KOSIS)",
           "note": "주차 장소 보유 가구 ÷ 일반가구 × 100"
+        },
+        {
+          "id": "land_price_yearly",
+          "name": "지가변동률 (연간, 용도지역 평균)",
+          "unit": "%",
+          "higherIsBetter": true,
+          "orgId": "408",
+          "tblId": "DT_PLCAHTUSE",
+          "itmId": "13103890822T1",
+          "objL1": "ALL",
+          "objL2": "1310289082201",
+          "sidoCodeLen": 2,
+          "sigunguCodeLen": 5,
+          "source": "국토교통부 전국지가변동률조사 (KOSIS)",
+          "note": "시군구별 연간 지가변동률(%), 용도지역·이용상황 평균. 상승률 기준이며 높을수록 자산가치 상승. 최근 월 지표와 별도 집계"
         }
       ]
     },
