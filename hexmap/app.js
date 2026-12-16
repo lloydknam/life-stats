@@ -211,7 +211,7 @@ function sidoPop(s) {
 }
 function statValue(id, key) {
   const V = D.stats?.values; if (!V) return null;
-  if (PLAY && PLAY.id === id) return D.stats.series[id].sg[key]?.[PLAY.i] ?? null;
+  if (PLAY && PLAY.id === id) return seriesAt(id, key, PLAY.i);
   if (id === "popchg") { const a = V.natural_inc?.[key], b = V.net_migration?.[key]; return a != null && b != null ? a + b : null; }
   const v = V[id]?.[key]; return v == null ? null : v;
 }
@@ -231,6 +231,13 @@ function sidoStat(id, s) {
 
 let colorCache = {};
 function fmtPer(p) { p = String(p); return p.length === 6 ? `${p.slice(0, 4)}.${p.slice(4)}` : p; }
+// 시계열 한 시점 값: 시군구 시계열이 있으면 그것을, 없으면 시도 시계열(sd)을 해당 시도에 적용한다
+function seriesAt(id, key, i) {
+  const S = D.stats?.series?.[id]; if (!S) return null;
+  const a = S.sg?.[key]; if (a) return a[i] ?? null;
+  const s0 = key.split("|")[0];
+  const b = S.sd?.[s0] ?? S.sd?.[MERGE[s0]]; return b ? (b[i] ?? null) : null;
+}
 function seriesAll(id) {   // 색 범위는 전 시점 값으로 잡아 재생 중에도 기준이 흔들리지 않게 한다
   if (RANGE[id]) return RANGE[id];
   const s = D.stats?.series?.[id]; if (!s) return null;
@@ -238,10 +245,8 @@ function seriesAll(id) {   // 색 범위는 전 시점 값으로 잡아 재생 �
   return RANGE[id] = out;
 }
 function tweenVals(id) {   // 두 시점 사이 값을 e 비율로 섞는다 (한쪽이 비면 다른 쪽 값을 쓴다)
-  const sg = D.stats.series[id].sg;
   return D.keys.map(k => {
-    const arr = sg[k]; if (!arr) return null;
-    const va = arr[TWEEN.a], vb = arr[TWEEN.b];
+    const va = seriesAt(id, k, TWEEN.a), vb = seriesAt(id, k, TWEEN.b);
     if (va == null && vb == null) return null;
     const x = +(va ?? vb), y = +(vb ?? va);
     return x + (y - x) * TWEEN.e;
