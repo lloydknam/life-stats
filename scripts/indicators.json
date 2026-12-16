@@ -656,6 +656,22 @@
           },
           "source": "국세청 근로·자녀장려금 지급 현황 (KOSIS)",
           "note": "근로장려금 지급 가구 수(합계) ÷ 주민등록인구 × 1,000. 저소득 가구 규모의 대리 지표"
+        },
+        {
+          "id": "nps_benefit_recipients_per_1k",
+          "name": "인구 천 명당 국민연금 급여 수급자",
+          "unit": "명",
+          "higherIsBetter": false,
+          "orgId": "322",
+          "tblId": "DT_32202_B044",
+          "itmId": "H001",
+          "objL1": "ALL",
+          "objL2": "A02",
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국민연금공단 시군구별 급여지급 현황 (KOSIS)",
+          "note": "수급자 수 ÷ 주민등록인구 × 1,000 (급여종류 합계 기준)"
         }
       ]
     },
@@ -1146,6 +1162,23 @@
           },
           "source": "국가데이터처 광업제조업조사 (KOSIS)",
           "note": "시도 단위만 공표. 출하액(백만원) ÷ 주민등록인구 × 100 → 만원/인"
+        },
+        {
+          "id": "stock_transfer_per_1k",
+          "name": "인구 천 명당 주식 양도소득 자산건수",
+          "unit": "건",
+          "higherIsBetter": true,
+          "orgId": "133",
+          "tblId": "DT_13301N_5182",
+          "itmId": "H001",
+          "objL1": "ALL",
+          "sidoCodeLen": 3,
+          "sigunguCodeLen": 5,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국세청 주식 양도소득세 신고 현황 (KOSIS)",
+          "note": "자산 건수 ÷ 주민등록인구 × 1,000. 금융자산 보유 규모의 대리 지표"
         }
       ]
     },
@@ -3119,6 +3152,23 @@
           "sigunguCodeLen": 14,
           "source": "국민건강보험공단 일반건강검진 대사증후군 위험요인 (KOSIS)",
           "note": "높은 혈압 해당자 ÷ 수검자 (대사증후군 위험요인)"
+        },
+        {
+          "id": "cognitive_impair_per_1k",
+          "name": "인구 천 명당 인지기능장애 의심자",
+          "unit": "명",
+          "higherIsBetter": false,
+          "orgId": "350",
+          "tblId": "DT_35007_N1070",
+          "itmId": "001",
+          "objL1": "ALL",
+          "sidoCodeLen": 12,
+          "sigunguCodeLen": 14,
+          "perPop": {
+            "scale": 1000
+          },
+          "source": "국민건강보험공단 일반건강검진 인지기능장애 검사 (KOSIS)",
+          "note": "검사 결과 장애 의심자 ÷ 주민등록인구 × 1,000"
         }
       ]
     }
