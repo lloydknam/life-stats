@@ -498,6 +498,529 @@
           },
           "source": "국가데이터처 장래인구추계(시도)",
           "note": "시도 단위만 공표. 2025년 이후는 추계치 (2030년까지 표시)"
+        },
+        {
+          "id": "auto_dt_1b26001_a01_t10",
+          "name": "인구 천 명당 총전입 (이동자수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26001_A01",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26001_a02_t10",
+          "name": "인구 천 명당 총전입 (시군구/성별 이동자수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26001_A02",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26001_a03_t10",
+          "name": "인구 천 명당 총전입 (시군구/연령(5세)별 이동자수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26001_A03",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26001_t10",
+          "name": "인구 천 명당 총전입 (시군구/성/연령(5세, 청년층 포함)별 이동)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26001",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "objL2": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26002_t60",
+          "name": "인구 천 명당 순이동 (시군구/성/연령(5세, 청년층 포함)별 순이)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26002",
+          "itmId": "T60",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "objL2": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26007_t10",
+          "name": "인구 천 명당 총전입 (이동건수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26007",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b26a01_t10",
+          "name": "인구 천 명당 총전입 (시군구/성/연령(5세)별 1인 이동건수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B26A01",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "objL2": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1b81a01_t1",
+          "name": "인구 천 명당 계 (시군구/성/월별 출생)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1B81A01",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a033_a_t001",
+          "name": "인구 천 명당 외국인 주민현황 (읍면동별 유형 및 지역별 외국인 주민현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A033_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a034_a_t001",
+          "name": "인구 천 명당 외국인수 (체류기간별 외국인 주민현황(계))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A034_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA000",
+          "objL2": "B01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a035_a_t001",
+          "name": "인구 천 명당 외국인수 (체류기간별 외국인 주민현황(남))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A035_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA000",
+          "objL2": "B01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a036_a_t001",
+          "name": "인구 천 명당 외국인수 (체류기간별 외국인 주민현황(여))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A036_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA000",
+          "objL2": "B01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a040_a_t001",
+          "name": "인구 천 명당 외국인수 (국적취득 경과 기간별 외국인 주민현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A040_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "C01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a041_a_t001",
+          "name": "인구 천 명당 외국인주민 자녀수 (유형별 외국인주민 자녀)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A041_A",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "D01",
+          "objL2": "0",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a042_a_t001",
+          "name": "인구 천 명당 외국인주민 자녀수 (연령별 외국인주민 자녀(계))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A042_A",
+          "itmId": "T001",
+          "regionDim": "2",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "000",
+          "objL2": "D01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a043_a_t001",
+          "name": "인구 천 명당 외국인주민 자녀수 (연령별 외국인주민 자녀(남))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A043_A",
+          "itmId": "T001",
+          "regionDim": "2",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "000",
+          "objL2": "D01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_110025_a044_a_t001",
+          "name": "인구 천 명당 외국인주민 자녀수 (연령별 외국인주민 자녀(여))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A044_A",
+          "itmId": "T001",
+          "regionDim": "2",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "000",
+          "objL2": "D01",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_11025_a001_16110aaa0",
+          "name": "인구 천 명당 외국인 (외국인주민 현황(2007~2015))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "TX_11025_A001",
+          "itmId": "16110AAA0",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA000",
+          "objL2": "C001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_11025_a001a_t01",
+          "name": "인구 천 명당 지자체별 외국인주민 현황 (외국인주민 현황(2006))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "TX_11025_A001A",
+          "itmId": "T01",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "B001",
+          "objL2": "C001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_11025_a036_16110aaa0",
+          "name": "인구 천 명당 외국인 현황 (/성별 거주 외국인 현황(2006))",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "TX_11025_A036",
+          "itmId": "16110AAA0",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15110AA200",
+          "objL2": "0",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1in0506_t10",
+          "name": "인구 천 명당 내국인 (성/연령/가족관계별 남북이산 인구-시군구)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1IN0506",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "objL2": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1in0507_t10",
+          "name": "인구 천 명당 내국인 (성/연령/출생지별 남북이산 인구-시군구)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1IN0507",
+          "itmId": "T10",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "0",
+          "objL2": "000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05131_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(서)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05131",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05132_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(부)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05132",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05133_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(대)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05133",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05134_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(광)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05134",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05135_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(대)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05135",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05136_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(강)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05136",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05137_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(전)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05137",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1t05138_t1",
+          "name": "인구 천 명당 합계 (성/현거주지/통근통학지별 통근·통학 인구(제)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1T05138",
+          "itmId": "T1",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "00",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1bf0501_t01",
+          "name": "인구 천 명당 내국인(5세 이상) (육체적·정신적 활동제약유형별 인구(5세 이상)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1BF0501",
+          "itmId": "T01",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_1bf0509_t01",
+          "name": "인구 천 명당 내국인(5세 이상) (일상·사회 활동제약유형별 인구(5세 이상)-)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1BF0509",
+          "itmId": "T01",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "perPop": {
+            "scale": 1000
+          }
         }
       ]
     },
@@ -672,6 +1195,91 @@
           },
           "source": "국민연금공단 시군구별 급여지급 현황 (KOSIS)",
           "note": "수급자 수 ÷ 주민등록인구 × 1,000 (급여종류 합계 기준)"
+        },
+        {
+          "id": "auto_dt_11761_n009_t001",
+          "name": "인구 천 명당 인원 (,장애정도별,성별 등록장애인수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "117",
+          "tblId": "DT_11761_N009",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "TT",
+          "objL2": "T001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_11761_n006_00",
+          "name": "인구 천 명당 등록장애인수 (,장애등급별,성별 등록장애인수)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "117",
+          "tblId": "DT_11761_N006",
+          "itmId": "00",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "TT",
+          "objL2": "TT",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35006_n014_t001",
+          "name": "인구 천 명당 요양실인원 (/등급별/급여종류별 장기요양 급여실적)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N014",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35006_n015_t001",
+          "name": "인구 천 명당 실인원 (/연령별/등급별/성별 장기요양 급여실적)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N015",
+          "itmId": "T001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "35006A01",
+          "objL3": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35006_n021_002",
+          "name": "인구 천 명당 기관수 (시·군·구별 급여종류별 장기요양기관 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N021",
+          "itmId": "002",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "perPop": {
+            "scale": 1000
+          }
         }
       ]
     },
@@ -3169,6 +3777,290 @@
           },
           "source": "국민건강보험공단 일반건강검진 인지기능장애 검사 (KOSIS)",
           "note": "검사 결과 장애 의심자 ÷ 주민등록인구 × 1,000"
+        },
+        {
+          "id": "auto_dt_covid19_distance_n",
+          "name": "인구 천 명당 응답자수 (시·군·구별 사회적 거리두기(또는 생활 속 )",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "177",
+          "tblId": "DT_COVID19_DISTANCE",
+          "itmId": "N",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n098_001",
+          "name": "인구 천 명당 시군구별 성별 일반건강검진 판정현황 (성별 일반건강검진 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N098",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n011_001",
+          "name": "인구 천 명당 시군구별 성별 위암검진 결과 판정 현황 (성별 위암검진 결과 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N011",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n013_001",
+          "name": "인구 천 명당 시군구별 성별 대장암 검진 결과 판정현황 (성별 대장암 검진 결과 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N013",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n015_001",
+          "name": "인구 천 명당 시군구별 성별 간암 검진 결과 판정 현황 (성별 간암 검진 결과 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N015",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n017_001",
+          "name": "인구 천 명당 시군구별 유방암 검진 결과 판정 현황 (유방암 검진 결과 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N017",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n019_001",
+          "name": "인구 천 명당 시군구별 자궁경부암 검진 결과 판정 현황 (자궁경부암 검진 결과 판정 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N019",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n201_001",
+          "name": "인구 천 명당 시군구별 성별 폐암 검진 결과 판정 현황 (성별 폐암 검진 결과 판정현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N201",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n124_001",
+          "name": "인구 천 명당 대상인원 (성별 영유아 건강검진 대상 및 수검인원 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N124",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n032_001",
+          "name": "인구 천 명당 대상인원 (성별 영유아 건강검진 대상 및 수검인원 현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N032",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n126_001",
+          "name": "인구 천 명당 종합판정현황 (성별 영유아 건강검진 종합판정현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N126",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "objL3": "004A",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n120_001",
+          "name": "인구 천 명당 종합판정현황 (성별 영유아 건강검진 종합판정현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N120",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "objL3": "004A",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_dt_35007_n034_001",
+          "name": "인구 천 명당 종합판정현황 (성별 영유아 건강검진 종합판정현황)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35007_N034",
+          "itmId": "001",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "001",
+          "objL2": "001",
+          "objL3": "004A",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_35003_a020_16350aab7",
+          "name": "인구 천 명당 의료인력 현황 (시군구(서울,인천,경기,강원)별 의료인력 현)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A020",
+          "itmId": "16350AAB7",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15350AB000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_35003_a049_16350aab7",
+          "name": "인구 천 명당 의료인력 (시군구(대전,세종,충북,충남)별 의료인력 현)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A049",
+          "itmId": "16350AAB7",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15350AB000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_35003_a078_16350aab7",
+          "name": "인구 천 명당 의료인력 (시군구(광주,전북,전남,제주)별 의료인력 현)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A078",
+          "itmId": "16350AAB7",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15350AB000",
+          "perPop": {
+            "scale": 1000
+          }
+        },
+        {
+          "id": "auto_tx_35003_a107_16350aab7",
+          "name": "인구 천 명당 의료인력 (시군구(부산,대구,울산,경북,경남)별 의료인)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A107",
+          "itmId": "16350AAB7",
+          "regionDim": "1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "15350AB000",
+          "perPop": {
+            "scale": 1000
+          }
         }
       ]
     }
