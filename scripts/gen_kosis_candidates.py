@@ -24,10 +24,33 @@ THEME_IDS = [t["id"] for t in cfg["themes"]]
 THEME_NAME = {t["id"]: t["name"] for t in cfg["themes"]}
 TOTAL_NAMES = {"계", "합계", "총계", "전체"}
 REGION_RE = re.compile(r"시군구|시·군·구|시·군|행정구역|시군")
-SKIP_RE = re.compile(r"세별|연령|성별|학년|졸업|각세|외국인|어린이집|산업별|직업별|종사상|혼인|이혼")
-NEG_RE = re.compile(r"사망|범죄|발생|신고|사고|부채|미분양|체납|실업|미준수|유증상|피해|자살|결핵|감염|이혼|사기|화재|분쟁|오염|위반")
-COUNT_UNITS = {"명", "건", "개", "가구", "대", "곳", "호", "세대"}
+SKIP_RE = re.compile(r"세별|연령|성별|학년|졸업|각세|외국인|어린이집|산업별|직업별|종사상|혼인|이혼|코로나|COVID|영향도|미준수|유증상|방역")
+NEG_RE = re.compile(r"사망|범죄|발생|신고|사고|부채|미분양|체납|실업|미준수|유증상|피해|자살|결핵|감염|이혼|사기|화재|분쟁|오염|위반|폐업|도산|파산")
+COUNT_UNITS = {"명", "건", "개"}   # 가구·세대 등은 인구 분모와 맞지 않아 제외
 PCT_UNITS = {"%", "퍼센트"}
+
+# KOSIS 카탈로그의 첫 글자 경로(A/F/D…)는 분류 코드라서, 경로 전체의 키워드로 주제를 정한다(앞에서부터 첫 일치).
+THEME_KW = [
+    ("pop", "인구|주민등록|가구"),
+    ("economy", "양도소득|소득세|세무|납세|국세|지방세|조세|폐업|창업|법인"),
+    ("health", "보건|건강|의료|진료|요양기관|병원|의원|질병|사망|흡연|음주|감염|정신"),
+    ("welfare", "복지|연금|장기요양|기초생활|노령|장애|보육|아동|수급"),
+    ("labor", "노동|고용|사업체|임금|근로|취업"),
+    ("economy", "경제|기업|산업|광업|제조|창업|법인|국세|지방세|조세|세무|납세|사업체수"),
+    ("income", "소득"),
+    ("housing", "주거|주택|주차|국토|지가|지적|건축|미분양|토지"),
+    ("fiscal", "재정|예산|세외수입|징수|교부금"),
+    ("safety", "범죄|안전|재난|화재|교통사고|자연재해|재해"),
+    ("culture", "문화|여가|체육|관광|도서"),
+    ("education", "교육|학교|학생|대학"),
+    ("transport", "교통|자동차|물류|도로|운수"),
+    ("environment", "환경|기상|대기|폐기물|수질|폐수|낙뢰|기후"),
+]
+def theme_of(path):
+    for tid, kw in THEME_KW:
+        if re.search(kw, path or ""):
+            return tid
+    return None
 
 linked = {x.get("tblId") for t in cfg["themes"] for x in t["indicators"] if x.get("tblId")}
 existing_names = [x.get("name", "") for t in cfg["themes"] for x in t["indicators"]]
@@ -64,8 +87,7 @@ for t in tables:
         stats["skip_linked"] += 1; continue
     if SKIP_RE.search(nm):
         stats["skip_name"] += 1; continue
-    top = re.split(r"[/]", path)[0].strip() if path else ""
-    theme = THEME_BY_PATH.get(top)
+    theme = theme_of(path)
     if theme not in THEME_IDS:
         stats["skip_struct"] += 1; continue
     m = meta.get(tid)

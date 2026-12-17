@@ -1068,6 +1068,93 @@
             "scale": 1000
           },
           "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_110025_a045_a_t001",
+          "name": "읍면동별 다문화가구 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "110",
+          "tblId": "DT_110025_A045_A",
+          "itmId": "T001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "A01",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_1jc1004_t20",
+          "name": "점유형태, 가구원수 및 사용방수별 가구(일반가구)-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JC1004",
+          "itmId": "T20",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "0",
+          "objL3": "0",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_1jc1016_t30",
+          "name": "세대구성 및 가구원수별 가구(일반가구)-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JC1016",
+          "itmId": "T30",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "00",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_1jc1021_t20",
+          "name": "주택(오피스텔포함)의 종류 및 주거면적별 가구(일반가구)-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JC1021",
+          "itmId": "T20",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "00",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_1ga0512_ta",
+          "name": "거처의 종류/가구원 규모/사용방수별 가구(일반가구)-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1GA0512",
+          "itmId": "TA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "000",
+          "objL3": "000",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     },
@@ -1895,6 +1982,87 @@
           },
           "source": "국세청 주식 양도소득세 신고 현황 (KOSIS)",
           "note": "자산 건수 ÷ 주민등록인구 × 1,000. 금융자산 보유 규모의 대리 지표"
+        },
+        {
+          "id": "kx_dt_133n_5122_16133t2008_0014",
+          "name": "5.1.2.2 양도소득세 예정신고 현황(납세지별, 시군구)[2018~]",
+          "unit": "인구 천 명당",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133N_5122",
+          "itmId": "16133T2008_0014",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향: 키워드 추정(낮을수록 좋음)",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_133n_5242_16133t2008_0014",
+          "name": "5.2.4.2 양도소득세 확정신고 현황Ⅴ (납세지별, 시군구)[2018~]",
+          "unit": "인구 천 명당",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133N_5242",
+          "itmId": "16133T2008_0014",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향: 키워드 추정(낮을수록 좋음)",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_133001n_5273_h001",
+          "name": "5.2.7.3 시·군·구별 주식 양도소득세 확정신고 현황(납세지)[2018~]",
+          "unit": "인구 천 명당",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133001N_5273",
+          "itmId": "H001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향: 키워드 추정(낮을수록 좋음)",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_133001n_5283_h001",
+          "name": "5.2.8.3 시·군·구별 파생상품 양도소득세 확정신고 현황(납세지별)[2019~]",
+          "unit": "인구 천 명당",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133001N_5283",
+          "itmId": "H001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향: 키워드 추정(낮을수록 좋음)",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_133001n_9816_t001",
+          "name": "9.8.16  폐업자 현황 Ⅶ (시·군·구)[2016~]",
+          "unit": "인구 천 명당",
+          "higherIsBetter": false,
+          "orgId": "133",
+          "tblId": "DT_133001N_9816",
+          "itmId": "T001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향: 키워드 추정(낮을수록 좋음)",
+          "objL1": "ALL",
+          "objL2": "B00",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     },
@@ -2212,6 +2380,42 @@
           "sigunguCodeLen": 5,
           "source": "국토교통부 전국지가변동률조사 (KOSIS)",
           "note": "시군구별 연간 지가변동률(%), 용도지역·이용상황 평균. 상승률 기준이며 높을수록 자산가치 상승. 최근 월 지표와 별도 집계"
+        },
+        {
+          "id": "kx_dt_1ju1003_t30",
+          "name": "주택의 종류, 연면적 및 거주인수별 주택-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JU1003",
+          "itmId": "T30",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "00",
+          "objL3": "00",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_1ju0505_t99",
+          "name": "주택의 종류/연건평/총방수별 주택-시군구",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "101",
+          "tblId": "DT_1JU0505",
+          "itmId": "T99",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "000",
+          "objL3": "000",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     },
@@ -4268,6 +4472,151 @@
           "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
           "objL1": "ALL",
           "objL2": "1635413103140069I1",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a019_16350aab6",
+          "name": "시군구(서울,인천,경기,강원)별 요양기관 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A019",
+          "itmId": "16350AAB6",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "15350AG700",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a022_16350aaa5_15350ab2aa",
+          "name": "시군구(서울,인천,경기,강원)별 진료현황-전체",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A022",
+          "itmId": "16350AAA5_15350AB2AA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a023_16350aaa5_15350ab2aa",
+          "name": "시군구(서울,인천,경기,강원)별 진료현황-건강보험",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A023",
+          "itmId": "16350AAA5_15350AB2AA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a024_16350aaa5_15350ab2aa",
+          "name": "시군구(서울,인천,경기,강원)별 진료현황-의료급여 1종",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A024",
+          "itmId": "16350AAA5_15350AB2AA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a027_16350aaa5_15350ab2aa",
+          "name": "시군구(서울,인천,경기,강원)별 관내 진료현황-입원",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A027",
+          "itmId": "16350AAA5_15350AB2AA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_tx_35003_a031_16350aaa5_15350ab2aa",
+          "name": "시군구(서울,인천,경기,강원)별 관외 진료현황-외래",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35003_A031",
+          "itmId": "16350AAA5_15350AB2AA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_35003_a10_a",
+          "name": "의료기관 시군구(서울,인천,경기,강원)별 관내 진료현황-외래",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35003_A10",
+          "itmId": "A",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_35003_a12_a",
+          "name": "의료기관 시군구(서울,인천,경기,강원)별 관외 진료현황-입원",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35003_A12",
+          "itmId": "A",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_35003_n004_a",
+          "name": "시군구(서울,인천,경기,강원)별 다빈도 상병 급여현황-입원",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35003_N004",
+          "itmId": "A",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
           "perPop": {
             "scale": 1000
           },
