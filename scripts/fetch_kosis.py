@@ -22,6 +22,11 @@ import json, os, re, sys, time, datetime, pathlib, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "scripts" / "indicators.json").read_text(encoding="utf-8"))
+# 분할 실행: SHARD_INDEX/SHARD_COUNT가 있으면 지표 일부만 받아 data/parts/partN.json에 쓰고,
+# SHARD_MERGE=1 이면 parts를 모아 data/data.json을 만든다.
+SHARD_I = int(os.environ.get("SHARD_INDEX", "-1"))
+SHARD_N = int(os.environ.get("SHARD_COUNT", "1"))
+MERGE = os.environ.get("SHARD_MERGE") == "1"
 KEY = os.environ.get("KOSIS_API_KEY") or sys.exit("KOSIS_API_KEY 환경변수가 필요합니다.")
 HIST_N = int(os.environ.get("HIST_N", "300"))   # 최근 N개 시점: KOSIS가 가진 과거 전체를 받는다
 
@@ -430,9 +435,13 @@ regions, rindex = [], {}
 values, sido_values, themes, report = {}, {}, [], []
 series = {}   # 지표 id → {"p": [시점…], "sg": {"시도|시군구": [값 또는 null…]}, "sd": {시도: [...]}}
 
-for theme in CFG["themes"]:
+_flat = -1
+for theme in ([] if MERGE else CFG["themes"]):
     items = []
     for ind in theme["indicators"]:
+        _flat += 1
+        if SHARD_I >= 0 and _flat % SHARD_N != SHARD_I:
+            continue
         if ind.get("disabled"):
             report.append(f'SKIP {ind["id"]}: {ind.get("note", "검증 대기")}')
             continue
@@ -498,6 +507,27 @@ for theme in CFG["themes"]:
     if items:
         themes.append({"id": theme["id"], "name": theme["name"], "indicators": items})
 
+if MERGE:
+    for _pf in sorted((ROOT / "data" / "parts").glob("part*.json")):
+        _part = json.loads(_pf.read_text(encoding="utf-8"))
+        for _t in _part["themes"]:
+            _tgt = next((t for t in themes if t["id"] == _t["id"]), None)
+            if _tgt is None:
+                themes.append(_t)
+            else:
+                _tgt["indicators"].extend(_t["indicators"])
+        values.update(_part["values"])
+        sido_values.update(_part["sidoValues"])
+        series.update(_part["series"])
+        for _r in _part["regions"]:
+            if _r["code"] not in rindex:
+                rindex[_r["code"]] = True
+                regions.append(_r)
+        report.extend(_part["report"])
+        SHARE_LOG.extend(_part["shareLog"])
+        FALLBACK.extend(_part["fallback"])
+        GAP_LOG.extend(_part["gapLog"])
+
 # 지역 목록(시군구)에 없는 시계열 키는 뺀다
 for s_ in series.values():
     s_["sg"] = {k: v for k, v in s_["sg"].items() if k in rindex}
@@ -511,7 +541,7 @@ if POP:
 # Preserve catalogue-only indicators added by the Life Map/Life Index.
 # They remain visible until a verified KOSIS/API collector is configured.
 old_path = ROOT / "data" / "data.json"
-if old_path.exists():
+if old_path.exists() and SHARD_I < 0:
     try:
         old = json.loads(old_path.read_text(encoding="utf-8"))
         by_id = {i["id"] for t in themes for i in t["indicators"]}
@@ -547,6 +577,15 @@ if old_path.exists():
 # 주제 순서는 설정 순서를 따른다 (이전 실행에서 남은 주제는 뒤로)
 _order = {t["id"]: i for i, t in enumerate(CFG["themes"])}
 themes.sort(key=lambda t: _order.get(t["id"], len(_order)))
+
+if SHARD_I >= 0:
+    (ROOT / "data" / "parts").mkdir(parents=True, exist_ok=True)
+    _part = {"themes": themes, "values": values, "sidoValues": sido_values, "series": series,
+             "regions": regions, "report": report, "shareLog": SHARE_LOG, "fallback": FALLBACK, "gapLog": GAP_LOG}
+    (ROOT / "data" / "parts" / f"part{SHARD_I}.json").write_text(json.dumps(_part, ensure_ascii=False), encoding="utf-8")
+    print("\n".join(report))
+    print("shard", SHARD_I, "of", SHARD_N, "indicators", sum(len(t["indicators"]) for t in themes))
+    sys.exit(0)
 
 out = {"meta": {"isSample": False, "updated": datetime.date.today().isoformat(), "histN": HIST_N},
        "themes": themes, "sidos": SIDO_ORDER, "regions": regions,
