@@ -1051,6 +1051,23 @@
             "scale": 1000
           },
           "disabled": true
+        },
+        {
+          "id": "kx_dt_1b040a17_13103870964t1",
+          "name": "시군구별 결혼이민자 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "111",
+          "tblId": "DT_1B040A17",
+          "itmId": "13103870964T1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "BBNG000",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     },
@@ -1316,6 +1333,61 @@
             "scale": 1000
           },
           "disabled": true
+        },
+        {
+          "id": "kx_dt_35006_n008_001",
+          "name": "시·군·구별 등급별 자격별 판정 현황(65세 미만)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N008",
+          "itmId": "001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "001",
+          "objL3": "001",
+          "objL4": "A001",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_35006_n005_001",
+          "name": "시·군·구별 자격별 인정 신청 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "DT_35006_N005",
+          "itmId": "001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "001",
+          "objL3": "001",
+          "objL4": "35006A01",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_32202_b045_h001",
+          "name": "시군구별 노령연금 세부 지급현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "322",
+          "tblId": "DT_32202_B045",
+          "itmId": "H001",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "B001",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     },
@@ -4115,6 +4187,91 @@
             "scale": 1000
           },
           "disabled": true
+        },
+        {
+          "id": "kx_tx_35001_a035_16350aab1",
+          "name": "시군구별 진료형태별 진료현황(총계)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "350",
+          "tblId": "TX_35001_A035",
+          "itmId": "16350AAB1",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "15350AG100",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_hira4t_1635413103140072aaa",
+          "name": "시군구별 의료인력현황(의사,약사 등)",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4T",
+          "itmId": "1635413103140072AAA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "1535413102140072B02.0",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_hira45_2_01",
+          "name": "시군구별 입원실 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA45_2",
+          "itmId": "01",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "1",
+          "objL2": "ALL",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "2"
+        },
+        {
+          "id": "kx_dt_hira4g_1635413103140068aaa",
+          "name": "시군구별 표시과목별 의원 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4G",
+          "itmId": "1635413103140068AAA",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "1535413102140068HD0.0",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
+        },
+        {
+          "id": "kx_dt_hira4i_00",
+          "name": "시군구별 특수의료장비 현황",
+          "unit": "인구 천 명당",
+          "higherIsBetter": true,
+          "orgId": "354",
+          "tblId": "DT_HIRA4I",
+          "itmId": "00",
+          "source": "KOSIS 시군구 표 자동 연결",
+          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "objL1": "ALL",
+          "objL2": "1635413103140069I1",
+          "perPop": {
+            "scale": 1000
+          },
+          "regionDim": "1"
         }
       ]
     }
