@@ -25,11 +25,11 @@ jobs:
   fetch:
     # KOSIS 수집을 3묶음으로 나눠 병렬 실행 (단일 45분 제한 초과 방지)
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # 지표가 늘어 샤드 1이 60분을 넘었다(2026-12-17)
+    timeout-minutes: 150   # 지표가 늘어 샤드 1이 60분을 넘었다(2026-12-17). 샤드 5개로 나눔
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
+        shard: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,8 +39,8 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           SHARD_INDEX: ${{ matrix.shard }}
-          SHARD_COUNT: "3"
-        run: python scripts/fetch_kosis.py
+          SHARD_COUNT: "5"
+        run: python -u scripts/fetch_kosis.py
       - uses: actions/upload-artifact@v4
         with:
           name: kosis-part-${{ matrix.shard }}
