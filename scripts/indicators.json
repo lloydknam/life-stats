@@ -524,11 +524,12 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b26001_a03_t10",
@@ -540,11 +541,12 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b26001_t10",
@@ -556,12 +558,13 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "objL2": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b26002_t60",
@@ -573,12 +576,13 @@
           "itmId": "T60",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "objL2": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b26007_t10",
@@ -590,11 +594,12 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b26a01_t10",
@@ -606,12 +611,13 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "objL2": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1b81a01_t1",
@@ -638,11 +644,12 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a034_a_t001",
@@ -654,12 +661,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA000",
           "objL2": "B01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a035_a_t001",
@@ -671,12 +679,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA000",
           "objL2": "B01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a036_a_t001",
@@ -688,12 +697,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA000",
           "objL2": "B01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a040_a_t001",
@@ -705,11 +715,12 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "C01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a041_a_t001",
@@ -721,12 +732,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "D01",
           "objL2": "0",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a042_a_t001",
@@ -738,12 +750,13 @@
           "itmId": "T001",
           "regionDim": "2",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "000",
           "objL2": "D01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a043_a_t001",
@@ -755,12 +768,13 @@
           "itmId": "T001",
           "regionDim": "2",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "000",
           "objL2": "D01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_110025_a044_a_t001",
@@ -772,12 +786,13 @@
           "itmId": "T001",
           "regionDim": "2",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "000",
           "objL2": "D01",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_11025_a001_16110aaa0",
@@ -789,12 +804,13 @@
           "itmId": "16110AAA0",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA000",
           "objL2": "C001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_11025_a001a_t01",
@@ -806,12 +822,13 @@
           "itmId": "T01",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "B001",
           "objL2": "C001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_11025_a036_16110aaa0",
@@ -823,12 +840,13 @@
           "itmId": "16110AAA0",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15110AA200",
           "objL2": "0",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1in0506_t10",
@@ -840,12 +858,13 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "objL2": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1in0507_t10",
@@ -857,12 +876,13 @@
           "itmId": "T10",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "0",
           "objL2": "000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05131_t1",
@@ -874,11 +894,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05132_t1",
@@ -890,11 +911,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05133_t1",
@@ -906,11 +928,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05134_t1",
@@ -922,11 +945,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05135_t1",
@@ -938,11 +962,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05136_t1",
@@ -954,11 +979,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05137_t1",
@@ -970,11 +996,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1t05138_t1",
@@ -986,11 +1013,12 @@
           "itmId": "T1",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "00",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1bf0501_t01",
@@ -1002,10 +1030,11 @@
           "itmId": "T01",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_1bf0509_t01",
@@ -1017,10 +1046,11 @@
           "itmId": "T01",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         }
       ]
     },
@@ -1194,7 +1224,8 @@
             "scale": 1000
           },
           "source": "국민연금공단 시군구별 급여지급 현황 (KOSIS)",
-          "note": "수급자 수 ÷ 주민등록인구 × 1,000 (급여종류 합계 기준)"
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
+          "disabled": true
         },
         {
           "id": "auto_dt_11761_n009_t001",
@@ -1206,12 +1237,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "TT",
           "objL2": "T001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_11761_n006_00",
@@ -1223,12 +1255,13 @@
           "itmId": "00",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "TT",
           "objL2": "TT",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35006_n014_t001",
@@ -1240,12 +1273,13 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35006_n015_t001",
@@ -1257,13 +1291,14 @@
           "itmId": "T001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "35006A01",
           "objL3": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35006_n021_002",
@@ -1275,11 +1310,12 @@
           "itmId": "002",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         }
       ]
     },
@@ -3776,7 +3812,8 @@
             "scale": 1000
           },
           "source": "국민건강보험공단 일반건강검진 인지기능장애 검사 (KOSIS)",
-          "note": "검사 결과 장애 의심자 ÷ 주민등록인구 × 1,000"
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
+          "disabled": true
         },
         {
           "id": "auto_dt_covid19_distance_n",
@@ -3788,10 +3825,11 @@
           "itmId": "N",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n098_001",
@@ -3803,12 +3841,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n011_001",
@@ -3820,12 +3859,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n013_001",
@@ -3837,12 +3877,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n015_001",
@@ -3854,12 +3895,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n017_001",
@@ -3871,11 +3913,12 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n019_001",
@@ -3887,11 +3930,12 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n201_001",
@@ -3903,12 +3947,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n124_001",
@@ -3920,12 +3965,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n032_001",
@@ -3937,12 +3983,13 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n126_001",
@@ -3954,13 +4001,14 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "objL3": "004A",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n120_001",
@@ -3972,13 +4020,14 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "objL3": "004A",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_dt_35007_n034_001",
@@ -3990,13 +4039,14 @@
           "itmId": "001",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "001",
           "objL2": "001",
           "objL3": "004A",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_35003_a020_16350aab7",
@@ -4008,11 +4058,12 @@
           "itmId": "16350AAB7",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15350AB000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_35003_a049_16350aab7",
@@ -4024,11 +4075,12 @@
           "itmId": "16350AAB7",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15350AB000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_35003_a078_16350aab7",
@@ -4040,11 +4092,12 @@
           "itmId": "16350AAB7",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15350AB000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         },
         {
           "id": "auto_tx_35003_a107_16350aab7",
@@ -4056,11 +4109,12 @@
           "itmId": "16350AAB7",
           "regionDim": "1",
           "source": "KOSIS 시군구 표 자동 연결",
-          "note": "자동 생성 (검증 대기) · 방향 기본값: 높을수록 오른쪽",
+          "note": "2026-12-17 KOSIS 수집 후 값 없음: 메뉴에서 제외 (표 구조 재검증 전까지)",
           "objL1": "15350AB000",
           "perPop": {
             "scale": 1000
-          }
+          },
+          "disabled": true
         }
       ]
     }
