@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실험실3 · 연동 산점도 (Mosaic) — 클사무관의 라이프 인덱스</title>
+<meta name="description" content="Mosaic(uwdata) 기반 시군구 지표 연동 탐색: 산점도에서 영역을 드래그하면 막대그래프가 함께 바뀝니다 (KOSIS 주민등록연앙인구 2025)">
+<link rel="icon" href="../assets/brand/favicon.svg"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<style>
+:root{--bg:#f4f1ea;--fg:#1d2a3a;--mut:#5b6570;--line:#e2dccd;--card:#fff;--hi:#135f8c;--gold:#b8860b;color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"Noto Sans KR","Pretendard",sans-serif}
+a{color:var(--hi)}
+.hd{background:#fff;border-bottom:2px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.hd img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.hd b{font-size:22px;font-weight:800;line-height:1.2}
+.hd b em{font-style:normal;color:var(--hi)}
+.hd .back{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--hi);border-radius:999px;padding:5px 12px;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 4px}
+.card p.desc{margin:0 0 10px;color:var(--mut);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px}
+select,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--fg)}
+button{cursor:pointer;font-weight:700}
+#status{color:var(--mut);font-size:14px}
+.plot{overflow-x:auto}
+.warn{font-size:13px;color:var(--mut);border-left:3px solid var(--gold);padding:6px 10px;background:#fbf7ec;border-radius:6px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+</style></head>
+<body>
+<header class="hd">
+  <img src="../assets/clerk.jpg" alt="클사무관" width="48" height="48">
+  <div><b>클사무관의 <em>라이프 인덱스</em></b><div style="color:var(--mut);font-size:14px">🧪 실험실3 · 연동 탐색</div></div>
+  <a class="back" href="../">← 라이프 인덱스</a>
+</header>
+
+<main>
+  <section class="card">
+    <h2>시군구 고령화와 1인 고령가구 (드래그로 선택)</h2>
+    <p class="desc">점 하나가 시군구 한 곳입니다. 빈 곳을 드래그하면 그 범위의 지역만 아래 막대그래프에 반영됩니다. 색은 시·도입니다.</p>
+    <div class="row">
+      <span id="status">데이터 불러오는 중…</span>
+      <button id="reset" type="button">선택 해제</button>
+    </div>
+    <div class="plot" id="scatter"></div>
+  </section>
+
+  <section class="card">
+    <h2>선택 범위의 시·도별 지역 수</h2>
+    <p class="desc">산점도에서 선택한 시군구만 집계합니다. 선택이 없으면 전국 전체입니다.</p>
+    <div class="plot" id="bars"></div>
+  </section>
+
+  <p class="warn">참고용 개인 실험입니다. 통계는 국가데이터처(KOSIS) 공개자료를 「클사무관의 라이프 인덱스」 수집 파이프라인으로 받은 것이며, 어떤 기관의 공식 입장도 아닙니다. 점 위치의 차이가 실제 차이를 뜻하는지는 따로 확인해 주세요.</p>
+</main>
+
+<footer>
+  <p>Mosaic(uwdata/mosaic) 기반 · <a href="../">← 라이프 인덱스</a> · <a href="https://github.com/lloydknam/life-stats" target="_blank" rel="noopener">소스 코드</a></p>
+  <p>Lloyd's Balcony Lab · with claude · <a href="https://github.com/lloydknam" target="_blank" rel="noopener">GitHub(@lloydknam)</a></p>
+</footer>
+
+<script type="module">
+import { coordinator, wasmConnector } from "https://cdn.jsdelivr.net/npm/@uwdata/mosaic-core/+esm";
+import * as vg from "https://cdn.jsdelivr.net/npm/@uwdata/vgplot/+esm";
+
+const $ = id => document.getElementById(id);
+const status = $("status");
+
+async function main() {
+  const d = await fetch("../data/data.json").then(r => r.json());
+  const pick = (ind, code) => d.values[ind]?.[code] ?? null;
+
+  // 시군구 한 줄씩 평탄화 (값이 없는 지역은 제외)
+  const rows = d.regions
+    .map(r => ({
+      region: r.name,
+      sido: r.sido,
+      pop: d.population?.sigungu?.[r.code] ?? null,
+      aging: pick("aging", r.code),
+      elder_only_hh: pick("elder_only_hh", r.code),
+    }))
+    .filter(r => r.aging != null && r.elder_only_hh != null);
+
+  const c = coordinator();
+  c.databaseConnector(wasmConnector());
+  await c.exec([vg.loadObjects("regions", rows, { replace: true })]);
+
+  // 교차 필터 선택 상태: 산점도 브러시 → 막대그래프
+  const brush = vg.Selection.crossfilter();
+
+  const scatter = vg.plot(
+    vg.dot(vg.from("regions", { filterBy: brush }), {
+      x: "aging", y: "elder_only_hh", fill: "sido", r: 3, fillOpacity: 0.75,
+    }),
+    vg.intervalXY({ as: brush }),
+    vg.xLabel("고령인구(65세 이상) 비율 (%)"),
+    vg.yLabel("1인 고령가구 비율 (%)"),
+    vg.colorLegend({ label: "시·도" }),
+    vg.width(1000),
+    vg.height(440),
+  );
+
+  const bars = vg.plot(
+    vg.barX(vg.from("regions", { filterBy: brush }), {
+      x: vg.count(), y: "sido", fill: "#135f8c", sort: { y: "-x" },
+    }),
+    vg.xLabel("지역 수"),
+    vg.yLabel(null),
+    vg.width(1000),
+    vg.height(440),
+  );
+
+  $("scatter").replaceChildren(scatter);
+  $("bars").replaceChildren(bars);
+  status.textContent = `시군구 ${rows.length}곳 · 드래그해서 범위를 고르세요`;
+
+  $("reset").onclick = () => brush.reset();
+}
+
+main().catch(err => {
+  console.error(err);
+  status.textContent = "데이터 또는 차트 로딩에 실패했습니다. 잠시 뒤 다시 시도해 주세요.";
+});
+</script>
+</body></html>
