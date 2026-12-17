@@ -17,18 +17,56 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   fetch:
+    # KOSIS 수집을 3묶음으로 나눠 병렬 실행 (단일 45분 제한 초과 방지)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch KOSIS data
+      - name: Fetch KOSIS data (shard ${{ matrix.shard }})
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: "3"
+        run: python scripts/fetch_kosis.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kosis-part-${{ matrix.shard }}
+          path: data/parts/part${{ matrix.shard }}.json
+          retention-days: 3
+
+  merge:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kosis-part-*
+          path: data/parts
+          merge-multiple: true
+      - name: Merge KOSIS shards
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          SHARD_MERGE: "1"
         run: python scripts/fetch_kosis.py
       - name: Fetch 실거래가 (공공데이터포털)
         continue-on-error: true
