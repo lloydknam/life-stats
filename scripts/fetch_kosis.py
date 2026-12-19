@@ -27,6 +27,10 @@ CFG = json.loads((ROOT / "scripts" / "indicators.json").read_text(encoding="utf-
 SHARD_I = int(os.environ.get("SHARD_INDEX", "-1"))
 SHARD_N = int(os.environ.get("SHARD_COUNT", "1"))
 MERGE = os.environ.get("SHARD_MERGE") == "1"
+# 샤드 시간 예산(분): 초과하면 남은 지표는 이번 실행에서 건너뛰고 이전 값을 유지한다.
+# 워크플로 제한 시간에 걸려 병합이 통째로 실패하는 것을 막기 위함.
+SHARD_BUDGET_S = int(os.environ.get("SHARD_BUDGET_MIN", "0") or 0) * 60
+_T0 = time.time()
 KEY = os.environ.get("KOSIS_API_KEY") or sys.exit("KOSIS_API_KEY 환경변수가 필요합니다.")
 HIST_N = int(os.environ.get("HIST_N", "300"))   # 최근 N개 시점: KOSIS가 가진 과거 전체를 받는다
 
@@ -441,6 +445,9 @@ for theme in ([] if MERGE else CFG["themes"]):
     for ind in theme["indicators"]:
         _flat += 1
         if SHARD_I >= 0 and _flat % SHARD_N != SHARD_I:
+            continue
+        if SHARD_BUDGET_S and time.time() - _T0 > SHARD_BUDGET_S:
+            report.append(f'BUDGET {ind["id"]}: 시간 예산 초과로 이번 실행 건너뜀(이전 값 유지)')
             continue
         if ind.get("disabled"):
             report.append(f'SKIP {ind["id"]}: {ind.get("note", "검증 대기")}')
